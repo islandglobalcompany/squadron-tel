@@ -25,8 +25,16 @@
       "dest": "/index.html"
     },
     {
-      "src": "/deploy",
+      "src": "/deploy/?",
       "dest": "/deploy.html"
+    },
+    {
+      "src": "/privacy/?",
+      "dest": "/privacy.html"
+    },
+    {
+      "src": "/terms/?",
+      "dest": "/terms.html"
     },
     {
       "src": "/api/voice",
@@ -53,8 +61,12 @@
       "dest": "/api/session.js"
     },
     {
+      "handle": "filesystem"
+    },
+    {
       "src": "/(.*)",
-      "dest": "/$1"
+      "status": 404,
+      "dest": "/404.html"
     }
   ],
   "headers": [

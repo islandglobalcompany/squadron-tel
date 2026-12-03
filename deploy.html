@@ -116,8 +116,8 @@
   <p id="successMsg">Check your inbox — we've sent your dashboard credentials and your dedicated phone number.</p>
   <div class="success-code"><pre id="snippetCode">&lt;script src="https://squadron.tel/widget.js" data-key="sq_live_YOUR_KEY" data-agent="alex" data-color="#DEFF00"&gt;&lt;/script&gt;</pre><button class="copy-btn" onclick="copySnippet()">Copy snippet</button></div>
   <div class="next-steps">
-    <a href="https://app.squadron.tel" class="next-step-card"><div class="next-step-num">STEP 2</div><div class="next-step-title">Open your dashboard</div><div class="next-step-desc">Upload your knowledge base and configure your agents</div></a>
-    <a href="https://docs.squadron.tel" class="next-step-card"><div class="next-step-num">STEP 3</div><div class="next-step-title">Read the docs</div><div class="next-step-desc">Twilio setup, webhook config, API reference</div></a>
+    <a href="mailto:info@squadron.tel?subject=Dashboard%20access" class="next-step-card"><div class="next-step-num">STEP 2</div><div class="next-step-title">Open your dashboard</div><div class="next-step-desc">Upload your knowledge base and configure your agents</div></a>
+    <a href="mailto:info@squadron.tel?subject=Setup%20docs" class="next-step-card"><div class="next-step-num">STEP 3</div><div class="next-step-title">Read the docs</div><div class="next-step-desc">Twilio setup, webhook config, API reference</div></a>
   </div>
 </div>
 <div style="height:80px;"></div>
@@ -141,5 +141,6 @@ async function handleDeploy(e) {
 function copySnippet() { const text = document.getElementById('snippetCode').textContent; navigator.clipboard.writeText(text).then(() => { const btn = document.querySelector('.copy-btn'); btn.textContent = '✓ Copied!'; setTimeout(() => { btn.textContent = 'Copy snippet'; }, 2000); }); }
 document.getElementById('acceptBox').innerHTML = SQA.html('d', { cert: true }); SQA.bind('d', '#submitBtn', { cert: true });
 </script>
+<script>/*island-down*/if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("/island-sw.js").catch(function(){})})</script>
 </body>
 </html>
