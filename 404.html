@@ -47,6 +47,27 @@ footer{position:relative;z-index:1;font-size:11px;letter-spacing:.14em;text-tran
 @keyframes drop{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
+#money-tag{display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#2a1a00;background:linear-gradient(180deg,#fff6bf,#ffd23f 48%,#d99100);border:2px solid #7a4d00;border-radius:999px;padding:9px 22px 9px 10px;cursor:pointer;box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 5px 0 #6b4300,0 12px 18px rgba(0,0,0,.34);animation:cash 2.4s ease-in-out infinite}
+#money-tag:hover{filter:brightness(1.07)}
+#money-tag i,#mlist .rank{display:grid;place-items:center;border-radius:50%;font-style:normal;font-weight:800;color:#4a2f00;background:radial-gradient(circle at 34% 28%,#fffbe3,#ffd84a 46%,#b87800);box-shadow:inset 0 0 0 2px rgba(122,77,0,.45),0 2px 0 #6b4300}
+#money-tag i{width:28px;height:28px;font-size:16px;letter-spacing:0}
+#money{margin:auto;width:min(94vw,560px);max-height:min(90vh,780px);max-height:min(90dvh,780px);padding:0;overflow:hidden;color:var(--ink);background:var(--bg);font-family:var(--font);border:3px solid #d99100;border-radius:16px;box-shadow:0 8px 0 #6b4300,0 30px 60px rgba(0,0,0,.55)}
+#money[open]{display:flex;flex-direction:column;animation:rise .3s ease both}
+#money::backdrop{background:rgba(3,6,18,.74)}
+#money .mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;text-align:left;color:#2a1a00;background:linear-gradient(180deg,#fff6bf,#ffd23f 55%,#d99100)}
+#money h2{font-size:18px;letter-spacing:.12em;text-transform:uppercase}
+#money .mhead p{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+#money .mhead button{width:36px;height:36px;font:700 22px/1 system-ui,sans-serif;color:#ffd23f;background:#2a1a00;border:0;border-radius:50%;cursor:pointer}
+#mlist{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;list-style:none;text-align:left}
+#mlist li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+#mlist .rank{width:32px;height:32px;font-size:14px}
+#mlist strong{display:block;font-size:15px}
+#mlist small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.72;margin:2px 0 3px}
+#mlist p{font-size:12px;line-height:1.4}
+#mlist a{white-space:nowrap;font-size:11px;padding:8px 11px}
+#money .mnote{font-size:10.5px;line-height:1.5;padding:10px 14px 12px;text-align:left;opacity:.74}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes cash{0%,70%,100%{transform:translateY(0) scale(1)}80%{transform:translateY(-4px) scale(1.05)}90%{transform:translateY(0) scale(.99)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
 </head>
 <body>
@@ -55,12 +76,29 @@ footer{position:relative;z-index:1;font-size:11px;letter-spacing:.14em;text-tran
 <div id="brand"></div>
 <h1 id="head"></h1>
 <p id="msg"></p>
+<button type="button" id="money-tag" aria-haspopup="dialog"><i aria-hidden="true">$</i>Make money now</button>
 <div id="tabs" role="tablist" aria-label="Choose a game"></div>
 <div id="stage"></div>
 <p id="score" aria-live="polite"></p>
 <div id="links"></div>
 <p id="count"></p>
 </main>
+<dialog id="money" aria-labelledby="money-title">
+<div class="mhead"><div><h2 id="money-title">Make money now</h2><p>Top ten, easiest sign-up first</p></div><form method="dialog"><button aria-label="Close">&times;</button></form></div>
+<ol id="mlist">
+<li><span class="rank">1</span><div><strong>Swagbucks</strong><small>Surveys and offers &middot; Email sign-up</small><p>Free account. Points turn into PayPal cash or gift cards.</p></div><a class="btn solid" href="https://www.swagbucks.com/p/register" target="_blank" rel="noopener noreferrer">Sign up<span class="sr"> for Swagbucks</span></a></li>
+<li><span class="rank">2</span><div><strong>Rakuten</strong><small>Cash back &middot; One-tap sign-up</small><p>Join with email, Google, Apple or Facebook. Cash back on shopping, plus refer-a-friend bonuses.</p></div><a class="btn solid" href="https://www.rakuten.com/" target="_blank" rel="noopener noreferrer">Sign up<span class="sr"> for Rakuten</span></a></li>
+<li><span class="rank">3</span><div><strong>Survey Junkie</strong><small>Surveys &middot; Email + profile</small><p>Free. Cash out by PayPal, bank transfer or gift card.</p></div><a class="btn solid" href="https://www.surveyjunkie.com/" target="_blank" rel="noopener noreferrer">Sign up<span class="sr"> for Survey Junkie</span></a></li>
+<li><span class="rank">4</span><div><strong>Branded Surveys</strong><small>Surveys &middot; Email + profile</small><p>Free. Cash out from $5 by PayPal, bank transfer or gift card.</p></div><a class="btn solid" href="https://surveys.gobranded.com/" target="_blank" rel="noopener noreferrer">Sign up<span class="sr"> for Branded Surveys</span></a></li>
+<li><span class="rank">5</span><div><strong>YouGov</strong><small>Surveys &middot; Confirm your email</small><p>Age 16+. Points redeem for rewards once you reach the minimum.</p></div><a class="btn solid" href="https://account.yougov.com/us-en/join" target="_blank" rel="noopener noreferrer">Sign up<span class="sr"> for YouGov</span></a></li>
+<li><span class="rank">6</span><div><strong>Fiverr Affiliates</strong><small>Affiliate &middot; No application review</small><p>One form. Commission when new buyers you send order on Fiverr.</p></div><a class="btn solid" href="https://affiliates.fiverr.com/" target="_blank" rel="noopener noreferrer">Sign up<span class="sr"> for Fiverr Affiliates</span></a></li>
+<li><span class="rank">7</span><div><strong>ClickBank</strong><small>Affiliate &middot; Free account</small><p>Commission on products you promote. Tax and payout details are needed to get paid.</p></div><a class="btn solid" href="https://www.clickbank.com/" target="_blank" rel="noopener noreferrer">Sign up<span class="sr"> for ClickBank</span></a></li>
+<li><span class="rank">8</span><div><strong>eBay Partner Network</strong><small>Affiliate &middot; Application</small><p>Needs a website, blog, social account or app. Commission for sending buyers to eBay.</p></div><a class="btn solid" href="https://partnernetwork.ebay.com/" target="_blank" rel="noopener noreferrer">Sign up<span class="sr"> for eBay Partner Network</span></a></li>
+<li><span class="rank">9</span><div><strong>Amazon Associates</strong><small>Affiliate &middot; Sales needed</small><p>Free to apply. Approval needs 3 qualifying sales within 180 days.</p></div><a class="btn solid" href="https://affiliate-program.amazon.com/" target="_blank" rel="noopener noreferrer">Sign up<span class="sr"> for Amazon Associates</span></a></li>
+<li><span class="rank">10</span><div><strong>Prolific</strong><small>Paid research studies &middot; Waitlist + ID check</small><p>Age 18+. Join the waitlist, then verify. Studies pay out through PayPal.</p></div><a class="btn solid" href="https://www.prolific.com/participants" target="_blank" rel="noopener noreferrer">Sign up<span class="sr"> for Prolific</span></a></li>
+</ol>
+<p class="mnote">Official sign-up pages, checked December 2026. We are not paid for these links. Never pay to join. Pay varies and nothing is guaranteed. Age and country rules differ by site.</p>
+</dialog>
 <footer>&copy; 2026 Island Global Company</footer>
 <noscript><p style="padding:20px"><a style="color:inherit" href="/">Back to the home page</a></p></noscript>
 <script>window.__ISLAND={"brands":{"*":{"name":"Squadron","bg":"#07102B","ink":"#ffffff","accent":"#CEEB00","accent2":"#ffffff","on":"#07102B","game":"snake","font":"system-ui,-apple-system,'Segoe UI',sans-serif"}},"mode":"404","poll":false,"redirect":false,"parked":false};</script>
@@ -114,6 +152,12 @@ footer{position:relative;z-index:1;font-size:11px;letter-spacing:.14em;text-tran
     var plate = el("span", { "class": "plate" });
     plate.appendChild(img);
     brand.appendChild(plate);
+    if (B.pad) {
+      // A logo file with a wide black margin is shown whole; the margin is overlapped and screened out.
+      img.style.cssText = "max-height:none;width:" + B.pad + "px;max-width:76vw;margin:-" + Math.round(B.pad * 0.34) + "px 0";
+      brand.style.mixBlendMode = "screen";
+      brand.style.pointerEvents = "none";
+    }
   } else brandName();
 
   var TEXT = {
@@ -164,7 +208,7 @@ footer{position:relative;z-index:1;font-size:11px;letter-spacing:.14em;text-tran
   if (C.poll) {
     setInterval(function () {
       fetch(location.href, { method: "HEAD", cache: "no-store" }).then(function (r) {
-        if (r.ok) location.reload();
+        if (r.ok && !$("money").open) location.reload();
       }, function () { /* still unreachable */ });
     }, 20000);
   }
@@ -460,7 +504,7 @@ footer{position:relative;z-index:1;font-size:11px;letter-spacing:.14em;text-tran
   })();
 
   /* ---------- game plumbing ---------- */
-  var stage = $("stage"), score = $("score");
+  var stage = $("stage"), score = $("score"), money = $("money");
   var cleanups = [];
   function on(target, type, fn, opts) {
     target.addEventListener(type, fn, opts);
@@ -975,8 +1019,16 @@ footer{position:relative;z-index:1;font-size:11px;letter-spacing:.14em;text-tran
   play(GAMES[B.game] ? B.game : "runner");
   var wide = window.innerWidth;
   window.addEventListener("resize", function () {
-    if (Math.abs(window.innerWidth - wide) > 40) { wide = window.innerWidth; play(current); }
+    if (!money.open && Math.abs(window.innerWidth - wide) > 40) { wide = window.innerWidth; play(current); }
   });
+
+  /* ---------- make money now: the game stops while the list is open ---------- */
+  $("money-tag").addEventListener("click", function () {
+    reset();
+    money.showModal();
+  });
+  money.addEventListener("close", function () { play(current); });
+  money.addEventListener("click", function (e) { if (e.target === money) money.close(); });
 })();
 </script>
 </body>
