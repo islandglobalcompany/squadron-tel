@@ -1,34 +1,34 @@
 # UX test results
 
-119 checks, 118 passed, 0 failed, 1 known issues.
+122 checks, 121 passed, 0 failed, 1 known issues.
 
 | area | check | result |
 |---|---|---|
-| static | index.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises) | pass |
+| static | index.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials) | pass |
 | static | index.html: no placeholder links (href="#", empty, javascript:) | pass |
 | static | index.html: every in-page anchor has a target | pass |
 | static | index.html: every <img> has alt text | pass |
 | static | index.html: every button has an accessible name | pass |
 | static | index.html: one support address (info@squadron.tel) everywhere | pass |
-| static | deploy.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises) | pass |
+| static | deploy.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials) | pass |
 | static | deploy.html: no placeholder links (href="#", empty, javascript:) | pass |
 | static | deploy.html: every in-page anchor has a target | pass |
 | static | deploy.html: every <img> has alt text | pass |
 | static | deploy.html: every button has an accessible name | pass |
 | static | deploy.html: one support address (info@squadron.tel) everywhere | pass |
-| static | terms.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises) | pass |
+| static | terms.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials) | pass |
 | static | terms.html: no placeholder links (href="#", empty, javascript:) | pass |
 | static | terms.html: every in-page anchor has a target | pass |
 | static | terms.html: every <img> has alt text | pass |
 | static | terms.html: every button has an accessible name | pass |
 | static | terms.html: one support address (info@squadron.tel) everywhere | pass |
-| static | privacy.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises) | pass |
+| static | privacy.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials) | pass |
 | static | privacy.html: no placeholder links (href="#", empty, javascript:) | pass |
 | static | privacy.html: every in-page anchor has a target | pass |
 | static | privacy.html: every <img> has alt text | pass |
 | static | privacy.html: every button has an accessible name | pass |
 | static | privacy.html: one support address (info@squadron.tel) everywhere | pass |
-| static | 404.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises) | pass |
+| static | 404.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials) | pass |
 | static | 404.html: no placeholder links (href="#", empty, javascript:) | pass |
 | static | 404.html: every in-page anchor has a target | pass |
 | static | 404.html: every <img> has alt text | pass |
@@ -115,7 +115,7 @@
 | deploy page | submit is disabled until the legal boxes are ticked | pass |
 | deploy page | ticking both boxes enables submit | pass |
 | deploy page | a server rejection is shown and the form stays usable | pass |
-| deploy page | success message is the server's: request received, invoice by card or wire, nothing auto-charged | pass |
+| deploy page | with no notification sink configured the page says so and offers a one-click email with the details, instead of promising a reply | pass |
 | deploy page | form posts name, email, company, plan and the acceptance flags | pass |
 | deploy page | success card does not promise a dashboard, credentials or a ready phone number | pass |
 | deploy page | deploy page at 390px: no horizontal scroll | pass |
@@ -123,3 +123,6 @@
 | other pages | /terms: loads (200), no errors, no horizontal scroll at 390px | pass |
 | other pages | /privacy: loads (200), no errors, no horizontal scroll at 390px | pass |
 | other pages | /does-not-exist: loads (404 status), no errors, no horizontal scroll at 390px | pass |
+| deploy page | /deploy?plan=commander opens with Commander selected (the pricing buttons promise that) | pass |
+| deploy page | with a sink configured: one-name signup (no last name) succeeds, promises the reply and the invoice, shows no fallback button | pass |
+| deploy page | the sink received the request with plan, company and email | pass |

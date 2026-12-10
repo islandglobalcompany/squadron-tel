@@ -1,14 +1,14 @@
 {
-  "finishedAt": "2026-12-10T09:28:07.697Z",
-  "total": 119,
-  "passed": 118,
+  "finishedAt": "2026-12-10T11:20:21.142Z",
+  "total": 122,
+  "passed": 121,
   "failed": 0,
   "warnings": 1,
   "results": [
     {
       "area": "static",
       "id": "claims:index.html",
-      "desc": "index.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises)",
+      "desc": "index.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials)",
       "pass": true,
       "detail": "",
       "level": "pass"
@@ -56,7 +56,7 @@
     {
       "area": "static",
       "id": "claims:deploy.html",
-      "desc": "deploy.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises)",
+      "desc": "deploy.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials)",
       "pass": true,
       "detail": "",
       "level": "pass"
@@ -104,7 +104,7 @@
     {
       "area": "static",
       "id": "claims:terms.html",
-      "desc": "terms.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises)",
+      "desc": "terms.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials)",
       "pass": true,
       "detail": "",
       "level": "pass"
@@ -152,7 +152,7 @@
     {
       "area": "static",
       "id": "claims:privacy.html",
-      "desc": "privacy.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises)",
+      "desc": "privacy.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials)",
       "pass": true,
       "detail": "",
       "level": "pass"
@@ -200,7 +200,7 @@
     {
       "area": "static",
       "id": "claims:404.html",
-      "desc": "404.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises)",
+      "desc": "404.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials)",
       "pass": true,
       "detail": "",
       "level": "pass"
@@ -490,7 +490,7 @@
       "id": "terminal-types",
       "desc": "hero terminal finishes typing its command within 10 s",
       "pass": true,
-      "detail": "294 chars so far",
+      "detail": "95 chars so far",
       "level": "pass"
     },
     {
@@ -682,7 +682,7 @@
       "id": "asks-claude",
       "desc": "the question is sent to /api/chat in voice mode",
       "pass": true,
-      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"6eeznudbog7\"}",
+      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"ja95tr65k8\"}",
       "level": "pass"
     },
     {
@@ -818,7 +818,7 @@
       "id": "widget-xss",
       "desc": "HTML in a reply is shown as text, never executed",
       "pass": true,
-      "detail": "{\"imgs\":0,\"strong\":1}",
+      "detail": "{\"imgs\":0,\"strong\":2}",
       "level": "pass"
     },
     {
@@ -895,10 +895,10 @@
     },
     {
       "area": "deploy page",
-      "id": "submit-success-honest",
-      "desc": "success message is the server's: request received, invoice by card or wire, nothing auto-charged",
+      "id": "submit-success-unnotified-honest",
+      "desc": "with no notification sink configured the page says so and offers a one-click email with the details, instead of promising a reply",
       "pass": true,
-      "detail": "Request received. We'll email ana@acme.com with next steps, including the invoice for your first 30-day period (card or bank wire). Nothing is charged automatically.",
+      "detail": "Request recorded, but our inbox isn't notified automatically yet. To make sure we see it right away, send it to us with the button below. We'll then email ana@acme.com with next steps and an invoice for your first 30-day period. Nothing is charged automatically. | {\"shown\":true,\"href\":\"mailto:info@squadron.tel?subject=Squadron request: Acme&body=Plan: scout\\nName: Ana Rivera\\nEmail: ana@acme.com\\n",
       "level": "pass"
     },
     {
@@ -914,7 +914,7 @@
       "id": "success-no-fake-dashboard",
       "desc": "success card does not promise a dashboard, credentials or a ready phone number",
       "pass": true,
-      "detail": "🚀 Request received Request received. We'll email ana@acme.com with next steps, including the invoice for your first 30-day period (card or bank wire). Nothing ",
+      "detail": "🚀 Request received Request recorded, but our inbox isn't notified automatically yet. To make sure we see it right away, send it to us with the button below. We",
       "level": "pass"
     },
     {
@@ -955,6 +955,30 @@
       "desc": "/does-not-exist: loads (404 status), no errors, no horizontal scroll at 390px",
       "pass": true,
       "detail": "status=404 {\"sw\":390,\"iw\":390} ",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "plan-param-preselects",
+      "desc": "/deploy?plan=commander opens with Commander selected (the pricing buttons promise that)",
+      "pass": true,
+      "detail": "commander",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "signup-notified-promise",
+      "desc": "with a sink configured: one-name signup (no last name) succeeds, promises the reply and the invoice, shows no fallback button",
+      "pass": true,
+      "detail": "Request received. We'll email m@acme.com with next steps, including the invoice for your first 30-day period (card or bank wire). Nothing is charged automatically.",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "signup-sink-received",
+      "desc": "the sink received the request with plan, company and email",
+      "pass": true,
+      "detail": "{\"text\":\"New Squadron request: Acme (Commander)\\nName: Madonna\\nEmail: m@acme.com\\nCompany: Acme\\nPlan: Commander\\nMonthly call volume: 500-2000\\nUse case: supp",
       "level": "pass"
     }
   ]

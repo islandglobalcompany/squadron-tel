@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deploy Your Squad — Squadron</title>
-<meta name="description" content="Request AI voice and chat support agents for your business. Plans from $99 per 30 days, prepaid by card or bank wire.">
+<title>Request Your Squad — Squadron</title>
+<meta name="description" content="Request AI voice and chat support agents for your business. We reply by email with next steps and an invoice. Plans from $99 per 30 days, prepaid by card or bank wire.">
 <style>
   :root { --navy: #0a0e1a; --navy2: #111827; --gold: #DEFF00; --gold2: #FFD700; --white: #fff; --mid: #8b9ab0; --card: #141c2e; --border: #1e2d45; --success: #22c55e; --radius: 12px; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -28,12 +28,13 @@
   .step-item.active .step-label { color:var(--gold); }
   .form-card { background:var(--card); border:1px solid var(--border); border-radius:20px; max-width:520px; margin:0 auto; padding:40px; }
   .plan-toggle { display:flex; gap:12px; margin-bottom:32px; }
-  .plan-opt { flex:1; border:2px solid var(--border); border-radius:var(--radius); padding:16px; cursor:pointer; transition:all 0.2s; text-align:center; }
+  .plan-opt { display:block; background:transparent; color:inherit; font:inherit; flex:1; border:2px solid var(--border); border-radius:var(--radius); padding:16px; cursor:pointer; transition:all 0.2s; text-align:center; }
   .plan-opt:hover { border-color:rgba(222,255,0,0.4); }
   .plan-opt.selected { border-color:var(--gold); background:rgba(222,255,0,0.05); }
-  .plan-name { font-weight:800; font-size:16px; margin-bottom:4px; }
-  .plan-price { color:var(--gold); font-weight:700; font-size:20px; }
-  .plan-detail { color:var(--mid); font-size:12px; margin-top:4px; }
+  .plan-name { display:block; font-weight:800; font-size:16px; margin-bottom:4px; }
+  .plan-price { display:block; color:var(--gold); font-weight:700; font-size:20px; }
+  .plan-detail { display:block; color:var(--mid); font-size:12px; margin-top:4px; }
+  .plan-opt:focus-visible, .submit-btn:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
   .plan-opt.selected .plan-name { color:var(--gold); }
   .plan-free-badge { display:inline-block; background:var(--gold); color:var(--navy); font-size:10px; font-weight:800; padding:2px 8px; border-radius:99px; margin-top:6px; }
   .form-group { margin-bottom:20px; }
@@ -75,40 +76,41 @@
 </nav>
 <div style="padding:32px 24px 0;">
   <div class="steps">
-    <div class="step-item active"><div class="step-num">1</div><div class="step-label">Your info</div></div>
-    <div class="step-item"><div class="step-num">2</div><div class="step-label">Pick a plan</div></div>
-    <div class="step-item"><div class="step-num">3</div><div class="step-label">Deploy agents</div></div>
+    <div class="step-item active"><div class="step-num">1</div><div class="step-label">Your request</div></div>
+    <div class="step-item"><div class="step-num">2</div><div class="step-label">We email you</div></div>
+    <div class="step-item"><div class="step-num">3</div><div class="step-label">Set up together</div></div>
   </div>
 </div>
 <div class="deploy-hero">
   <div class="deploy-badge">Prepaid plans from $99 per 30 days</div>
-  <h1>Launch Your<br><span>AI Support Squad</span></h1>
-  <p>Set up your voice and chat agents in minutes. No engineers needed. Plans are prepaid for 30 days and nothing renews automatically.</p>
+  <h1>Request Your<br><span>AI Support Squad</span></h1>
+  <p>Pick a plan and tell us about your business. We reply by email with next steps and an invoice for your first 30-day period. This form charges nothing, and plans never renew automatically.</p>
 </div>
 <div id="formCard" class="form-card">
   <div class="plan-toggle">
-    <div class="plan-opt selected" onclick="selectPlan('scout',this)"><div class="plan-name">Scout</div><div class="plan-price">$99<span style="font-size:14px;font-weight:400;color:var(--mid)">/mo</span></div><div class="plan-detail">250 voice min · 3 agents</div></div>
-    <div class="plan-opt" onclick="selectPlan('commander',this)"><div class="plan-name">Commander</div><div class="plan-price">$299<span style="font-size:14px;font-weight:400;color:var(--mid)">/mo</span></div><div class="plan-detail">1,000 min · API access</div></div>
-    <div class="plan-opt" onclick="selectPlan('hq',this)"><div class="plan-name">HQ</div><div class="plan-price">$799<span style="font-size:14px;font-weight:400;color:var(--mid)">/mo</span></div><div class="plan-detail">Unlimited · White-label</div></div>
+    <button type="button" class="plan-opt selected" data-plan="scout" aria-pressed="true" onclick="selectPlan('scout',this)"><span class="plan-name">Scout</span><span class="plan-price">$99<span style="font-size:14px;font-weight:400;color:var(--mid)">/30 days</span></span><span class="plan-detail">250 voice min · 3 agents</span></button>
+    <button type="button" class="plan-opt" data-plan="commander" aria-pressed="false" onclick="selectPlan('commander',this)"><span class="plan-name">Commander</span><span class="plan-price">$299<span style="font-size:14px;font-weight:400;color:var(--mid)">/30 days</span></span><span class="plan-detail">1,000 min · 12 agents</span></button>
+    <button type="button" class="plan-opt" data-plan="hq" aria-pressed="false" onclick="selectPlan('hq',this)"><span class="plan-name">HQ</span><span class="plan-price">$799<span style="font-size:14px;font-weight:400;color:var(--mid)">/30 days</span></span><span class="plan-detail">Unlimited min · 24 agents</span></button>
   </div>
   <form id="deployForm" onsubmit="handleDeploy(event)">
     <div class="form-row">
-      <div class="form-group"><label>First name</label><input type="text" id="firstName" placeholder="Alex" required autocomplete="given-name"></div>
-      <div class="form-group"><label>Last name</label><input type="text" id="lastName" placeholder="Rivera" required autocomplete="family-name"></div>
+      <div class="form-group"><label for="firstName">First name</label><input type="text" id="firstName" placeholder="Alex" required autocomplete="given-name"></div>
+      <div class="form-group"><label for="lastName">Last name (optional)</label><input type="text" id="lastName" placeholder="Rivera" autocomplete="family-name"></div>
     </div>
-    <div class="form-group"><label>Work email</label><input type="email" id="workEmail" placeholder="alex@yourcompany.com" required autocomplete="email"></div>
-    <div class="form-group"><label>Company name</label><input type="text" id="company" placeholder="Acme Corp" required autocomplete="organization"></div>
+    <div class="form-group"><label for="workEmail">Work email</label><input type="email" id="workEmail" placeholder="alex@yourcompany.com" required autocomplete="email"></div>
+    <div class="form-group"><label for="company">Company name</label><input type="text" id="company" placeholder="Acme Corp" required autocomplete="organization"></div>
     <div class="form-row">
-      <div class="form-group"><label>Monthly call volume</label><select id="callVolume"><option value="under500">Under 500</option><option value="500-2000" selected>500 – 2,000</option><option value="2000-10000">2,000 – 10,000</option><option value="10000+">10,000+</option></select></div>
-      <div class="form-group"><label>Primary use case</label><select id="useCase"><option value="support" selected>Customer support</option><option value="sales">Sales & outreach</option><option value="scheduling">Scheduling</option><option value="other">Other</option></select></div>
+      <div class="form-group"><label for="callVolume">Monthly call volume</label><select id="callVolume"><option value="under500">Under 500</option><option value="500-2000" selected>500 – 2,000</option><option value="2000-10000">2,000 – 10,000</option><option value="10000+">10,000+</option></select></div>
+      <div class="form-group"><label for="useCase">Primary use case</label><select id="useCase"><option value="support" selected>Customer support</option><option value="sales">Sales & outreach</option><option value="scheduling">Scheduling</option><option value="other">Other</option></select></div>
     </div>
     <div id="acceptBox"></div>
     <button type="submit" class="submit-btn" id="submitBtn">Request my squad →</button>
+    <p id="gateHint" style="text-align:center;color:var(--mid);font-size:13px;margin-top:10px;">Tick the two boxes above to enable the button.</p>
     <p id="formNote" style="text-align:center;color:var(--mid);font-size:13px;margin-top:12px;">Submitting this form does not charge you. We email an invoice for your first 30-day period.</p>
     <p id="formError" role="alert" style="display:none;text-align:center;color:#ff7b7b;font-size:14px;margin-top:12px;"></p>
   </form>
   <div class="proof-strip">
-    <div class="proof-item">📞 Voice, chat and SMS agents</div>
+    <div class="proof-item">📞 Voice and chat agents</div>
     <div class="proof-item">🔒 Encrypted in transit</div>
     <div class="proof-item">💳 Pay by card or bank wire</div>
     <div class="proof-item">🔄 Nothing auto-renews</div>
@@ -118,17 +120,25 @@
   <div class="success-icon">🚀</div>
   <h2>Request <span>received</span></h2>
   <p id="successMsg">We will email you with next steps.</p>
+  <a id="emailUs" class="submit-btn" style="display:none;text-decoration:none;text-align:center;margin-bottom:24px" href="mailto:info@squadron.tel">Email my request to info@squadron.tel →</a>
   
   <div class="next-steps">
     <a href="mailto:info@squadron.tel?subject=My%20knowledge%20base" class="next-step-card"><div class="next-step-num">NEXT</div><div class="next-step-title">Send your content</div><div class="next-step-desc">FAQs, PDFs or help-center links for your agents to learn from</div></a>
-    <a href="mailto:info@squadron.tel?subject=Phone%20setup" class="next-step-card"><div class="next-step-num">THEN</div><div class="next-step-title">Plan your phone line</div><div class="next-step-desc">Get a new number or forward the one you already have</div></a>
+    <a href="mailto:info@squadron.tel?subject=Phone%20setup" class="next-step-card"><div class="next-step-num">THEN</div><div class="next-step-title">Plan your phone line</div><div class="next-step-desc">A new number or forwarding the one you already have, planned with you</div></a>
   </div>
 </div>
 <div style="height:80px;"></div>
 <script>
 let selectedPlan = 'scout';
-function selectPlan(plan, el) { selectedPlan = plan; document.querySelectorAll('.plan-opt').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); }
-(function() { const params = new URLSearchParams(window.location.search); const email = params.get('email'); if (email) document.getElementById('workEmail').value = decodeURIComponent(email); })();
+function selectPlan(plan, el) { selectedPlan = plan; document.querySelectorAll('.plan-opt').forEach(o => { o.classList.remove('selected'); o.setAttribute('aria-pressed', 'false'); }); el.classList.add('selected'); el.setAttribute('aria-pressed', 'true'); }
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const email = params.get('email');
+  if (email) document.getElementById('workEmail').value = email;
+  const want = params.get('plan');
+  const el = want && document.querySelector('.plan-opt[data-plan="' + want.replace(/[^a-z]/gi, '') + '"]');
+  if (el) selectPlan(want, el);
+})();
 async function handleDeploy(e) {
   e.preventDefault();
   if (!SQA.ok('d', { cert: true })) return;
@@ -151,12 +161,19 @@ async function handleDeploy(e) {
     return;
   }
   document.getElementById('successMsg').textContent = result.message || ('We will email ' + data.email + ' with next steps.');
+  if (result.delivered === false) {
+    const body = ['Plan: ' + data.plan, 'Name: ' + (data.firstName + ' ' + data.lastName).trim(), 'Email: ' + data.email, 'Company: ' + data.company, 'Monthly call volume: ' + data.callVolume, 'Use case: ' + data.useCase].join('\n');
+    const a = document.getElementById('emailUs');
+    a.href = 'mailto:info@squadron.tel?subject=' + encodeURIComponent('Squadron request: ' + data.company) + '&body=' + encodeURIComponent(body);
+    a.style.display = 'block';
+  }
   document.getElementById('formCard').style.display = 'none';
   document.getElementById('successCard').style.display = 'block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-function copySnippet() { const text = document.getElementById('snippetCode').textContent; navigator.clipboard.writeText(text).then(() => { const btn = document.querySelector('.copy-btn'); btn.textContent = '✓ Copied!'; setTimeout(() => { btn.textContent = 'Copy snippet'; }, 2000); }); }
 document.getElementById('acceptBox').innerHTML = SQA.html('d', { cert: true }); SQA.bind('d', '#submitBtn', { cert: true });
+function gateHint() { document.getElementById('gateHint').style.display = SQA.ok('d', { cert: true }) ? 'none' : 'block'; }
+['d_t', 'd_c'].forEach(id => document.getElementById(id).addEventListener('change', gateHint)); gateHint();
 </script>
 <script>/*island-down*/if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("/island-sw.js").catch(function(){})})</script>
 </body>

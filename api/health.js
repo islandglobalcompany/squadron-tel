@@ -1,6 +1,7 @@
 // /api/health.js — what is live on this deployment (no secrets, no spend).
 import { gwToken } from '../lib/gateway.js';
 import { escalationNumber } from '../lib/twilio.js';
+import { sinksConfigured } from './signup.js';
 
 export default function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -12,5 +13,7 @@ export default function handler(req, res) {
     realtimeSpeechToSpeech: Boolean(process.env.OPENAI_API_KEY),
     twilioSignatureCheck: Boolean(process.env.TWILIO_AUTH_TOKEN),
     escalationNumberConfigured: Boolean(escalationNumber()),
+    // true when a plan request can notify a person (email or webhook); false means requests only reach the logs
+    signupNotifications: Object.values(sinksConfigured()).some(Boolean),
   });
 }

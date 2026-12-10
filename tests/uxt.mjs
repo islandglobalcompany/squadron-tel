@@ -41,8 +41,8 @@ const PAGES = { 'index.html': read('index.html'), 'deploy.html': read('deploy.ht
 {
   const A = 'static';
   for (const [f, html] of Object.entries(PAGES)) {
-    const claims = facts.falseClaims(visibleText(html));
-    note(A, `claims:${f}`, `${f}: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises)`, claims.length === 0, claims.join('; '));
+    const claims = facts.falseClaims(visibleText(html), { legal: /^(terms|privacy)\.html$/.test(f) });
+    note(A, `claims:${f}`, `${f}: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials)`, claims.length === 0, claims.join('; '));
     const hash = [...html.matchAll(/<a\b[^>]*?\shref=(["'])(#?|javascript:[^"']*)\1/gi)];
     note(A, `placeholder-links:${f}`, `${f}: no placeholder links (href="#", empty, javascript:)`, hash.length === 0, hash.map((m) => m[0].slice(0, 80)).join(' | '));
     const ids = new Set([...html.matchAll(/\sid=["']([^"']+)["']/g)].map((m) => m[1]));
@@ -232,7 +232,7 @@ const AREA = { home: 'homepage', voice: 'voices', demo: 'live demo', chat: 'chat
   const hero = await page.$$eval('#speakLiveBtn, .hero-actions a', (els) => els.map((e) => e.getAttribute('href')));
   note(AREA.home, 'hero-links-real', 'hero buttons have real hrefs', hero.every((h) => h && h !== '#'), hero.join(', '));
   // terminal
-  const typed = await waitFor(() => page.$eval('#terminalOutput', (e) => /escalate_to/.test(e.textContent)).catch(() => false), 10000);
+  const typed = await waitFor(() => page.$eval('#terminalOutput', (e) => /widget\.js/.test(e.textContent)).catch(() => false), 10000);
   note(AREA.home, 'terminal-types', 'hero terminal finishes typing its command within 10 s', typed, await page.$eval('#terminalOutput', (e) => `${e.textContent.length} chars so far`).catch(() => ''));
   const success = await waitFor(() => page.$eval('#successBox', (e) => e.classList.contains('visible')).catch(() => false), 9000);
   note(AREA.home, 'terminal-success', 'terminal shows its success box', success);
@@ -271,7 +271,7 @@ for (const w of [390, 360, 768]) {
   resetServer();
   const page = await newPage({ reducedMotion: 'reduce' });
   await page.goto(BASE + '/', { waitUntil: 'load' });
-  const ok = await waitFor(() => page.$eval('#terminalOutput', (e) => /escalate_to/.test(e.textContent)).catch(() => false), 4000);
+  const ok = await waitFor(() => page.$eval('#terminalOutput', (e) => /widget\.js/.test(e.textContent)).catch(() => false), 4000);
   note(AREA.home, 'reduced-motion-terminal', 'with reduced motion the terminal text appears without the typing animation', ok);
   await page.__ctx.close();
 }
@@ -498,7 +498,8 @@ for (const w of [1440, 390]) {
   await page.click('#submitBtn');
   const succ = await waitFor(() => page.$eval('#successCard', (e) => getComputedStyle(e).display !== 'none').catch(() => false), 4000);
   const msg = await page.$eval('#successMsg', (e) => e.textContent);
-  note(AREA.deploy, 'submit-success-honest', 'success message is the server\'s: request received, invoice by card or wire, nothing auto-charged', succ && /Request received/.test(msg) && /Nothing is charged automatically/.test(msg), msg);
+  const mailBtn = await page.$eval('#emailUs', (e) => ({ shown: getComputedStyle(e).display !== 'none', href: decodeURIComponent(e.getAttribute('href')) }));
+  note(AREA.deploy, 'submit-success-unnotified-honest', 'with no notification sink configured the page says so and offers a one-click email with the details, instead of promising a reply', succ && /isn't notified automatically/.test(msg) && mailBtn.shown && /^mailto:info@squadron\.tel/.test(mailBtn.href) && /ana@acme\.com/.test(mailBtn.href) && /Acme/.test(mailBtn.href), msg + ' | ' + JSON.stringify(mailBtn));
   const sentBody = callsTo('/api/signup', 'POST').pop();
   note(AREA.deploy, 'submit-payload', 'form posts name, email, company, plan and the acceptance flags', !!sentBody && sentBody.body.email === 'ana@acme.com' && sentBody.body.terms === true && sentBody.body.cert === true && sentBody.body.plan === 'scout', JSON.stringify(sentBody && sentBody.body).slice(0, 200));
   const successText = await page.evaluate(() => document.getElementById('successCard').innerText);
@@ -515,6 +516,31 @@ for (const [route, label] of [['/terms', 'terms'], ['/privacy', 'privacy'], ['/d
   const o = await overflow(page);
   note(AREA.pages, `page-${label}`, `${route}: loads (${label === '404' ? '404 status' : '200'}), no errors, no horizontal scroll at 390px`, (label === '404' ? resp.status() === 404 : resp.status() === 200) && page.__pageErrors.length === 0 && o.sw <= o.iw + 1, `status=${resp.status()} ${JSON.stringify(o)} ${page.__pageErrors.join('|')}`);
   await page.__ctx.close();
+}
+
+// ---- signup with a notification sink configured: the page may promise a reply, and a person was told
+{
+  resetServer();
+  const got = [];
+  const hook = http.createServer((req, res) => { let b = ''; req.on('data', (c) => (b += c)); req.on('end', () => { got.push(b); res.writeHead(200); res.end('ok'); }); });
+  await new Promise((r) => hook.listen(0, '127.0.0.1', r));
+  process.env.SIGNUP_WEBHOOK_URL = `http://127.0.0.1:${hook.address().port}/hook`;
+  const page = await newPage();
+  await page.goto(BASE + '/deploy?plan=commander', { waitUntil: 'load' });
+  const pre = await page.$eval('.plan-opt.selected', (e) => e.dataset.plan);
+  note(AREA.deploy, 'plan-param-preselects', '/deploy?plan=commander opens with Commander selected (the pricing buttons promise that)', pre === 'commander', pre);
+  await page.fill('#firstName', 'Madonna'); await page.fill('#workEmail', 'm@acme.com'); await page.fill('#company', 'Acme');
+  for (const id of ['d_t', 'd_c']) await page.check('#' + id);
+  await page.click('#submitBtn');
+  const ok = await waitFor(() => page.$eval('#successCard', (e) => getComputedStyle(e).display !== 'none').catch(() => false), 4000);
+  const msg = await page.$eval('#successMsg', (e) => e.textContent);
+  const shown = await page.$eval('#emailUs', (e) => getComputedStyle(e).display !== 'none');
+  note(AREA.deploy, 'signup-notified-promise', 'with a sink configured: one-name signup (no last name) succeeds, promises the reply and the invoice, shows no fallback button', ok && /Request received/.test(msg) && /Nothing is charged automatically/.test(msg) && !shown, msg);
+  const hit = got.join('');
+  note(AREA.deploy, 'signup-sink-received', 'the sink received the request with plan, company and email', /Commander/.test(hit) && /Acme/.test(hit) && /m@acme\.com/.test(hit), hit.slice(0, 160));
+  delete process.env.SIGNUP_WEBHOOK_URL;
+  await page.__ctx.close();
+  hook.close();
 }
 
 await browser.close();
