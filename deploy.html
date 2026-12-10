@@ -74,6 +74,7 @@
   <a class="nav-logo" href="/">SQUADRON</a>
   <a class="nav-back" href="/">← Back to site</a>
 </nav>
+<main id="main">
 <div style="padding:32px 24px 0;">
   <div class="steps">
     <div class="step-item active"><div class="step-num">1</div><div class="step-label">Your request</div></div>
@@ -129,13 +130,17 @@
   </div>
 </div>
 <div style="height:80px;"></div>
+</main>
 <script>
 let selectedPlan = 'scout';
 function selectPlan(plan, el) { selectedPlan = plan; document.querySelectorAll('.plan-opt').forEach(o => { o.classList.remove('selected'); o.setAttribute('aria-pressed', 'false'); }); el.classList.add('selected'); el.setAttribute('aria-pressed', 'true'); }
 (function() {
   const params = new URLSearchParams(window.location.search);
-  const email = params.get('email');
+  // The home-page box leaves the address in this tab's session storage. An old ?email= link still pre-fills, then is removed from the address bar.
+  let email = params.get('email');
+  try { if (!email) email = sessionStorage.getItem('squadronEmail'); sessionStorage.removeItem('squadronEmail'); } catch (_) {}
   if (email) document.getElementById('workEmail').value = email;
+  if (params.has('email')) { params.delete('email'); const q = params.toString(); try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch (_) {} }
   const want = params.get('plan');
   const el = want && document.querySelector('.plan-opt[data-plan="' + want.replace(/[^a-z]/gi, '') + '"]');
   if (el) selectPlan(want, el);

@@ -1,6 +1,6 @@
 # UX test results
 
-130 checks, 129 passed, 0 failed, 1 known issues.
+153 checks, 152 passed, 0 failed, 1 known issues.
 
 | area | check | result |
 |---|---|---|
@@ -40,7 +40,7 @@
 | static | 404.html: every <img> has alt text | pass |
 | static | 404.html: every button has an accessible name | pass |
 | static | 404.html: one support address (info@squadron.tel) everywhere | pass |
-| static | index.html: all 4 inline scripts parse | pass |
+| static | index.html: all 5 inline scripts parse | pass |
 | static | index.html: every inline event handler calls a defined function | pass |
 | static | deploy.html: all 2 inline scripts parse | pass |
 | static | deploy.html: every inline event handler calls a defined function | pass |
@@ -134,3 +134,26 @@
 | deploy page | /deploy?plan=commander opens with Commander selected (the pricing buttons promise that) | pass |
 | deploy page | with a sink configured: one-name signup (no last name) succeeds, promises the reply and the invoice, shows no fallback button | pass |
 | deploy page | the sink received the request with plan, company and email | pass |
+| deploy page | typing an email in the home-page box opens /deploy with it pre-filled and NOT in the web address, and the stored copy is cleared once read | pass |
+| deploy page | an old /deploy?email= link still pre-fills, then the address is removed from the address bar (plan kept) | pass |
+| page weight | no video starts by itself on load: every <video> has preload="none" and no autoplay attribute | pass |
+| page weight | agent pictures load as ~640 px WebP, never as the full-size PNG (kept only as an error fallback) | pass |
+| page weight | every agent picture declares width and height (no layout shift) and loads lazily | pass |
+| page weight | desktop: no video is requested on page load; scrolling an animated card into view starts it | pass |
+| page weight | desktop: scrolling the whole page requests only the small WebP pictures, no full-size PNG | pass |
+| page weight | phone: no video is ever requested (still pictures only) and the "Animated" badge is not shown | pass |
+| page weight | reduced-motion setting: no video is requested | pass |
+| accessibility | home page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
+| accessibility | deploy page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
+| accessibility | terms page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
+| accessibility | privacy page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
+| accessibility | 404 page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
+| accessibility | home page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
+| accessibility | deploy page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
+| accessibility | terms page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
+| accessibility | privacy page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
+| accessibility | 404 page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
+| accessibility | keyboard: with the chat closed, Tab never lands inside the hidden chat window | pass |
+| accessibility | keyboard: opening the chat from the button marks it expanded and moves focus to the message box | pass |
+| accessibility | home page with the chat dialog open: no axe-core violations | pass |
+| accessibility | keyboard: Escape closes the chat and returns focus to the chat button | pass |

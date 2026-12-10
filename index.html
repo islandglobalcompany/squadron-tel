@@ -454,8 +454,8 @@ nav{
 .price-card.featured .price-plan{color:var(--navy);}
 .price-amount{font-family:'Barlow Condensed',sans-serif;font-size:72px;font-weight:900;line-height:1;margin-bottom:4px;}
 .price-card.featured .price-amount{color:var(--navy);}
-.price-period{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:32px;}
-.price-card.featured .price-period{color:rgba(7,16,43,0.5);}
+.price-period{font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:32px;}
+.price-card.featured .price-period{color:rgba(7,16,43,0.72);}
 .price-divider{height:1px;background:rgba(255,255,255,0.07);margin-bottom:24px;}
 .price-card.featured .price-divider{background:rgba(7,16,43,0.15);}
 .price-features{list-style:none;margin-bottom:36px;}
@@ -528,10 +528,10 @@ footer{
 }
 .footer-logo{display:inline-block;text-decoration:none;margin-bottom:12px;line-height:0;}
 .footer-logo-svg{height:26px;width:auto;display:block;overflow:visible;}
-.footer-copy{font-size:12px;color:rgba(255,255,255,0.22);}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.58);}
 .footer-links{display:flex;gap:28px;}
-.footer-links a{font-size:12px;color:rgba(255,255,255,0.28);text-decoration:none;transition:color 0.2s;}
-.footer-links a:hover{color:rgba(255,255,255,0.65);}
+.footer-links a{font-size:12px;color:rgba(255,255,255,0.62);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:#fff;}
 
 /* RESPONSIVE */
 @media(max-width:1200px){.portrait-grid{grid-template-columns:repeat(4,1fr);}}
@@ -579,7 +579,7 @@ footer{
   color:var(--signal);line-height:1;
   margin-bottom:6px;
 }
-.metric-label{font-size:12px;color:rgba(255,255,255,0.4);letter-spacing:0.06em;text-transform:uppercase;font-weight:600;}
+.metric-label{font-size:12px;color:rgba(255,255,255,0.6);letter-spacing:0.06em;text-transform:uppercase;font-weight:600;}
 
 /* TESTIMONIALS */
 .testimonials-section{padding:120px 48px;overflow:hidden;}
@@ -650,7 +650,7 @@ footer{
 .roi-breakdown{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;}
 .roi-item{text-align:center;}
 .roi-item-num{font-size:28px;font-weight:800;color:#fff;}
-.roi-item-lbl{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.08em;text-transform:uppercase;margin-top:4px;}
+.roi-item-lbl{font-size:11px;color:rgba(255,255,255,0.6);letter-spacing:0.08em;text-transform:uppercase;margin-top:4px;}
 
 /* FAQ */
 .faq-section{padding:120px 48px;}
@@ -722,10 +722,10 @@ details[open] .faq-q{color:var(--signal);}
   background:#0d1530;border:1px solid rgba(255,255,255,0.12);
   border-radius:20px;box-shadow:0 40px 80px rgba(0,0,0,0.7);
   display:flex;flex-direction:column;overflow:hidden;
-  transform:scale(0.8) translateY(40px);opacity:0;pointer-events:none;
-  transition:all 0.3s cubic-bezier(0.16,1,0.3,1);
+  transform:scale(0.8) translateY(40px);opacity:0;pointer-events:none;visibility:hidden;
+  transition:transform 0.3s cubic-bezier(0.16,1,0.3,1),opacity 0.3s cubic-bezier(0.16,1,0.3,1),visibility 0s linear 0.3s;
 }
-#sqChatWindow.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all;}
+#sqChatWindow.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all;visibility:visible;transition-delay:0s;}
 .sqchat-header{
   background:rgba(206,235,0,0.1);border-bottom:1px solid rgba(255,255,255,0.08);
   padding:16px 20px;display:flex;align-items:center;gap:12px;flex-shrink:0;
@@ -827,6 +827,7 @@ details[open] .faq-q{color:var(--signal);}
   <a href="/deploy" class="nav-cta">Get started →</a>
 </nav>
 
+<main id="main">
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-copy">
@@ -885,7 +886,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- LUNA - animated -->
     <div class="portrait-card" data-agent="0" data-name="Luna">
-      <video autoplay loop muted playsinline preload="metadata" poster="https://cdn.midjourney.com/99aae468-d1e6-4494-a7b2-35b80472ebed/0_0.png" aria-label="Luna"><source src="https://cdn.midjourney.com/video/14364e4e-2e53-45d9-98d6-6730b0e3258b/0.mp4" type="video/mp4"></video>
+      <video loop muted playsinline preload="none" poster="https://cdn.midjourney.com/99aae468-d1e6-4494-a7b2-35b80472ebed/0_0_640_N.webp" aria-label="Luna"><source src="https://cdn.midjourney.com/video/14364e4e-2e53-45d9-98d6-6730b0e3258b/0.mp4" type="video/mp4"></video>
       <div class="portrait-overlay"><div class="portrait-name">Luna</div><div class="portrait-role">Midnight Escalations</div></div>
       <div class="portrait-live-badge">Animated</div>
       <button class="voice-btn" onclick="previewVoice(0,this)" aria-label="Preview Luna voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
@@ -894,7 +895,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- WREN -->
     <div class="portrait-card" data-agent="1" data-name="Wren">
-      <img src="https://cdn.midjourney.com/6f194acd-806e-47a3-a36e-adf434106937/0_0.png" alt="Wren" loading="lazy">
+      <img src="https://cdn.midjourney.com/6f194acd-806e-47a3-a36e-adf434106937/0_0_640_N.webp" srcset="https://cdn.midjourney.com/6f194acd-806e-47a3-a36e-adf434106937/0_0_384_N.webp 384w, https://cdn.midjourney.com/6f194acd-806e-47a3-a36e-adf434106937/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Wren" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/6f194acd-806e-47a3-a36e-adf434106937/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Wren</div><div class="portrait-role">Live Chat</div></div>
       <button class="voice-btn" onclick="previewVoice(1,this)" aria-label="Preview Wren voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -902,7 +903,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- VERA -->
     <div class="portrait-card" data-agent="2" data-name="Vera">
-      <img src="https://cdn.midjourney.com/15f7b038-b8c0-4366-bad3-d48df37dded4/0_0.png" alt="Vera" loading="lazy">
+      <img src="https://cdn.midjourney.com/15f7b038-b8c0-4366-bad3-d48df37dded4/0_0_640_N.webp" srcset="https://cdn.midjourney.com/15f7b038-b8c0-4366-bad3-d48df37dded4/0_0_384_N.webp 384w, https://cdn.midjourney.com/15f7b038-b8c0-4366-bad3-d48df37dded4/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Vera" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/15f7b038-b8c0-4366-bad3-d48df37dded4/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Vera</div><div class="portrait-role">Returns &amp; Refunds</div></div>
       <button class="voice-btn" onclick="previewVoice(2,this)" aria-label="Preview Vera voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -910,7 +911,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- ATLAS -->
     <div class="portrait-card" data-agent="3" data-name="Atlas">
-      <img src="https://cdn.midjourney.com/f1e87d13-e2ef-4832-8af4-ca17611e296c/0_0.png" alt="Atlas" loading="lazy">
+      <img src="https://cdn.midjourney.com/f1e87d13-e2ef-4832-8af4-ca17611e296c/0_0_640_N.webp" srcset="https://cdn.midjourney.com/f1e87d13-e2ef-4832-8af4-ca17611e296c/0_0_384_N.webp 384w, https://cdn.midjourney.com/f1e87d13-e2ef-4832-8af4-ca17611e296c/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Atlas" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/f1e87d13-e2ef-4832-8af4-ca17611e296c/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Atlas</div><div class="portrait-role">Technical Depth</div></div>
       <button class="voice-btn" onclick="previewVoice(3,this)" aria-label="Preview Atlas voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -918,7 +919,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- ECHO -->
     <div class="portrait-card" data-agent="4" data-name="Echo">
-      <img src="https://cdn.midjourney.com/c00c635d-69b4-4e40-bee5-a9cf0c6e1d1a/0_0.png" alt="Echo" loading="lazy">
+      <img src="https://cdn.midjourney.com/c00c635d-69b4-4e40-bee5-a9cf0c6e1d1a/0_0_640_N.webp" srcset="https://cdn.midjourney.com/c00c635d-69b4-4e40-bee5-a9cf0c6e1d1a/0_0_384_N.webp 384w, https://cdn.midjourney.com/c00c635d-69b4-4e40-bee5-a9cf0c6e1d1a/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Echo" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/c00c635d-69b4-4e40-bee5-a9cf0c6e1d1a/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Echo</div><div class="portrait-role">FAQ Rapid-Fire</div></div>
       <button class="voice-btn" onclick="previewVoice(4,this)" aria-label="Preview Echo voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -926,7 +927,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- LYRA -->
     <div class="portrait-card" data-agent="5" data-name="Lyra">
-      <img src="https://cdn.midjourney.com/30415098-3861-4398-8385-76dde6bc4f62/0_0.png" alt="Lyra" loading="lazy">
+      <img src="https://cdn.midjourney.com/30415098-3861-4398-8385-76dde6bc4f62/0_0_640_N.webp" srcset="https://cdn.midjourney.com/30415098-3861-4398-8385-76dde6bc4f62/0_0_384_N.webp 384w, https://cdn.midjourney.com/30415098-3861-4398-8385-76dde6bc4f62/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Lyra" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/30415098-3861-4398-8385-76dde6bc4f62/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Lyra</div><div class="portrait-role">Onboarding Flow</div></div>
       <button class="voice-btn" onclick="previewVoice(5,this)" aria-label="Preview Lyra voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -934,7 +935,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- REX - animated -->
     <div class="portrait-card" data-agent="6" data-name="Rex">
-      <video autoplay loop muted playsinline preload="metadata" poster="https://cdn.midjourney.com/8a8692ed-a25f-4504-b891-aaa69bbaa1d7/0_0.png" aria-label="Rex"><source src="https://cdn.midjourney.com/video/d9906b53-9a82-4df5-894a-52212813a8a8/0.mp4" type="video/mp4"></video>
+      <video loop muted playsinline preload="none" poster="https://cdn.midjourney.com/8a8692ed-a25f-4504-b891-aaa69bbaa1d7/0_0_640_N.webp" aria-label="Rex"><source src="https://cdn.midjourney.com/video/d9906b53-9a82-4df5-894a-52212813a8a8/0.mp4" type="video/mp4"></video>
       <div class="portrait-overlay"><div class="portrait-name">Rex</div><div class="portrait-role">Tier 1 Triage</div></div>
       <div class="portrait-live-badge">Animated</div>
       <button class="voice-btn" onclick="previewVoice(6,this)" aria-label="Preview Rex voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
@@ -943,7 +944,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- IRIS -->
     <div class="portrait-card" data-agent="7" data-name="Iris">
-      <img src="https://cdn.midjourney.com/dadccaca-9d6b-4427-a851-3b01f5f83f2e/0_0.png" alt="Iris" loading="lazy">
+      <img src="https://cdn.midjourney.com/dadccaca-9d6b-4427-a851-3b01f5f83f2e/0_0_640_N.webp" srcset="https://cdn.midjourney.com/dadccaca-9d6b-4427-a851-3b01f5f83f2e/0_0_384_N.webp 384w, https://cdn.midjourney.com/dadccaca-9d6b-4427-a851-3b01f5f83f2e/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Iris" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/dadccaca-9d6b-4427-a851-3b01f5f83f2e/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Iris</div><div class="portrait-role">Account Recovery</div></div>
       <button class="voice-btn" onclick="previewVoice(7,this)" aria-label="Preview Iris voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -951,7 +952,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- LEO -->
     <div class="portrait-card" data-agent="8" data-name="Leo">
-      <img src="https://cdn.midjourney.com/30fa7e56-8e91-4862-a833-b4bf0918b649/0_0.png" alt="Leo" loading="lazy">
+      <img src="https://cdn.midjourney.com/30fa7e56-8e91-4862-a833-b4bf0918b649/0_0_640_N.webp" srcset="https://cdn.midjourney.com/30fa7e56-8e91-4862-a833-b4bf0918b649/0_0_384_N.webp 384w, https://cdn.midjourney.com/30fa7e56-8e91-4862-a833-b4bf0918b649/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Leo" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/30fa7e56-8e91-4862-a833-b4bf0918b649/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Leo</div><div class="portrait-role">Billing &amp; Payments</div></div>
       <button class="voice-btn" onclick="previewVoice(8,this)" aria-label="Preview Leo voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -959,7 +960,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- NOVA -->
     <div class="portrait-card" data-agent="9" data-name="Nova">
-      <img src="https://cdn.midjourney.com/f977c933-a600-4c5f-96fd-3dcfb1a5a67c/0_0.png" alt="Nova" loading="lazy">
+      <img src="https://cdn.midjourney.com/f977c933-a600-4c5f-96fd-3dcfb1a5a67c/0_0_640_N.webp" srcset="https://cdn.midjourney.com/f977c933-a600-4c5f-96fd-3dcfb1a5a67c/0_0_384_N.webp 384w, https://cdn.midjourney.com/f977c933-a600-4c5f-96fd-3dcfb1a5a67c/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Nova" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/f977c933-a600-4c5f-96fd-3dcfb1a5a67c/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Nova</div><div class="portrait-role">Product Education</div></div>
       <button class="voice-btn" onclick="previewVoice(9,this)" aria-label="Preview Nova voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -967,7 +968,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- CRUZ -->
     <div class="portrait-card" data-agent="10" data-name="Cruz">
-      <img src="https://cdn.midjourney.com/c7a06d7c-1377-46a5-8a91-ecc4775bfba5/0_0.png" alt="Cruz" loading="lazy">
+      <img src="https://cdn.midjourney.com/c7a06d7c-1377-46a5-8a91-ecc4775bfba5/0_0_640_N.webp" srcset="https://cdn.midjourney.com/c7a06d7c-1377-46a5-8a91-ecc4775bfba5/0_0_384_N.webp 384w, https://cdn.midjourney.com/c7a06d7c-1377-46a5-8a91-ecc4775bfba5/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Cruz" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/c7a06d7c-1377-46a5-8a91-ecc4775bfba5/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Cruz</div><div class="portrait-role">Outbound Follow-up</div></div>
       <button class="voice-btn" onclick="previewVoice(10,this)" aria-label="Preview Cruz voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -975,7 +976,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- JADE -->
     <div class="portrait-card" data-agent="11" data-name="Jade">
-      <img src="https://cdn.midjourney.com/c53b068f-4bad-4eea-b767-615c1e1ea9d7/0_0.png" alt="Jade" loading="lazy">
+      <img src="https://cdn.midjourney.com/c53b068f-4bad-4eea-b767-615c1e1ea9d7/0_0_640_N.webp" srcset="https://cdn.midjourney.com/c53b068f-4bad-4eea-b767-615c1e1ea9d7/0_0_384_N.webp 384w, https://cdn.midjourney.com/c53b068f-4bad-4eea-b767-615c1e1ea9d7/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Jade" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/c53b068f-4bad-4eea-b767-615c1e1ea9d7/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Jade</div><div class="portrait-role">Enterprise Tier</div></div>
       <button class="voice-btn" onclick="previewVoice(11,this)" aria-label="Preview Jade voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -983,7 +984,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- ORION -->
     <div class="portrait-card" data-agent="12" data-name="Orion">
-      <img src="https://cdn.midjourney.com/1d0f1df1-7b21-4243-ba56-e21a3145d197/0_0.png" alt="Orion" loading="lazy">
+      <img src="https://cdn.midjourney.com/1d0f1df1-7b21-4243-ba56-e21a3145d197/0_0_640_N.webp" srcset="https://cdn.midjourney.com/1d0f1df1-7b21-4243-ba56-e21a3145d197/0_0_384_N.webp 384w, https://cdn.midjourney.com/1d0f1df1-7b21-4243-ba56-e21a3145d197/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Orion" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/1d0f1df1-7b21-4243-ba56-e21a3145d197/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Orion</div><div class="portrait-role">Scheduling &amp; Booking</div></div>
       <button class="voice-btn" onclick="previewVoice(12,this)" aria-label="Preview Orion voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -991,7 +992,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- SAGE -->
     <div class="portrait-card" data-agent="13" data-name="Sage">
-      <img src="https://cdn.midjourney.com/36f56290-b109-458a-a515-0fa5e140d123/0_0.png" alt="Sage" loading="lazy">
+      <img src="https://cdn.midjourney.com/36f56290-b109-458a-a515-0fa5e140d123/0_0_640_N.webp" srcset="https://cdn.midjourney.com/36f56290-b109-458a-a515-0fa5e140d123/0_0_384_N.webp 384w, https://cdn.midjourney.com/36f56290-b109-458a-a515-0fa5e140d123/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Sage" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/36f56290-b109-458a-a515-0fa5e140d123/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Sage</div><div class="portrait-role">Knowledge Base</div></div>
       <button class="voice-btn" onclick="previewVoice(13,this)" aria-label="Preview Sage voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -999,7 +1000,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- RIVER -->
     <div class="portrait-card" data-agent="14" data-name="River">
-      <img src="https://cdn.midjourney.com/22683970-8045-4b87-a235-35848114b322/0_0.png" alt="River" loading="lazy">
+      <img src="https://cdn.midjourney.com/22683970-8045-4b87-a235-35848114b322/0_0_640_N.webp" srcset="https://cdn.midjourney.com/22683970-8045-4b87-a235-35848114b322/0_0_384_N.webp 384w, https://cdn.midjourney.com/22683970-8045-4b87-a235-35848114b322/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="River" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/22683970-8045-4b87-a235-35848114b322/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">River</div><div class="portrait-role">Multi-language</div></div>
       <button class="voice-btn" onclick="previewVoice(14,this)" aria-label="Preview River voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -1007,7 +1008,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- FELIX -->
     <div class="portrait-card" data-agent="15" data-name="Felix">
-      <img src="https://cdn.midjourney.com/30144315-735d-4ab8-aa8f-d72582284f4d/0_0.png" alt="Felix" loading="lazy">
+      <img src="https://cdn.midjourney.com/30144315-735d-4ab8-aa8f-d72582284f4d/0_0_640_N.webp" srcset="https://cdn.midjourney.com/30144315-735d-4ab8-aa8f-d72582284f4d/0_0_384_N.webp 384w, https://cdn.midjourney.com/30144315-735d-4ab8-aa8f-d72582284f4d/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Felix" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/30144315-735d-4ab8-aa8f-d72582284f4d/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Felix</div><div class="portrait-role">Sentiment Recovery</div></div>
       <button class="voice-btn" onclick="previewVoice(15,this)" aria-label="Preview Felix voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -1015,7 +1016,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- ZOE -->
     <div class="portrait-card" data-agent="16" data-name="Zoe">
-      <img src="https://cdn.midjourney.com/4977a62d-52e5-4caa-8dff-dbb536dcb279/0_0.png" alt="Zoe" loading="lazy">
+      <img src="https://cdn.midjourney.com/4977a62d-52e5-4caa-8dff-dbb536dcb279/0_0_640_N.webp" srcset="https://cdn.midjourney.com/4977a62d-52e5-4caa-8dff-dbb536dcb279/0_0_384_N.webp 384w, https://cdn.midjourney.com/4977a62d-52e5-4caa-8dff-dbb536dcb279/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Zoe" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/4977a62d-52e5-4caa-8dff-dbb536dcb279/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Zoe</div><div class="portrait-role">Upsell &amp; Retention</div></div>
       <button class="voice-btn" onclick="previewVoice(16,this)" aria-label="Preview Zoe voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -1023,7 +1024,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- MARCUS -->
     <div class="portrait-card" data-agent="17" data-name="Marcus">
-      <img src="https://cdn.midjourney.com/e03440c4-d348-453b-9861-a39a5ecac951/0_0.png" alt="Marcus" loading="lazy">
+      <img src="https://cdn.midjourney.com/e03440c4-d348-453b-9861-a39a5ecac951/0_0_640_N.webp" srcset="https://cdn.midjourney.com/e03440c4-d348-453b-9861-a39a5ecac951/0_0_384_N.webp 384w, https://cdn.midjourney.com/e03440c4-d348-453b-9861-a39a5ecac951/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Marcus" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/e03440c4-d348-453b-9861-a39a5ecac951/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Marcus</div><div class="portrait-role">Complex Disputes</div></div>
       <button class="voice-btn" onclick="previewVoice(17,this)" aria-label="Preview Marcus voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -1031,7 +1032,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- BLAZE -->
     <div class="portrait-card" data-agent="18" data-name="Blaze">
-      <img src="https://cdn.midjourney.com/8bea5820-3283-46cc-8cf3-5ac157abfb71/0_0.png" alt="Blaze" loading="lazy">
+      <img src="https://cdn.midjourney.com/8bea5820-3283-46cc-8cf3-5ac157abfb71/0_0_640_N.webp" srcset="https://cdn.midjourney.com/8bea5820-3283-46cc-8cf3-5ac157abfb71/0_0_384_N.webp 384w, https://cdn.midjourney.com/8bea5820-3283-46cc-8cf3-5ac157abfb71/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Blaze" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/8bea5820-3283-46cc-8cf3-5ac157abfb71/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Blaze</div><div class="portrait-role">High-Volume Spikes</div></div>
       <button class="voice-btn" onclick="previewVoice(18,this)" aria-label="Preview Blaze voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -1039,7 +1040,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- KAI -->
     <div class="portrait-card" data-agent="19" data-name="Kai">
-      <img src="https://cdn.midjourney.com/9cb586e9-3200-4965-81d9-e69d498ef22c/0_0.png" alt="Kai" loading="lazy">
+      <img src="https://cdn.midjourney.com/9cb586e9-3200-4965-81d9-e69d498ef22c/0_0_640_N.webp" srcset="https://cdn.midjourney.com/9cb586e9-3200-4965-81d9-e69d498ef22c/0_0_384_N.webp 384w, https://cdn.midjourney.com/9cb586e9-3200-4965-81d9-e69d498ef22c/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Kai" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/9cb586e9-3200-4965-81d9-e69d498ef22c/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Kai</div><div class="portrait-role">After-Hours Cover</div></div>
       <button class="voice-btn" onclick="previewVoice(19,this)" aria-label="Preview Kai voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -1047,7 +1048,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- PRIYA -->
     <div class="portrait-card" data-agent="20" data-name="Priya">
-      <img src="https://cdn.midjourney.com/2bd157cc-cc18-471b-99eb-5245f3b2e7ea/0_0.png" alt="Priya" loading="lazy">
+      <img src="https://cdn.midjourney.com/2bd157cc-cc18-471b-99eb-5245f3b2e7ea/0_0_640_N.webp" srcset="https://cdn.midjourney.com/2bd157cc-cc18-471b-99eb-5245f3b2e7ea/0_0_384_N.webp 384w, https://cdn.midjourney.com/2bd157cc-cc18-471b-99eb-5245f3b2e7ea/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Priya" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/2bd157cc-cc18-471b-99eb-5245f3b2e7ea/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Priya</div><div class="portrait-role">VIP Concierge</div></div>
       <button class="voice-btn" onclick="previewVoice(20,this)" aria-label="Preview Priya voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -1055,7 +1056,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- ALEX -->
     <div class="portrait-card" data-agent="21" data-name="Alex">
-      <img src="https://cdn.midjourney.com/99aae468-d1e6-4494-a7b2-35b80472ebed/0_0.png" alt="Alex" loading="lazy">
+      <img src="https://cdn.midjourney.com/99aae468-d1e6-4494-a7b2-35b80472ebed/0_0_640_N.webp" srcset="https://cdn.midjourney.com/99aae468-d1e6-4494-a7b2-35b80472ebed/0_0_384_N.webp 384w, https://cdn.midjourney.com/99aae468-d1e6-4494-a7b2-35b80472ebed/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Alex" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/99aae468-d1e6-4494-a7b2-35b80472ebed/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Alex</div><div class="portrait-role">The Problem-Solver</div></div>
       <button class="voice-btn" onclick="previewVoice(21,this)" aria-label="Preview Alex voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -1063,7 +1064,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- MAYA -->
     <div class="portrait-card" data-agent="22" data-name="Maya">
-      <img src="https://cdn.midjourney.com/6f194acd-806e-47a3-a36e-adf434106937/0_0.png" alt="Maya" loading="lazy">
+      <img src="https://cdn.midjourney.com/6f194acd-806e-47a3-a36e-adf434106937/0_0_640_N.webp" srcset="https://cdn.midjourney.com/6f194acd-806e-47a3-a36e-adf434106937/0_0_384_N.webp 384w, https://cdn.midjourney.com/6f194acd-806e-47a3-a36e-adf434106937/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Maya" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/6f194acd-806e-47a3-a36e-adf434106937/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Maya</div><div class="portrait-role">The Energizer</div></div>
       <button class="voice-btn" onclick="previewVoice(22,this)" aria-label="Preview Maya voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -1071,7 +1072,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- SAM -->
     <div class="portrait-card" data-agent="23" data-name="Sam">
-      <img src="https://cdn.midjourney.com/15f7b038-b8c0-4366-bad3-d48df37dded4/0_0.png" alt="Sam" loading="lazy">
+      <img src="https://cdn.midjourney.com/15f7b038-b8c0-4366-bad3-d48df37dded4/0_0_640_N.webp" srcset="https://cdn.midjourney.com/15f7b038-b8c0-4366-bad3-d48df37dded4/0_0_384_N.webp 384w, https://cdn.midjourney.com/15f7b038-b8c0-4366-bad3-d48df37dded4/0_0_640_N.webp 640w" sizes="(max-width:540px) 90vw, 254px" width="640" height="855" alt="Sam" loading="lazy" decoding="async" data-full="https://cdn.midjourney.com/15f7b038-b8c0-4366-bad3-d48df37dded4/0_0.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full">
       <div class="portrait-overlay"><div class="portrait-name">Sam</div><div class="portrait-role">The Expert</div></div>
       <button class="voice-btn" onclick="previewVoice(23,this)" aria-label="Preview Sam voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="voice-waveform"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
@@ -1100,17 +1101,17 @@ details[open] .faq-q{color:var(--signal);}
     <div class="roi-card">
       <div class="roi-row">
         <div class="roi-label">Monthly support calls</div>
-        <input class="roi-slider" type="range" min="100" max="10000" step="100" value="2000" id="roiCalls" oninput="calcROI()">
+        <input class="roi-slider" type="range" min="100" max="10000" step="100" value="2000" id="roiCalls" aria-label="Monthly support calls" oninput="calcROI()">
         <div class="roi-val" id="roiCallsVal">2,000</div>
       </div>
       <div class="roi-row">
         <div class="roi-label">Avg call duration (minutes)</div>
-        <input class="roi-slider" type="range" min="1" max="20" step="1" value="5" id="roiDuration" oninput="calcROI()">
+        <input class="roi-slider" type="range" min="1" max="20" step="1" value="5" id="roiDuration" aria-label="Average call duration in minutes" oninput="calcROI()">
         <div class="roi-val" id="roiDurationVal">5 min</div>
       </div>
       <div class="roi-row">
         <div class="roi-label">Human agent hourly rate</div>
-        <input class="roi-slider" type="range" min="12" max="50" step="1" value="22" id="roiRate" oninput="calcROI()">
+        <input class="roi-slider" type="range" min="12" max="50" step="1" value="22" id="roiRate" aria-label="Human agent hourly rate in dollars" oninput="calcROI()">
         <div class="roi-val" id="roiRateVal">$22/hr</div>
       </div>
       <div class="roi-output">
@@ -1244,7 +1245,7 @@ details[open] .faq-q{color:var(--signal);}
   <h2 class="cta-title">Ready to request<br>your squad?</h2>
   <p class="cta-sub">Tell us what you need. We reply by email with next steps and an invoice. Nothing is charged by the form.</p>
   <form class="cta-form" onsubmit="ctaSubmit(event)">
-    <input class="cta-email" type="email" placeholder="your@company.com" required id="ctaEmail" autocomplete="email"/>
+    <input class="cta-email" type="email" placeholder="your@company.com" aria-label="Your work email" required id="ctaEmail" autocomplete="email"/>
     <button type="submit" class="btn-primary" style="background:var(--navy);color:var(--signal);box-shadow:0 4px 20px rgba(7,16,43,0.4);" data-sound="click">Get started →</button>
   </form>
   <div style="text-align:center;margin-top:16px;">
@@ -1252,6 +1253,7 @@ details[open] .faq-q{color:var(--signal);}
   </div>
 </section>
 
+</main>
 <footer>
   <div>
     <a href="/" class="footer-logo" aria-label="Squadron"><svg class="footer-logo-svg" viewBox="0 -430 2278 492" xmlns="http://www.w3.org/2000/svg" aria-label="Squadron">
@@ -1735,13 +1737,27 @@ document.addEventListener('click',e=>{
 });
 </script>
 
+<script>
+// The two animated portraits are ~8 MB videos. Start one only while its card is on screen, and not at all on phones,
+// with data-saver on, on a slow connection or when the visitor prefers reduced motion (they see the still picture).
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('.portrait-card video'));
+  if(!vids.length) return;
+  var c=navigator.connection||{};
+  var allow=!matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('(max-width:700px)').matches && !c.saveData && !/(^|-)(2g|3g)$/.test(c.effectiveType||'') && 'IntersectionObserver' in window;
+  if(!allow){ vids.forEach(function(v){ var b=v.parentNode.querySelector('.portrait-live-badge'); if(b) b.remove(); }); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else { v.pause(); } }); },{rootMargin:'150px'});
+  vids.forEach(function(v){ io.observe(v); });
+})();
+</script>
+
 <!-- ── LIVE CHAT WIDGET ────────────────────────────────────────── -->
-<button id="sqChatBtn" onclick="sqToggleChat()" aria-label="Chat with Alex">
+<button id="sqChatBtn" onclick="sqToggleChat()" aria-label="Chat with Alex" aria-expanded="false" aria-controls="sqChatWindow">
   💬
   <div class="sq-badge"></div>
 </button>
 
-<div id="sqChatWindow">
+<div id="sqChatWindow" role="dialog" aria-label="Chat with Alex">
   <div class="sqchat-header">
     <div class="sqchat-avatar">⚡</div>
     <div>
@@ -1797,8 +1813,13 @@ document.addEventListener('click',e=>{
   window.sqToggleChat=function(){
     sqOpen=!sqOpen;
     document.getElementById('sqChatWindow').classList.toggle('open',sqOpen);
+    var btn=document.getElementById('sqChatBtn');
+    if(btn) btn.setAttribute('aria-expanded',sqOpen?'true':'false');
     if(sqOpen && msgs.children.length===0) sqGreet();
+    if(sqOpen){ var inp=document.getElementById('sqChatInput'); if(inp) setTimeout(function(){inp.focus();},60); }
+    else if(btn){ btn.focus(); }
   };
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && sqOpen) window.sqToggleChat(); });
 
   function sqGreet(){
     sqShowTyping();
@@ -2536,9 +2557,10 @@ window.addEventListener('load',calcROI);
 function ctaSubmit(e){
   e.preventDefault();
   const email=document.getElementById('ctaEmail').value;
-  // Store locally and redirect
-  try{localStorage.setItem('squadronEmail',email);}catch(ex){}
-  window.location.href='/deploy?email='+encodeURIComponent(email);
+  // Hand the address to the request page through this tab's session storage, not the web address,
+  // so it does not end up in history, logs or shared links.
+  try{sessionStorage.setItem('squadronEmail',email);}catch(ex){}
+  window.location.href='/deploy';
 }
 
 </script>

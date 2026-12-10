@@ -227,7 +227,7 @@ const callsTo = (p, m) => calls.filter((c) => c.path === p && (!m || c.method ==
 function resetServer() { calls.length = 0; for (const k of Object.keys(overrides)) delete overrides[k]; rate.resetRate(); gw.claude = { kind: 'ok', text: 'Scout is ninety-nine dollars a month with two hundred fifty voice minutes. Want to compare it with Commander?' }; gw.speech = {}; gw.stt = {}; }
 
 // ------------------------------------------------------------------ RUNTIME CHECKS
-const AREA = { home: 'homepage', voice: 'voices', demo: 'live demo', chat: 'chat widget', deploy: 'deploy page', pages: 'other pages' };
+const AREA = { speed: 'page weight', a11y: 'accessibility', home: 'homepage', voice: 'voices', demo: 'live demo', chat: 'chat widget', deploy: 'deploy page', pages: 'other pages' };
 
 // ---- homepage desktop
 {
@@ -556,6 +556,91 @@ for (const [route, label] of [['/terms', 'terms'], ['/privacy', 'privacy'], ['/d
   delete process.env.SIGNUP_WEBHOOK_URL;
   await page.__ctx.close();
   hook.close();
+}
+
+// ---- the home-page email box hands the address to /deploy without putting it in the web address
+{
+  const page = await newPage({ width: 1280, height: 800 });
+  await page.goto(BASE + '/', { waitUntil: 'load' }); await sleep(300);
+  await page.fill('#ctaEmail', 'priya@acme.com');
+  await Promise.all([page.waitForURL(/\/deploy/), page.click('.cta-strip button[type=submit], .cta-strip .cta-btn, .cta-strip form button')]);
+  await sleep(400);
+  const url = page.url(); const pre = await page.$eval('#workEmail', (e) => e.value);
+  const left = await page.evaluate(() => { try { return sessionStorage.getItem('squadronEmail'); } catch (_) { return 'n/a'; } });
+  note(AREA.deploy, 'home-email-not-in-url', 'typing an email in the home-page box opens /deploy with it pre-filled and NOT in the web address, and the stored copy is cleared once read', !/priya|%40|@/.test(url) && pre === 'priya@acme.com' && left === null, `url=${url} prefilled=${pre} stored=${left}`);
+  await page.goto(BASE + '/deploy?plan=scout&email=old%40link.com', { waitUntil: 'load' }); await sleep(300);
+  const url2 = page.url(); const pre2 = await page.$eval('#workEmail', (e) => e.value);
+  note(AREA.deploy, 'legacy-email-link-stripped', 'an old /deploy?email= link still pre-fills, then the address is removed from the address bar (plan kept)', pre2 === 'old@link.com' && !/email=|%40/.test(url2) && /plan=scout/.test(url2), `url=${url2} prefilled=${pre2}`);
+  await page.__ctx.close();
+}
+
+// ---- page weight: the agent pictures used to be 7.7 MB PNGs (161 MB for 21 of them) and two 8 MB videos started on page load
+{
+  const html = PAGES['index.html'];
+  const src = html;
+  note(AREA.speed, 'no-autoplay-video', 'no video starts by itself on load: every <video> has preload="none" and no autoplay attribute', !/<video[^>]*\bautoplay\b/.test(src) && [...src.matchAll(/<video\b[^>]*>/g)].every((m) => /preload="none"/.test(m[0])), (src.match(/<video\b[^>]*>/g) || []).join(' ').slice(0, 200));
+  const fullPrimary = [...src.matchAll(/(?:\bsrc|poster)="https:\/\/cdn\.midjourney\.com\/[^"]*\/0_0\.png"/g)].length;
+  note(AREA.speed, 'no-fullsize-primary-images', 'agent pictures load as ~640 px WebP, never as the full-size PNG (kept only as an error fallback)', fullPrimary === 0, `${fullPrimary} src/poster attributes still point at 0_0.png`);
+  const imgTags = [...html.matchAll(/<img\b[^>]*midjourney[^>]*>/g)].map((m) => m[0]);
+  note(AREA.speed, 'portrait-img-dimensions', 'every agent picture declares width and height (no layout shift) and loads lazily', imgTags.length > 0 && imgTags.every((t) => /\bwidth="\d+"/.test(t) && /\bheight="\d+"/.test(t) && /loading="lazy"/.test(t)), `${imgTags.length} images checked`);
+
+  // real Chrome: the CDN is stood in for by tiny files so that what is measured is which URLs the page asks for
+  const PNG1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64');
+  const probe = async (opts, label) => {
+    const page = await newPage(opts);
+    const reqs = [];
+    await page.__ctx.route((u) => u.hostname === 'cdn.midjourney.com', (r) => { const u = r.request().url(); reqs.push(u); return /\.mp4$/.test(u) ? r.fulfill({ status: 200, contentType: 'video/mp4', body: Buffer.alloc(16) }) : r.fulfill({ status: 200, contentType: 'image/png', body: PNG1 }); });
+    await page.goto(BASE + '/', { waitUntil: 'load' }); await sleep(900);
+    const onLoad = { mp4: reqs.filter((u) => /\.mp4$/.test(u)).length, all: reqs.length };
+    const h = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < h; y += 400) { await page.evaluate((yy) => window.scrollTo(0, yy), y); await sleep(90); }
+    await page.evaluate(() => { const v = document.querySelector('.portrait-card video'); if (v) v.scrollIntoView({ block: 'center' }); }); await sleep(900);
+    const badges = await page.$$eval('.portrait-live-badge', (e) => e.length);
+    const res = { onLoad, mp4: reqs.filter((u) => /\.mp4$/.test(u)).length, fullPng: reqs.filter((u) => /\/0_0\.png$/.test(u)).length, webp: reqs.filter((u) => /_N\.webp$/.test(u)).length, badges };
+    await page.__ctx.close();
+    return res;
+  };
+  const desk = await probe({ width: 1280, height: 800 }, 'desktop');
+  note(AREA.speed, 'desktop-video-waits-for-scroll', 'desktop: no video is requested on page load; scrolling an animated card into view starts it', desk.onLoad.mp4 === 0 && desk.mp4 >= 1, JSON.stringify(desk));
+  note(AREA.speed, 'desktop-small-images-only', 'desktop: scrolling the whole page requests only the small WebP pictures, no full-size PNG', desk.fullPng === 0 && desk.webp >= 20, JSON.stringify(desk));
+  const phone = await probe({ width: 390, height: 844 }, 'phone');
+  note(AREA.speed, 'phone-no-video', 'phone: no video is ever requested (still pictures only) and the "Animated" badge is not shown', phone.mp4 === 0 && phone.badges === 0 && phone.fullPng === 0, JSON.stringify(phone));
+  const calm = await probe({ width: 1280, height: 800, reducedMotion: 'reduce' }, 'reduced-motion');
+  note(AREA.speed, 'reduced-motion-no-video', 'reduced-motion setting: no video is requested', calm.mp4 === 0 && calm.badges === 0, JSON.stringify(calm));
+}
+
+// ---- accessibility: axe-core (vendored in tests/vendor, Mozilla Public License 2.0) on every page at desktop and 320 px, and with the chat dialog open
+{
+  const AX = fs.readFileSync(path.join(ROOT, 'tests/vendor/axe.min.js'), 'utf8');
+  const PAGES_AX = [['/', 'home'], ['/deploy', 'deploy'], ['/terms', 'terms'], ['/privacy', 'privacy'], ['/no-such-page', '404']];
+  for (const [w, h, label] of [[1280, 800, 'desktop'], [320, 640, '320px']]) {
+    for (const [u, name] of PAGES_AX) {
+      const page = await newPage({ width: w, height: h });
+      await page.goto(BASE + u, { waitUntil: 'load' }); await sleep(500);
+      await page.evaluate(AX);
+      const v = await page.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map((x) => `${x.impact}/${x.id}×${x.nodes.length} ${x.nodes[0].target.join(' ')}`));
+      note(AREA.a11y, `axe:${name}:${label}`, `${name} page at ${label}: no axe-core violations (contrast, labels, landmarks, names, roles)`, v.length === 0, v.join(' | ').slice(0, 300));
+      await page.__ctx.close();
+    }
+  }
+  {
+    const page = await newPage({ width: 1280, height: 800 });
+    await page.goto(BASE + '/', { waitUntil: 'load' }); await sleep(400);
+    const tabbed = async (n) => { const seen = []; for (let i = 0; i < n; i++) { await page.keyboard.press('Tab'); seen.push(await page.evaluate(() => { const a = document.activeElement; return a ? (a.closest('#sqChatWindow') ? 'chat-window' : (a.id || a.tagName)) : ''; })); } return seen; };
+    const closed = await tabbed(90);
+    note(AREA.a11y, 'chat-closed-not-tabbable', 'keyboard: with the chat closed, Tab never lands inside the hidden chat window', !closed.includes('chat-window'), closed.filter((x) => x === 'chat-window').length + ' stops inside it');
+    await page.focus('#sqChatBtn'); await page.keyboard.press('Enter'); await sleep(500);
+    const expanded = await page.$eval('#sqChatBtn', (e) => e.getAttribute('aria-expanded'));
+    const inInput = await page.evaluate(() => document.activeElement && document.activeElement.id);
+    note(AREA.a11y, 'chat-open-focus', 'keyboard: opening the chat from the button marks it expanded and moves focus to the message box', expanded === 'true' && inInput === 'sqChatInput', `aria-expanded=${expanded}, focus=${inInput}`);
+    await page.evaluate(AX);
+    const vOpen = await page.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map((x) => `${x.impact}/${x.id}×${x.nodes.length} ${x.nodes[0].target.join(' ')}`));
+    note(AREA.a11y, 'axe:home:chat-open', 'home page with the chat dialog open: no axe-core violations', vOpen.length === 0, vOpen.join(' | ').slice(0, 300));
+    await page.keyboard.press('Escape'); await sleep(500);
+    const back = await page.evaluate(() => ({ open: document.getElementById('sqChatWindow').classList.contains('open'), focus: document.activeElement && document.activeElement.id }));
+    note(AREA.a11y, 'chat-escape-closes', 'keyboard: Escape closes the chat and returns focus to the chat button', !back.open && back.focus === 'sqChatBtn', JSON.stringify(back));
+    await page.__ctx.close();
+  }
 }
 
 await browser.close();

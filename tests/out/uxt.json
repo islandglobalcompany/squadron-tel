@@ -1,7 +1,7 @@
 {
-  "finishedAt": "2026-12-10T13:05:53.788Z",
-  "total": 130,
-  "passed": 129,
+  "finishedAt": "2026-12-10T16:52:55.544Z",
+  "total": 153,
+  "passed": 152,
   "failed": 0,
   "warnings": 1,
   "results": [
@@ -296,7 +296,7 @@
     {
       "area": "static",
       "id": "js-syntax:index.html",
-      "desc": "index.html: all 4 inline scripts parse",
+      "desc": "index.html: all 5 inline scripts parse",
       "pass": true,
       "detail": "",
       "level": "pass"
@@ -538,7 +538,7 @@
       "id": "terminal-types",
       "desc": "hero terminal finishes typing its command within 10 s",
       "pass": true,
-      "detail": "97 chars so far",
+      "detail": "98 chars so far",
       "level": "pass"
     },
     {
@@ -730,7 +730,7 @@
       "id": "asks-claude",
       "desc": "the question is sent to /api/chat in voice mode",
       "pass": true,
-      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"fxu8b6id6xv\"}",
+      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"r7olgsx5es9\"}",
       "level": "pass"
     },
     {
@@ -1043,6 +1043,190 @@
       "desc": "the sink received the request with plan, company and email",
       "pass": true,
       "detail": "{\"text\":\"New Squadron request: Acme (Commander)\\nName: Madonna\\nEmail: m@acme.com\\nCompany: Acme\\nPlan: Commander\\nMonthly call volume: 500-2000\\nUse case: supp",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "home-email-not-in-url",
+      "desc": "typing an email in the home-page box opens /deploy with it pre-filled and NOT in the web address, and the stored copy is cleared once read",
+      "pass": true,
+      "detail": "url=http://127.0.0.1:45519/deploy prefilled=priya@acme.com stored=null",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "legacy-email-link-stripped",
+      "desc": "an old /deploy?email= link still pre-fills, then the address is removed from the address bar (plan kept)",
+      "pass": true,
+      "detail": "url=http://127.0.0.1:45519/deploy?plan=scout prefilled=old@link.com",
+      "level": "pass"
+    },
+    {
+      "area": "page weight",
+      "id": "no-autoplay-video",
+      "desc": "no video starts by itself on load: every <video> has preload=\"none\" and no autoplay attribute",
+      "pass": true,
+      "detail": "<video loop muted playsinline preload=\"none\" poster=\"https://cdn.midjourney.com/99aae468-d1e6-4494-a7b2-35b80472ebed/0_0_640_N.webp\" aria-label=\"Luna\"> <video loop muted playsinline preload=\"none\" pos",
+      "level": "pass"
+    },
+    {
+      "area": "page weight",
+      "id": "no-fullsize-primary-images",
+      "desc": "agent pictures load as ~640 px WebP, never as the full-size PNG (kept only as an error fallback)",
+      "pass": true,
+      "detail": "0 src/poster attributes still point at 0_0.png",
+      "level": "pass"
+    },
+    {
+      "area": "page weight",
+      "id": "portrait-img-dimensions",
+      "desc": "every agent picture declares width and height (no layout shift) and loads lazily",
+      "pass": true,
+      "detail": "22 images checked",
+      "level": "pass"
+    },
+    {
+      "area": "page weight",
+      "id": "desktop-video-waits-for-scroll",
+      "desc": "desktop: no video is requested on page load; scrolling an animated card into view starts it",
+      "pass": true,
+      "detail": "{\"onLoad\":{\"mp4\":0,\"all\":12},\"mp4\":2,\"fullPng\":0,\"webp\":22,\"badges\":2}",
+      "level": "pass"
+    },
+    {
+      "area": "page weight",
+      "id": "desktop-small-images-only",
+      "desc": "desktop: scrolling the whole page requests only the small WebP pictures, no full-size PNG",
+      "pass": true,
+      "detail": "{\"onLoad\":{\"mp4\":0,\"all\":12},\"mp4\":2,\"fullPng\":0,\"webp\":22,\"badges\":2}",
+      "level": "pass"
+    },
+    {
+      "area": "page weight",
+      "id": "phone-no-video",
+      "desc": "phone: no video is ever requested (still pictures only) and the \"Animated\" badge is not shown",
+      "pass": true,
+      "detail": "{\"onLoad\":{\"mp4\":0,\"all\":3},\"mp4\":0,\"fullPng\":0,\"webp\":21,\"badges\":0}",
+      "level": "pass"
+    },
+    {
+      "area": "page weight",
+      "id": "reduced-motion-no-video",
+      "desc": "reduced-motion setting: no video is requested",
+      "pass": true,
+      "detail": "{\"onLoad\":{\"mp4\":0,\"all\":12},\"mp4\":0,\"fullPng\":0,\"webp\":22,\"badges\":0}",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "axe:home:desktop",
+      "desc": "home page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "axe:deploy:desktop",
+      "desc": "deploy page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "axe:terms:desktop",
+      "desc": "terms page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "axe:privacy:desktop",
+      "desc": "privacy page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "axe:404:desktop",
+      "desc": "404 page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "axe:home:320px",
+      "desc": "home page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "axe:deploy:320px",
+      "desc": "deploy page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "axe:terms:320px",
+      "desc": "terms page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "axe:privacy:320px",
+      "desc": "privacy page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "axe:404:320px",
+      "desc": "404 page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "chat-closed-not-tabbable",
+      "desc": "keyboard: with the chat closed, Tab never lands inside the hidden chat window",
+      "pass": true,
+      "detail": "0 stops inside it",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "chat-open-focus",
+      "desc": "keyboard: opening the chat from the button marks it expanded and moves focus to the message box",
+      "pass": true,
+      "detail": "aria-expanded=true, focus=sqChatInput",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "axe:home:chat-open",
+      "desc": "home page with the chat dialog open: no axe-core violations",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "chat-escape-closes",
+      "desc": "keyboard: Escape closes the chat and returns focus to the chat button",
+      "pass": true,
+      "detail": "{\"open\":false,\"focus\":\"sqChatBtn\"}",
       "level": "pass"
     }
   ]

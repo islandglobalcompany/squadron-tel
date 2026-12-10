@@ -157,6 +157,7 @@ export const LEGAL_FALSEHOODS = [
   [/email and SMS delivery|payment and banking/i, 'lists SMS or banking providers Squadron does not use'],
   [/every API\b|mobile or desktop application/i, 'claims APIs or apps exist'],
   [/\btestimonials?\b/i, 'refers to testimonials Squadron does not publish'],
+  [/carried to the request page in the web address|local storage on your device and is carried/i, 'says the typed email travels in the URL, which it no longer does'],
 ];
 export function legalFalsehoods(visible) {
   return LEGAL_FALSEHOODS.filter(([rx]) => rx.test(visible)).map(([rx, why]) => `${why} (${(visible.match(rx) || [''])[0].slice(0, 60)})`);
