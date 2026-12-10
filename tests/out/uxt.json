@@ -1,5 +1,5 @@
 {
-  "finishedAt": "2026-12-10T08:21:51.694Z",
+  "finishedAt": "2026-12-10T08:27:56.922Z",
   "total": 107,
   "passed": 106,
   "failed": 0,
@@ -418,7 +418,7 @@
       "id": "terminal-types",
       "desc": "hero terminal finishes typing its command within 10 s",
       "pass": true,
-      "detail": "297 chars so far",
+      "detail": "293 chars so far",
       "level": "pass"
     },
     {
@@ -586,7 +586,7 @@
       "id": "asks-claude",
       "desc": "the question is sent to /api/chat in voice mode",
       "pass": true,
-      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"iwevrstfqsc\"}",
+      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"abdw2o9n8dl\"}",
       "level": "pass"
     },
     {
@@ -682,7 +682,7 @@
       "id": "stt-fallback",
       "desc": "without browser speech recognition the demo records audio and sends it to /api/stt",
       "pass": true,
-      "detail": "mediaType=audio/webm bytes~123057",
+      "detail": "mediaType=audio/webm bytes~26139",
       "level": "pass"
     },
     {

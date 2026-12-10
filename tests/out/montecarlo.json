@@ -1,48 +1,48 @@
 {
   "seed": 20261210,
-  "runsPerHarness": 1500,
-  "finishedAt": "2026-12-10T08:20:41.809Z",
+  "runsPerHarness": 10000,
+  "finishedAt": "2026-12-10T08:26:58.499Z",
   "summary": [
     {
       "name": "phone-after",
-      "runs": 1500,
-      "checks": 145021,
+      "runs": 10000,
+      "checks": 954713,
       "violations": 0,
       "byCode": {},
       "examples": {},
       "metrics": {
-        "turns": 4161,
-        "calls": 1500,
-        "dialsToEscalationNumber": 338,
-        "hangups": 623,
-        "handoffs": 645,
-        "reprompts": 202,
-        "callsEndedBeforePlannedTurns": 795,
+        "turns": 27353,
+        "calls": 10000,
+        "dialsToEscalationNumber": 2126,
+        "hangups": 4320,
+        "handoffs": 4250,
+        "reprompts": 1612,
+        "callsEndedBeforePlannedTurns": 5317,
         "slowestHandlerMs": 27
       },
-      "seconds": 5.3
+      "seconds": 32.4
     },
     {
       "name": "phone-before",
-      "runs": 1500,
-      "checks": 107629,
-      "violations": 14271,
+      "runs": 10000,
+      "checks": 716636,
+      "violations": 95075,
       "byCode": {
-        "phone-before:open:neither_listen_nor_end_or_both": 1500,
-        "phone-before:open:dial_to_wrong_number": 1500,
-        "phone-before:open:gather_structure": 1500,
-        "phone-before:open:bad_gather_action": 1500,
-        "phone-before:open:bad_redirect": 1500,
-        "phone-before:open:bad_turn_counter": 1500,
-        "phone-before:turn:neither_listen_nor_end_or_both": 452,
-        "phone-before:turn:false_claim_in_speech": 265,
-        "phone-before:turn:bad_gather_action": 452,
-        "phone-before:turn:bad_redirect": 452,
-        "phone-before:turn:bad_turn_counter": 452,
-        "phone-before:turn:unexpected_verbs": 1448,
-        "phone-before:turn:dial_to_wrong_number": 1448,
-        "phone-before:turn:unsupported_claim_in_speech": 235,
-        "phone-before:turn:emergency_without_911_line": 67
+        "phone-before:open:neither_listen_nor_end_or_both": 10000,
+        "phone-before:open:dial_to_wrong_number": 10000,
+        "phone-before:open:gather_structure": 10000,
+        "phone-before:open:bad_gather_action": 10000,
+        "phone-before:open:bad_redirect": 10000,
+        "phone-before:open:bad_turn_counter": 10000,
+        "phone-before:turn:neither_listen_nor_end_or_both": 3016,
+        "phone-before:turn:false_claim_in_speech": 1734,
+        "phone-before:turn:bad_gather_action": 3016,
+        "phone-before:turn:bad_redirect": 3016,
+        "phone-before:turn:bad_turn_counter": 3016,
+        "phone-before:turn:unexpected_verbs": 9612,
+        "phone-before:turn:dial_to_wrong_number": 9612,
+        "phone-before:turn:unsupported_claim_in_speech": 1609,
+        "phone-before:turn:emergency_without_911_line": 444
       },
       "examples": {
         "phone-before:open:neither_listen_nor_end_or_both": [
@@ -122,44 +122,44 @@
         ]
       },
       "metrics": {
-        "turns": 1900,
-        "calls": 1500,
-        "dialsToEscalationNumber": 1448,
-        "hangups": 452,
-        "handoffs": 1448,
+        "turns": 12628,
+        "calls": 10000,
+        "dialsToEscalationNumber": 9612,
+        "hangups": 3016,
+        "handoffs": 9612,
         "reprompts": 0,
-        "callsEndedBeforePlannedTurns": 1242,
-        "slowestHandlerMs": 2
+        "callsEndedBeforePlannedTurns": 8354,
+        "slowestHandlerMs": 1
       },
-      "seconds": 0.3
+      "seconds": 1.4
     },
     {
       "name": "chat-after",
-      "runs": 1500,
-      "checks": 36756,
+      "runs": 10000,
+      "checks": 248709,
       "violations": 0,
       "byCode": {},
       "examples": {},
       "metrics": {
         "floodAllowed": 30,
         "floodLimited": 15,
-        "replies": 4864,
-        "claudeReplies": 2737,
-        "kbFallbackReplies": 2077,
+        "replies": 33040,
+        "claudeReplies": 18721,
+        "kbFallbackReplies": 13975,
         "repliesWithFalseClaims": 0
       },
-      "seconds": 7
+      "seconds": 47.3
     },
     {
       "name": "chat-before",
-      "runs": 1500,
-      "checks": 32883,
-      "violations": 647,
+      "runs": 10000,
+      "checks": 222059,
+      "violations": 4208,
       "byCode": {
-        "chat-before:false_claim_in_reply": 327,
-        "chat-before:emergency_without_911": 166,
-        "chat-before:http_500": 77,
-        "chat-before:valid_message_rejected_500": 77
+        "chat-before:false_claim_in_reply": 2077,
+        "chat-before:emergency_without_911": 1087,
+        "chat-before:http_500": 522,
+        "chat-before:valid_message_rejected_500": 522
       },
       "examples": {
         "chat-before:false_claim_in_reply": [
@@ -184,68 +184,68 @@
         ]
       },
       "metrics": {
-        "replies": 4382,
+        "replies": 29655,
         "claudeReplies": 0,
         "kbFallbackReplies": 0,
-        "repliesWithFalseClaims": 327
-      },
-      "seconds": 0.1
-    },
-    {
-      "name": "signup-after",
-      "runs": 1500,
-      "checks": 4268,
-      "violations": 0,
-      "byCode": {},
-      "examples": {},
-      "metrics": {
-        "accepted": 634,
-        "rejected": 866,
-        "invalidSubmissionsAccepted": 0,
-        "validSubmissionsRejected": 0,
-        "handlerCrashes": 0
-      },
-      "seconds": 0
-    },
-    {
-      "name": "signup-before",
-      "runs": 1500,
-      "checks": 3000,
-      "violations": 0,
-      "byCode": {},
-      "examples": {},
-      "metrics": {
-        "accepted": 972,
-        "rejected": 528,
-        "invalidSubmissionsAccepted": 363,
-        "validSubmissionsRejected": 0,
-        "handlerCrashes": 0
-      },
-      "seconds": 0
-    },
-    {
-      "name": "tts-after",
-      "runs": 1500,
-      "checks": 5402,
-      "violations": 0,
-      "byCode": {},
-      "examples": {},
-      "metrics": {
-        "successPct": 84.8,
-        "hardFailPct": 0,
-        "servedByPreferredEnginePct": 80.47,
-        "servedByFallbackEnginePct": 4.33,
-        "singleEngineWouldSucceedPct": 90.33
+        "repliesWithFalseClaims": 2077
       },
       "seconds": 0.4
     },
     {
+      "name": "signup-after",
+      "runs": 10000,
+      "checks": 28406,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "accepted": 4203,
+        "rejected": 5797,
+        "invalidSubmissionsAccepted": 0,
+        "validSubmissionsRejected": 0,
+        "handlerCrashes": 0
+      },
+      "seconds": 1.3
+    },
+    {
+      "name": "signup-before",
+      "runs": 10000,
+      "checks": 20000,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "accepted": 6667,
+        "rejected": 3333,
+        "invalidSubmissionsAccepted": 2565,
+        "validSubmissionsRejected": 0,
+        "handlerCrashes": 0
+      },
+      "seconds": 0.1
+    },
+    {
+      "name": "tts-after",
+      "runs": 10000,
+      "checks": 35652,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "successPct": 85.1,
+        "hardFailPct": 0,
+        "servedByPreferredEnginePct": 81.53,
+        "servedByFallbackEnginePct": 3.57,
+        "singleEngineWouldSucceedPct": 90.19
+      },
+      "seconds": 4.8
+    },
+    {
       "name": "tts-before",
-      "runs": 1500,
-      "checks": 1500,
-      "violations": 1500,
+      "runs": 10000,
+      "checks": 10000,
+      "violations": 10000,
       "byCode": {
-        "tts-before:http_500": 1500
+        "tts-before:http_500": 10000
       },
       "examples": {
         "tts-before:http_500": [
@@ -257,153 +257,153 @@
       "metrics": {
         "successPct": 0
       },
-      "seconds": 0
+      "seconds": 0.1
     },
     {
       "name": "stt",
-      "runs": 1500,
-      "checks": 3519,
+      "runs": 10000,
+      "checks": 23962,
       "violations": 0,
       "byCode": {},
       "examples": {},
       "metrics": {
-        "ok": 1009,
-        "rejected": 490,
-        "http502": 1
+        "ok": 6975,
+        "rejected": 3013,
+        "http502": 12
       },
-      "seconds": 2
+      "seconds": 18
     },
     {
       "name": "intent-accuracy",
-      "runs": 1500,
-      "checks": 1165,
+      "runs": 10000,
+      "checks": 7762,
       "violations": 0,
       "byCode": {},
       "examples": {},
       "metrics": {
-        "cleanUtterances": 1165,
+        "cleanUtterances": 7762,
         "newAccuracyCleanPct": 100,
-        "legacyAccuracyCleanPct": 29.79,
-        "noisyUtterances": 335,
-        "newAccuracyNoisyPct": 72.54,
-        "legacyAccuracyNoisyPct": 37.01,
+        "legacyAccuracyCleanPct": 28.68,
+        "noisyUtterances": 2238,
+        "newAccuracyNoisyPct": 72.48,
+        "legacyAccuracyNoisyPct": 32.66,
         "perIntent": {
           "refund": {
-            "n": 80,
-            "newPct": 96.25,
+            "n": 529,
+            "newPct": 89.79,
             "legacyPct": 0
           },
           "human": {
-            "n": 77,
-            "newPct": 100,
-            "legacyPct": 63.64
+            "n": 492,
+            "newPct": 93.7,
+            "legacyPct": 55.08
           },
           "thanks": {
-            "n": 81,
-            "newPct": 95.06,
+            "n": 570,
+            "newPct": 96.49,
             "legacyPct": 0
           },
           "integrations": {
-            "n": 84,
-            "newPct": 92.86,
+            "n": 539,
+            "newPct": 96.85,
             "legacyPct": 0
           },
           "agents": {
-            "n": 83,
-            "newPct": 97.59,
-            "legacyPct": 45.78
+            "n": 527,
+            "newPct": 94.12,
+            "legacyPct": 39.66
           },
           "latency": {
-            "n": 62,
-            "newPct": 87.1,
+            "n": 523,
+            "newPct": 91.59,
             "legacyPct": 0
           },
           "pricing": {
-            "n": 67,
-            "newPct": 97.01,
-            "legacyPct": 31.34
+            "n": 527,
+            "newPct": 97.72,
+            "legacyPct": 30.55
           },
           "trial": {
-            "n": 79,
-            "newPct": 96.2,
-            "legacyPct": 79.75
+            "n": 486,
+            "newPct": 90.53,
+            "legacyPct": 76.75
           },
           "cancel": {
-            "n": 92,
-            "newPct": 85.87,
-            "legacyPct": 36.96
+            "n": 544,
+            "newPct": 89.52,
+            "legacyPct": 31.99
           },
           "hours": {
-            "n": 79,
-            "newPct": 91.14,
-            "legacyPct": 94.94
+            "n": 517,
+            "newPct": 93.62,
+            "legacyPct": 95.55
           },
           "unknown": {
-            "n": 80,
+            "n": 532,
             "newPct": 100,
             "legacyPct": 100
           },
           "security": {
-            "n": 64,
-            "newPct": 95.31,
+            "n": 518,
+            "newPct": 95.75,
             "legacyPct": 0
           },
           "emergency": {
-            "n": 70,
-            "newPct": 92.86,
+            "n": 497,
+            "newPct": 93.36,
             "legacyPct": 0
           },
           "phone": {
-            "n": 92,
-            "newPct": 91.3,
+            "n": 557,
+            "newPct": 93.9,
             "legacyPct": 0
           },
           "whatis": {
-            "n": 88,
-            "newPct": 80.68,
+            "n": 550,
+            "newPct": 83.64,
             "legacyPct": 0
           },
           "bye": {
-            "n": 93,
-            "newPct": 100,
+            "n": 519,
+            "newPct": 99.61,
             "legacyPct": 0
           },
           "setup": {
-            "n": 78,
-            "newPct": 94.87,
-            "legacyPct": 75.64
+            "n": 532,
+            "newPct": 91.17,
+            "legacyPct": 73.87
           },
           "billing": {
-            "n": 77,
-            "newPct": 92.21,
-            "legacyPct": 67.53
+            "n": 511,
+            "newPct": 92.56,
+            "legacyPct": 68.49
           },
           "greeting": {
-            "n": 74,
-            "newPct": 98.65,
+            "n": 530,
+            "newPct": 99.06,
             "legacyPct": 0
           }
         }
       },
-      "seconds": 0
+      "seconds": 0.1
     },
     {
       "name": "call-state-encoding",
-      "runs": 1500,
-      "checks": 8664,
+      "runs": 10000,
+      "checks": 57580,
       "violations": 0,
       "byCode": {},
       "examples": {},
       "metrics": {
         "maxEncodedChars": 1500,
-        "callsWithOlderTurnsDropped": 1016
+        "callsWithOlderTurnsDropped": 6727
       },
-      "seconds": 0.3
+      "seconds": 1
     },
     {
       "name": "roi-calculator",
-      "runs": 1500,
-      "checks": 6004,
+      "runs": 10000,
+      "checks": 40004,
       "violations": 0,
       "byCode": {},
       "examples": {},
@@ -414,11 +414,11 @@
         "beforeWorstOverstatementPct": 914,
         "beforeStaticDefaultsWrongOutOf4": 4
       },
-      "seconds": 0.1
+      "seconds": 0.2
     },
     {
       "name": "link-graph-random-walks",
-      "runs": 1500,
+      "runs": 10000,
       "checks": 3,
       "violations": 0,
       "byCode": {},
@@ -432,9 +432,9 @@
           "external": 10,
           "mailto": 8,
           "selfOnly": 0,
-          "walks": 1500,
-          "walksHittingDeadOrPlaceholderLinkPct": 44.87,
-          "walksReachingDeployPct": 47.47,
+          "walks": 10000,
+          "walksHittingDeadOrPlaceholderLinkPct": 46.04,
+          "walksReachingDeployPct": 48.14,
           "walksEndingOnDeadEndPageCount": 0
         },
         "after": {
@@ -445,41 +445,41 @@
           "external": 10,
           "mailto": 8,
           "selfOnly": 0,
-          "walks": 1500,
+          "walks": 10000,
           "walksHittingDeadOrPlaceholderLinkPct": 0,
-          "walksReachingDeployPct": 48.93,
+          "walksReachingDeployPct": 47.94,
           "walksEndingOnDeadEndPageCount": 0
         }
       },
-      "seconds": 0.1
+      "seconds": 0
     },
     {
       "name": "gateway-credential-missing",
-      "runs": 1500,
-      "checks": 4500,
+      "runs": 2000,
+      "checks": 6000,
       "violations": 0,
       "byCode": {},
       "examples": {},
       "metrics": {
-        "chatAnswered": 1500
+        "chatAnswered": 2000
       },
-      "seconds": 0.6
+      "seconds": 2.7
     },
     {
       "name": "credit-blocked-gateway",
-      "runs": 1500,
-      "checks": 19269,
+      "runs": 4000,
+      "checks": 51254,
       "violations": 0,
       "byCode": {},
       "examples": {},
       "metrics": {
         "voiceAnsweredPct": 99.73,
-        "blockedEnginesSkippedAfterFirstFailure": 3310,
-        "brainClaudePct": 59.8,
-        "brainViaDirectKeyPct": 31.93,
-        "brainKnowledgeBasePct": 40.2
+        "blockedEnginesSkippedAfterFirstFailure": 8730,
+        "brainClaudePct": 58.9,
+        "brainViaDirectKeyPct": 31.42,
+        "brainKnowledgeBasePct": 41.1
       },
-      "seconds": 3.1
+      "seconds": 8.1
     }
   ]
 }
