@@ -1,23 +1,23 @@
 # Onboarding simulation
 
-Simulated customers (3,000 journeys per configuration) through the real `api/chat.js` and `api/signup.js` handlers, with page behaviour measured in real Chrome. BEFORE = commit 359f40f (the site before the true-copy rewrite), AFTER = this tree. Seed 20261210.
+Simulated customers (100,000 journeys per configuration) through the real `api/chat.js` and `api/signup.js` handlers, with page behaviour measured in real Chrome. BEFORE = commit 359f40f (the site before the true-copy rewrite), AFTER = this tree. Seed 20261210.
 
 **Read this first.** Handler behaviour, page behaviour and the text a visitor reads are measured. How many people give up, click a fallback or believe a claim are assumptions (table at the end), identical for BEFORE and AFTER. Numbers are for comparing the two sites, not forecasts of real traffic.
 
 ## Headline (live configuration: nothing configured for signup notifications, Claude off, as in production)
 
-| per 3,000 simulated visitors | BEFORE | AFTER |
+| per 100,000 simulated visitors | BEFORE | AFTER |
 |---|---|---|
-| visitors with buying intent (excl. browsers and bots) | 2,681 | 2,680 |
-| saw a promise of something that does not exist, for a thing they need | 1,598 | 0 |
-| left informed (site said honestly it is not offered) | 129 | 1,299 |
-| left because a need was neither promised nor denied | 187 | 170 |
-| abandoned because of the form or page | 194 | 17 |
-| submitted, saw a success screen, nobody was ever notified (BEFORE: logged to Vercel only) | 894 | 349 |
-| request reached a person, buyer had been misled | 64 | 0 |
+| visitors with buying intent (excl. browsers and bots) | 89,718 | 89,850 |
+| saw a promise of something that does not exist, for a thing they need | 52,399 | 0 |
+| left informed (site said honestly it is not offered) | 4,263 | 43,167 |
+| left because a need was neither promised nor denied | 5,475 | 5,194 |
+| abandoned because of the form or page | 8,237 | 812 |
+| submitted, saw a success screen, nobody was ever notified (BEFORE: logged to Vercel only) | 28,983 | 11,815 |
+| request reached a person, buyer had been misled | 2,649 | 0 |
 | request reached a person, wrong plan | 0 | 0 |
-| request reached a person, clean | 48 | 332 |
-| total requests that reach a person | 112 | 332 |
+| request reached a person, clean | 1,489 | 9,904 |
+| total requests that reach a person | 4,138 | 9,904 |
 
 A request "reaches a person" only if a notification sink delivered it, or the visitor used the "email my request" fallback (assumed click rate 0.45), or (BEFORE only) used the Command HQ mailto link (assumed send rate 0.55). Both assume info@squadron.tel is a mailbox that exists and is read; that is unverified.
 
@@ -25,15 +25,15 @@ A request "reaches a person" only if a notification sink delivered it, or the vi
 
 | | live (no sink) | sink configured | sink flaky (15% fail) |
 |---|---|---|---|
-| reach a person | 332 | 645 | 590 |
-| clean leads | 332 | 645 | 590 |
-| ghosted (nobody ever sees it) | 349 | 0 | 44 |
-| abandoned by UX | 17 | 27 | 25 |
-| informed bounces | 1,299 | 1,304 | 1,307 |
-| spam (bot) requests that reached the sink | 0 of 440 | 109 of 439 | 80 of 472 |
-| bot requests stopped by the honeypot | 286 | 330 | 392 |
+| reach a person | 9,904 | 21,898 | 20,296 |
+| clean leads | 9,904 | 21,898 | 20,296 |
+| ghosted (nobody ever sees it) | 11,815 | 0 | 1,788 |
+| abandoned by UX | 812 | 794 | 833 |
+| informed bounces | 43,167 | 42,951 | 42,725 |
+| spam (bot) requests that reached the sink | 0 of 14,451 | 5,357 of 14,116 | 5,336 of 14,416 |
+| bot requests stopped by the honeypot | 8,924 | 8,759 | 9,080 |
 
-Sensitivity of "reach a person" to the fallback click rate (AFTER, live): click 0.2 → 162; click 0.45 → 332; click 0.8 → 570.
+Sensitivity of "reach a person" to the fallback click rate (AFTER, live): click 0.2 → 4,474; click 0.45 → 9,904; click 0.8 → 17,506.
 
 ## What the pages and replies promise (independent ledger)
 
@@ -42,10 +42,10 @@ Sensitivity of "reach a person" to the fallback click rate (AFTER, live): click 
 | index.html | 46 / 46 | 0 / 0 |
 | deploy.html | 4 / 4 | 0 / 0 |
 | terms+privacy (legal boilerplate) | 20 | 20 |
-| Alex chat replies (3,000 visitor questions, real handler) | 788 broken | 0 broken |
-| Alex asked about a feature it lacks: said so | 14.18% | 78.59% |
-| Alex asked about a feature it lacks: did not say either way | 71.24% | 21.41% |
-| phone replies (3,000 calls, real handler) | 501 broken | 0 broken |
+| Alex chat replies (100,000 visitor questions, real handler) | 25,919 broken | 0 broken |
+| Alex asked about a feature it lacks: said so | 13.34% | 77.65% |
+| Alex asked about a feature it lacks: did not say either way | 72.46% | 22.35% |
+| phone replies (20,000 calls, real handler) | 3,481 broken | 0 broken |
 | phone greeting | 0 broken | 0 broken |
 | invented replies (Claude on, 200 scripted false promises; Claude reached 0 times) that reached the visitor, chat / phone | 200 / 200 | 0 / 0 |
 
@@ -63,22 +63,22 @@ Legal pages (not part of a visitor journey, shown for completeness):
 
 | need | BEFORE promised falsely / said no / silent | AFTER promised falsely / said no / silent |
 |---|---|---|
-| sms | 80.62% / 0% / 19.38% | 0% / 86.73% / 13.27% |
-| instant_setup | 88.24% / 0% / 11.76% | 0% / 26.29% / 73.71% |
-| sla | 88% / 0% / 12% | 0% / 84.57% / 15.43% |
-| soc2 | 0% / 51.64% / 48.36% | 0% / 88.55% / 11.45% |
-| csm | 90.7% / 0% / 9.3% | 0% / 82.56% / 17.44% |
-| dashboard | 82.86% / 0% / 17.14% | 0% / 84.69% / 15.31% |
-| transcripts | 86.14% / 0% / 13.86% | 0% / 67.74% / 32.26% |
-| crm | 96.85% / 0% / 3.15% | 0% / 92.11% / 7.89% |
-| social_proof | 87.43% / 0% / 12.57% | 0% / 67.2% / 32.8% |
-| free_trial | 0% / 42.96% / 57.04% | 0% / 84.41% / 15.59% |
-| white_label | 85.96% / 0% / 14.04% | 0% / 84.62% / 15.38% |
-| public_api | 87.74% / 0% / 12.26% | 0% / 78.63% / 21.37% |
-| webhooks | 90.09% / 0% / 9.91% | 0% / 85.48% / 14.52% |
-| human_transfer | 84.09% / 0% / 15.91% | 0% / 45.19% / 54.81% |
+| sms | 85.54% / 0% / 14.46% | 0% / 84.12% / 15.88% |
+| instant_setup | 85.43% / 0% / 14.57% | 0% / 28.2% / 71.8% |
+| sla | 85.96% / 0% / 14.04% | 0% / 83.31% / 16.69% |
+| soc2 | 0% / 49.3% / 50.7% | 0% / 80.19% / 19.81% |
+| csm | 84.83% / 0% / 15.17% | 0% / 81.27% / 18.73% |
+| dashboard | 84.91% / 0% / 15.09% | 0% / 85.34% / 14.66% |
+| transcripts | 84.44% / 0% / 15.56% | 0% / 74.73% / 25.27% |
+| crm | 96.92% / 0% / 3.08% | 0% / 91.59% / 8.41% |
+| social_proof | 84.65% / 0% / 15.35% | 0% / 64.27% / 35.73% |
+| free_trial | 0% / 43.66% / 56.34% | 0% / 77.74% / 22.26% |
+| white_label | 85.47% / 0% / 14.53% | 0% / 76.31% / 23.69% |
+| public_api | 89.97% / 0% / 10.03% | 0% / 79.22% / 20.78% |
+| webhooks | 92.41% / 0% / 7.59% | 0% / 86.58% / 13.42% |
+| human_transfer | 86.16% / 0% / 13.84% | 0% / 42.12% / 57.88% |
 
-Submitted on a plan other than the one the visitor wanted: BEFORE 315, AFTER 0. Visitors who opened the form on the wrong plan: BEFORE 548, AFTER 0.
+Submitted on a plan other than the one the visitor wanted: BEFORE 10,258, AFTER 0. Visitors who opened the form on the wrong plan: BEFORE 18,133, AFTER 0.
 
 ## What the real pages do (measured in Chrome)
 
@@ -101,27 +101,27 @@ Submitted on a plan other than the one the visitor wanted: BEFORE 315, AFTER 0. 
 
 | persona | visitors | BEFORE → reached a person / ghosted / UX / informed bounce | AFTER → reached a person / ghosted / UX / informed bounce |
 |---|---|---|---|
-| ready_buyer | 705 | 6.01% / 48.09% / 7.92% / 0% | 29.93% / 33.76% / 1.56% / 0% |
-| comparer | 418 | 2.03% / 35.81% / 8.11% / 0% | 2.87% / 2.15% / 0.24% / 89.71% |
-| developer | 248 | 4.25% / 26.89% / 9.43% / 0% | 2.82% / 1.21% / 0% / 91.94% |
-| enterprise | 175 | 8% / 6.29% / 8.57% / 31.43% | 1.71% / 0% / 0% / 96% |
-| speed_seeker | 251 | 3.36% / 33.61% / 7.98% / 0% | 11.55% / 13.15% / 1.2% / 13.94% |
-| trial_seeker | 263 | 1.06% / 17.25% / 4.23% / 26.06% | 10.65% / 8.37% / 0% / 49.43% |
-| skeptic | 186 | 1.64% / 28.42% / 8.2% / 0% | 10.75% / 11.29% / 0% / 33.87% |
-| analytics_buyer | 186 | 5.94% / 31.19% / 6.44% / 0% | 2.15% / 1.61% / 0% / 88.17% |
-| sms_buyer | 113 | 5.43% / 34.88% / 5.43% / 0% | 5.31% / 3.54% / 0.88% / 80.53% |
-| handoff_buyer | 135 | 4.55% / 37.88% / 2.27% / 0% | 8.89% / 11.85% / 0.74% / 33.33% |
+| ready_buyer | 24,083 | 5.03% / 43.57% / 11.53% / 0% | 26.21% / 31.38% / 2.23% / 0% |
+| comparer | 14,227 | 2.58% / 37.62% / 8.35% / 0% | 1.79% / 2.52% / 0.14% / 89.6% |
+| developer | 8,083 | 7.88% / 28.2% / 11.45% / 0% | 0.89% / 1.27% / 0.1% / 93.5% |
+| enterprise | 6,179 | 10% / 4.56% / 9.23% / 31.15% | 0.7% / 0.83% / 0.06% / 94.32% |
+| speed_seeker | 7,989 | 4.23% / 34.73% / 8.86% / 0% | 13.82% / 15.38% / 0.98% / 14.16% |
+| trial_seeker | 9,156 | 1.37% / 18.21% / 4.16% / 25.99% | 9.17% / 10.74% / 0.83% / 45.98% |
+| skeptic | 6,060 | 2.91% / 27.64% / 6.8% / 0% | 9.34% / 12.08% / 0.68% / 32.74% |
+| analytics_buyer | 6,111 | 5.33% / 29.82% / 9.22% / 0% | 1.36% / 1.73% / 0.1% / 90.35% |
+| sms_buyer | 4,042 | 3.75% / 33.3% / 9.11% / 0% | 4.26% / 4.53% / 0.37% / 75.78% |
+| handoff_buyer | 3,920 | 5.18% / 33.34% / 9.18% / 0% | 11.68% / 13.09% / 0.69% / 28.67% |
 
-UX abandonment reasons (AFTER live): disabled_submit_not_understood 9, browser_email_rejected 8.
+UX abandonment reasons (AFTER live): browser_email_rejected 358, disabled_submit_not_understood 306, server_error_not_fixed 91, network 57.
 
-UX abandonment reasons (BEFORE): mailto_not_sent 84, disabled_submit_not_understood 81, last_name_required 11, browser_email_rejected 7, server_false_reject 5, plan_unreachable_by_keyboard 4, network 1, server_error_not_fixed 1.
+UX abandonment reasons (BEFORE): mailto_not_sent 3,419, disabled_submit_not_understood 3,032, browser_email_rejected 515, server_false_reject 487, last_name_required 470, server_error_not_fixed 137, plan_unreachable_by_keyboard 101, network 76.
 
-Valid entries rejected by the server (false rejects): BEFORE 9, AFTER 0. Duplicate submissions absorbed: AFTER 0.
+Valid entries rejected by the server (false rejects): BEFORE 650, AFTER 0. Duplicate submissions absorbed: AFTER 0.
 
 ## Real-browser cross-check
 
-- before: not run.
-- after: not run.
+- before: 300 journeys driven through the real page; Chrome and the simulation agreed on whether a request was sent in 98.33% of them; the success or error screen matched the server's answer in 100%; first mismatches: [{"cat":"idn_domain","email":"olga@münchen-northwind.io","predicted":"block:workEmail","observed":"request","prof":"iphone"},{"cat":"idn_domain","email":"tom@münchen-mail.acme.co.uk","predicted":"block:workEmail","observed":"request","prof":"desktop"},{"cat":"idn_domain","email":"sam@münchen-northwind.io","predicted":"block:workEmail","observed":"request","prof":"small"}].
+- after: 300 journeys driven through the real page; Chrome and the simulation agreed on whether a request was sent in 98% of them; the success or error screen matched the server's answer in 100%; first mismatches: [{"cat":"idn_domain","email":"olga@münchen-northwind.io","predicted":"block:workEmail","observed":"request","prof":"iphone"},{"cat":"idn_domain","email":"tom@münchen-mail.acme.co.uk","predicted":"block:workEmail","observed":"request","prof":"desktop"},{"cat":"idn_domain","email":"sam@münchen-northwind.io","predicted":"block:workEmail","observed":"request","prof":"small"}].
 
 Email strings typed by simulated visitors that Chrome had not classified: BEFORE 0, AFTER 0 (must be 0).
 

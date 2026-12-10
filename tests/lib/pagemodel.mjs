@@ -90,7 +90,20 @@ export async function validityTable(page, { emails = [], names = [] }) {
     for (const s of names) { t.value = s; name[s] = { valid: t.validity.valid, value: t.value, missing: t.validity.valueMissing }; }
     e.remove(); t.remove();
     return { email, name };
-  }, { emails, names });
+  }, { emails, names }).then(async (table) => {
+    // Chrome converts an internationalised domain to punycode when a person types or pastes it, but not
+    // when a script sets .value, so those strings are checked through real input events.
+    const idn = emails.filter((s) => /@[^@]*[^\x00-\x7f]/.test(s));
+    if (idn.length) {
+      await page.evaluate(() => { const e = document.createElement('input'); e.type = 'email'; e.required = true; e.id = '__probe_email'; document.body.appendChild(e); });
+      for (const s of idn) {
+        await page.fill('#__probe_email', s);
+        table.email[s] = await page.evaluate(() => { const e = document.getElementById('__probe_email'); return { valid: e.validity.valid, value: e.value, missing: e.validity.valueMissing }; });
+      }
+      await page.evaluate(() => document.getElementById('__probe_email').remove());
+    }
+    return table;
+  });
 }
 
 const GOOD = { firstName: 'Ana', lastName: 'Silva', email: 'ana@acme.com', company: 'Acme', callVolume: '500-2000', useCase: 'support' };

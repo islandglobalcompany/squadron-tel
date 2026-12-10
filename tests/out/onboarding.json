@@ -1,7 +1,7 @@
 {
- "finishedAt": "2026-12-10T12:08:00.504Z",
+ "finishedAt": "2026-12-10T12:14:36.174Z",
  "seed": 20261210,
- "runs": 3000,
+ "runs": 100000,
  "assumptions": {
   "P_NOTICE_CLAIM": 0.85,
   "P_NOTICE_DENIAL": 0.6,
@@ -36,78 +36,78 @@
  },
  "before": {
   "label": "before",
-  "runs": 3000,
+  "runs": 100000,
   "kpis": {
-   "journeys": 3000,
-   "buyers": 2681,
-   "visible": 112,
-   "clean": 48,
-   "misledLeads": 64,
+   "journeys": 100000,
+   "buyers": 89718,
+   "visible": 4138,
+   "clean": 1489,
+   "misledLeads": 2649,
    "wrongPlan": 0,
-   "ghosted": 894,
-   "informed": 129,
-   "unresolved": 187,
-   "noIntent": 1165,
-   "uxAbandon": 194,
-   "sawFalsePromise": 1598
+   "ghosted": 28983,
+   "informed": 4263,
+   "unresolved": 5475,
+   "noIntent": 38622,
+   "uxAbandon": 8237,
+   "sawFalsePromise": 52399
   },
   "outcomes": {
-   "lead_ghosted": 894,
-   "lead_visible_clean": 48,
-   "browse_only": 188,
-   "abandon_ux": 194,
-   "no_intent": 1165,
-   "unresolved_bounce": 187,
-   "informed_bounce": 129,
-   "bot": 131,
-   "lead_visible_misled": 64
+   "lead_ghosted": 28983,
+   "lead_visible_clean": 1489,
+   "browse_only": 6224,
+   "abandon_ux": 8237,
+   "no_intent": 38622,
+   "unresolved_bounce": 5475,
+   "informed_bounce": 4263,
+   "bot": 4058,
+   "lead_visible_misled": 2649
   },
   "abandon": {
-   "disabled_submit_not_understood": 81,
-   "mailto_not_sent": 84,
-   "plan_unreachable_by_keyboard": 4,
-   "server_false_reject": 5,
-   "last_name_required": 11,
-   "browser_email_rejected": 7,
-   "network": 1,
-   "server_error_not_fixed": 1
+   "disabled_submit_not_understood": 3032,
+   "mailto_not_sent": 3419,
+   "plan_unreachable_by_keyboard": 101,
+   "server_false_reject": 487,
+   "last_name_required": 470,
+   "browser_email_rejected": 515,
+   "network": 76,
+   "server_error_not_fixed": 137
   },
   "flags": {
-   "hq_mailto_cta": 196,
-   "saw_false_promise_of_need": 1598,
-   "stuck_on_disabled_submit": 174,
-   "form_opened_on_wrong_plan": 548,
-   "submitted_on_wrong_plan": 315,
-   "browser_rejected_email": 97,
-   "typo_fixed_after_browser_message": 64,
-   "last_name_required_for_mononym": 17,
-   "valid_input_rejected_by_server": 9,
-   "network_failed_first_try": 8
+   "hq_mailto_cta": 7557,
+   "saw_false_promise_of_need": 52399,
+   "stuck_on_disabled_submit": 6115,
+   "form_opened_on_wrong_plan": 18133,
+   "submitted_on_wrong_plan": 10258,
+   "browser_rejected_email": 3339,
+   "typo_fixed_after_browser_message": 2239,
+   "last_name_required_for_mononym": 918,
+   "valid_input_rejected_by_server": 650,
+   "network_failed_first_try": 263
   },
   "signups": {
-   "sent": 911,
-   "ok": 894,
+   "sent": 30163,
+   "ok": 28983,
    "rejected": {
-    "bad_email": 17
+    "bad_email": 1180
    },
    "delivered": 0,
-   "undelivered": 894,
+   "undelivered": 28983,
    "duplicate": 0,
    "spam": 0,
-   "falseReject": 9,
+   "falseReject": 650,
    "brokenMsg": 0,
-   "botRequests": 487
+   "botRequests": 14275
   },
   "alex": {
-   "asks": 611,
-   "replies": 611,
-   "broken": 167,
-   "claimed": 77,
-   "denied": 185,
-   "silent": 171,
+   "asks": 19608,
+   "replies": 19608,
+   "broken": 5155,
+   "claimed": 2692,
+   "denied": 6101,
+   "silent": 5274,
    "byEngine": {
-    "kb": 600,
-    "static": 11
+    "kb": 19361,
+    "static": 247
    },
    "claimedExamples": [
     "is there a zapier integration -> crm",
@@ -120,182 +120,188 @@
   },
   "byPersona": {
    "ready_buyer": {
-    "visitors": 682,
+    "visitors": 24026,
     "outcomes": {
-     "lead_ghosted": 328,
-     "lead_visible_clean": 41,
-     "no_intent": 259,
-     "abandon_ux": 54
+     "lead_ghosted": 10468,
+     "lead_visible_clean": 1208,
+     "no_intent": 9581,
+     "abandon_ux": 2769
     }
    },
    "tire_kicker": {
-    "visitors": 188,
+    "visitors": 6224,
     "outcomes": {
-     "browse_only": 188
+     "browse_only": 6224
     }
    },
    "comparer": {
-    "visitors": 444,
+    "visitors": 13980,
     "outcomes": {
-     "abandon_ux": 36,
-     "lead_ghosted": 159,
-     "no_intent": 211,
-     "unresolved_bounce": 29,
-     "lead_visible_misled": 9
+     "abandon_ux": 1168,
+     "lead_ghosted": 5259,
+     "no_intent": 6653,
+     "unresolved_bounce": 539,
+     "lead_visible_misled": 358,
+     "lead_visible_clean": 3
     }
    },
    "analytics_buyer": {
-    "visitors": 202,
+    "visitors": 6022,
     "outcomes": {
-     "no_intent": 93,
-     "lead_ghosted": 63,
-     "lead_visible_misled": 12,
-     "unresolved_bounce": 21,
-     "abandon_ux": 13
+     "no_intent": 2790,
+     "lead_ghosted": 1796,
+     "lead_visible_misled": 315,
+     "unresolved_bounce": 560,
+     "abandon_ux": 555,
+     "lead_visible_clean": 6
     }
    },
    "trial_seeker": {
-    "visitors": 284,
+    "visitors": 9222,
     "outcomes": {
-     "unresolved_bounce": 59,
-     "lead_ghosted": 49,
-     "informed_bounce": 74,
-     "no_intent": 87,
-     "abandon_ux": 12,
-     "lead_visible_clean": 3
+     "unresolved_bounce": 1797,
+     "lead_ghosted": 1679,
+     "informed_bounce": 2397,
+     "no_intent": 2839,
+     "abandon_ux": 384,
+     "lead_visible_clean": 126
     }
    },
    "skeptic": {
-    "visitors": 183,
+    "visitors": 6090,
     "outcomes": {
-     "no_intent": 102,
-     "lead_ghosted": 52,
-     "unresolved_bounce": 11,
-     "lead_visible_misled": 3,
-     "abandon_ux": 15
+     "no_intent": 3469,
+     "lead_ghosted": 1683,
+     "unresolved_bounce": 347,
+     "lead_visible_misled": 154,
+     "abandon_ux": 414,
+     "lead_visible_clean": 23
     }
    },
    "sms_buyer": {
-    "visitors": 129,
+    "visitors": 4129,
     "outcomes": {
-     "no_intent": 62,
-     "unresolved_bounce": 8,
-     "abandon_ux": 7,
-     "lead_ghosted": 45,
-     "lead_visible_misled": 4,
-     "lead_visible_clean": 3
+     "no_intent": 2011,
+     "unresolved_bounce": 212,
+     "abandon_ux": 376,
+     "lead_ghosted": 1375,
+     "lead_visible_misled": 137,
+     "lead_visible_clean": 18
     }
    },
    "developer": {
-    "visitors": 212,
+    "visitors": 8124,
     "outcomes": {
-     "no_intent": 108,
-     "lead_ghosted": 57,
-     "lead_visible_misled": 9,
-     "unresolved_bounce": 18,
-     "abandon_ux": 20
+     "no_intent": 3751,
+     "lead_ghosted": 2291,
+     "lead_visible_misled": 635,
+     "unresolved_bounce": 512,
+     "abandon_ux": 930,
+     "lead_visible_clean": 5
     }
    },
    "speed_seeker": {
-    "visitors": 238,
+    "visitors": 8161,
     "outcomes": {
-     "no_intent": 122,
-     "lead_ghosted": 80,
-     "abandon_ux": 19,
-     "unresolved_bounce": 9,
-     "lead_visible_misled": 7,
-     "lead_visible_clean": 1
+     "no_intent": 3848,
+     "lead_ghosted": 2834,
+     "abandon_ux": 723,
+     "unresolved_bounce": 411,
+     "lead_visible_misled": 312,
+     "lead_visible_clean": 33
     }
    },
    "bot_naive": {
-    "visitors": 84,
+    "visitors": 2540,
     "outcomes": {
-     "bot": 84
+     "bot": 2540
     }
    },
    "handoff_buyer": {
-    "visitors": 132,
+    "visitors": 3974,
     "outcomes": {
-     "lead_visible_misled": 6,
-     "no_intent": 66,
-     "lead_ghosted": 50,
-     "unresolved_bounce": 7,
-     "abandon_ux": 3
+     "lead_visible_misled": 182,
+     "no_intent": 1898,
+     "lead_ghosted": 1325,
+     "unresolved_bounce": 180,
+     "abandon_ux": 365,
+     "lead_visible_clean": 24
     }
    },
    "enterprise": {
-    "visitors": 175,
+    "visitors": 5990,
     "outcomes": {
-     "informed_bounce": 55,
-     "unresolved_bounce": 25,
-     "no_intent": 55,
-     "abandon_ux": 15,
-     "lead_visible_misled": 14,
-     "lead_ghosted": 11
+     "informed_bounce": 1866,
+     "unresolved_bounce": 917,
+     "no_intent": 1782,
+     "abandon_ux": 553,
+     "lead_visible_misled": 556,
+     "lead_ghosted": 273,
+     "lead_visible_clean": 43
     }
    },
    "bot_smart": {
-    "visitors": 47,
+    "visitors": 1518,
     "outcomes": {
-     "bot": 47
+     "bot": 1518
     }
    }
   },
   "byDevice": {
    "desktop": {
-    "visitors": 1588,
+    "visitors": 52054,
     "outcomes": {
-     "lead_ghosted": 446,
-     "lead_visible_clean": 30,
-     "browse_only": 103,
-     "abandon_ux": 91,
-     "no_intent": 639,
-     "bot": 81,
-     "unresolved_bounce": 96,
-     "lead_visible_misled": 38,
-     "informed_bounce": 64
+     "lead_ghosted": 15036,
+     "lead_visible_clean": 802,
+     "browse_only": 3258,
+     "abandon_ux": 4292,
+     "no_intent": 20173,
+     "bot": 2073,
+     "unresolved_bounce": 2835,
+     "lead_visible_misled": 1386,
+     "informed_bounce": 2199
     }
    },
    "iphone": {
-    "visitors": 755,
+    "visitors": 25869,
     "outcomes": {
-     "no_intent": 267,
-     "lead_ghosted": 248,
-     "informed_bounce": 33,
-     "browse_only": 48,
-     "unresolved_bounce": 50,
-     "abandon_ux": 54,
-     "bot": 31,
-     "lead_visible_misled": 16,
-     "lead_visible_clean": 8
+     "no_intent": 10042,
+     "lead_ghosted": 7509,
+     "informed_bounce": 1108,
+     "browse_only": 1589,
+     "unresolved_bounce": 1402,
+     "abandon_ux": 2099,
+     "bot": 1056,
+     "lead_visible_misled": 684,
+     "lead_visible_clean": 380
     }
    },
    "pixel": {
-    "visitors": 454,
+    "visitors": 15075,
     "outcomes": {
-     "unresolved_bounce": 24,
-     "no_intent": 182,
-     "lead_ghosted": 133,
-     "bot": 16,
-     "informed_bounce": 21,
-     "lead_visible_clean": 8,
-     "abandon_ux": 36,
-     "browse_only": 27,
-     "lead_visible_misled": 7
+     "unresolved_bounce": 823,
+     "no_intent": 5760,
+     "lead_ghosted": 4422,
+     "bot": 627,
+     "informed_bounce": 642,
+     "lead_visible_clean": 198,
+     "abandon_ux": 1269,
+     "browse_only": 924,
+     "lead_visible_misled": 410
     }
    },
    "small": {
-    "visitors": 203,
+    "visitors": 7002,
     "outcomes": {
-     "no_intent": 77,
-     "browse_only": 10,
-     "informed_bounce": 11,
-     "lead_ghosted": 67,
-     "abandon_ux": 13,
-     "unresolved_bounce": 17,
-     "lead_visible_misled": 3,
-     "bot": 3,
-     "lead_visible_clean": 2
+     "no_intent": 2647,
+     "browse_only": 453,
+     "informed_bounce": 314,
+     "lead_ghosted": 2016,
+     "abandon_ux": 577,
+     "unresolved_bounce": 415,
+     "lead_visible_misled": 169,
+     "bot": 302,
+     "lead_visible_clean": 109
     }
    }
   },
@@ -387,15 +393,15 @@
   },
   "sweep": {
    "chat": {
-    "n": 3000,
-    "brokenReplies": 788,
+    "n": 100000,
+    "brokenReplies": 25919,
     "broken": {
-     "public_api": 618,
-     "white_label": 274,
-     "human_transfer": 79,
-     "crm": 277,
-     "webhooks": 216,
-     "human_24_7": 30
+     "public_api": 20158,
+     "white_label": 9050,
+     "human_transfer": 3139,
+     "crm": 8521,
+     "webhooks": 6953,
+     "human_24_7": 1054
     },
     "examples": [
      "Q: whats the overage price → public_api: **Scout** is $99/month (250 voice minutes, up to 3 agents). **Commander** is $299/month (1",
@@ -405,21 +411,21 @@
      "Q: do I get a phone number → public_api: You get a provisioned number, or you can forward your existing line, and outbound calling ",
      "Q: what is the price for 3000 minutes → public_api: **Scout** is $99/month (250 voice minutes, up to 3 agents). **Commander** is $299/month (1"
     ],
-    "answeredNeed": 251,
-    "needAsks": 1770,
-    "silentOnNeed": 1261,
+    "answeredNeed": 8033,
+    "needAsks": 60235,
+    "silentOnNeed": 43645,
     "byIntent": {}
    },
    "phone": {
-    "n": 3000,
-    "brokenReplies": 501,
+    "n": 20000,
+    "brokenReplies": 3481,
     "examples": [
-     "Q: is support available 24/7 → human_24_7: The AI agents answer around the clock.",
-     "Q: what is the difference between plans → public_api: Commander is two ninety-nine with a thousand minutes and API access.",
-     "Q: what is the difference between plans → public_api: Commander is two ninety-nine with a thousand minutes and API access.",
+     "Q: what is the price for 3000 minutes → public_api: Commander is two ninety-nine with a thousand minutes and API access.",
      "Q: is there a REST API → crm: Squadron connects to Salesforce, HubSpot, Zendesk, Intercom and Zapier.",
-     "Q: can it work with zendesk → crm: Squadron connects to Salesforce, HubSpot, Zendesk, Intercom and Zapier.",
-     "Q: integrations with intercom? → crm: Squadron connects to Salesforce, HubSpot, Zendesk, Intercom and Zapier."
+     "Q: what is the price for 3000 minutes → public_api: Commander is two ninety-nine with a thousand minutes and API access.",
+     "Q: whats the overage price → public_api: Commander is two ninety-nine with a thousand minutes and API access.",
+     "Q: can I get a webhook when a call ends → crm: Squadron connects to Salesforce, HubSpot, Zendesk, Intercom and Zapier.",
+     "Q: is support available 24/7 → human_24_7: The AI agents answer around the clock."
     ],
     "greetingBroken": 0,
     "greeting": "Hi, this is Alex, an AI agent at Squadron support. This call may be recorded. How can I help you today?"
@@ -448,7 +454,54 @@
     "brokenPromises": 0
    }
   },
-  "sample": null,
+  "sample": {
+   "journeys": 300,
+   "tableMisses": 0,
+   "clientOutcomeAgreement": 98.33,
+   "screenMatchesServer": 100,
+   "classes": {
+    "request": 271,
+    "block:workEmail": 18,
+    "block:lastName": 11
+   },
+   "mismatches": [
+    {
+     "cat": "idn_domain",
+     "email": "olga@münchen-northwind.io",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "iphone"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "tom@münchen-mail.acme.co.uk",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "desktop"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "sam@münchen-northwind.io",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "small"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "jose@münchen-northwind.io",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "pixel"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "olga@münchen-brightdental.org",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "iphone"
+    }
+   ]
+  },
   "model": {
    "root": "/tmp/sq-before",
    "probes": {
@@ -729,241 +782,249 @@
  },
  "after": {
   "label": "after",
-  "runs": 3000,
+  "runs": 100000,
   "kpis": {
-   "journeys": 3000,
-   "buyers": 2680,
-   "visible": 332,
-   "clean": 332,
+   "journeys": 100000,
+   "buyers": 89850,
+   "visible": 9904,
+   "clean": 9904,
    "misledLeads": 0,
    "wrongPlan": 0,
-   "ghosted": 349,
-   "informed": 1299,
-   "unresolved": 170,
-   "noIntent": 513,
-   "uxAbandon": 17,
+   "ghosted": 11815,
+   "informed": 43167,
+   "unresolved": 5194,
+   "noIntent": 18958,
+   "uxAbandon": 812,
    "sawFalsePromise": 0
   },
   "outcomes": {
-   "lead_visible_clean": 332,
-   "lead_ghosted": 349,
-   "informed_bounce": 1299,
-   "no_intent": 513,
-   "unresolved_bounce": 170,
-   "browse_only": 189,
-   "abandon_ux": 17,
-   "bot": 131
+   "lead_visible_clean": 9904,
+   "lead_ghosted": 11815,
+   "informed_bounce": 43167,
+   "no_intent": 18958,
+   "unresolved_bounce": 5194,
+   "browse_only": 6028,
+   "abandon_ux": 812,
+   "bot": 4122
   },
   "abandon": {
-   "browser_email_rejected": 8,
-   "disabled_submit_not_understood": 9
+   "browser_email_rejected": 358,
+   "disabled_submit_not_understood": 306,
+   "server_error_not_fixed": 91,
+   "network": 57
   },
   "flags": {
-   "browser_rejected_email": 88,
-   "typo_fixed_after_browser_message": 58,
-   "stuck_on_disabled_submit": 19,
-   "network_failed_first_try": 4
+   "browser_rejected_email": 2421,
+   "typo_fixed_after_browser_message": 1633,
+   "stuck_on_disabled_submit": 649,
+   "network_failed_first_try": 162
   },
   "signups": {
-   "sent": 689,
-   "ok": 681,
+   "sent": 22085,
+   "ok": 21719,
    "rejected": {
-    "bad_email": 8
+    "bad_email": 366
    },
    "delivered": 0,
-   "undelivered": 681,
+   "undelivered": 21719,
    "duplicate": 0,
    "spam": 0,
    "falseReject": 0,
    "brokenMsg": 0,
-   "botRequests": 440,
-   "botHoneypotted": 286
+   "botRequests": 14451,
+   "botHoneypotted": 8924
   },
   "alex": {
-   "asks": 948,
-   "replies": 948,
+   "asks": 31081,
+   "replies": 31081,
    "broken": 0,
    "claimed": 0,
-   "denied": 683,
-   "silent": 81,
+   "denied": 22452,
+   "silent": 3246,
    "byEngine": {
-    "kb": 942,
-    "static": 6
+    "kb": 30852,
+    "static": 229
    }
   },
   "byPersona": {
    "ready_buyer": {
-    "visitors": 705,
+    "visitors": 24083,
     "outcomes": {
-     "lead_visible_clean": 211,
-     "lead_ghosted": 238,
-     "no_intent": 245,
-     "abandon_ux": 11
+     "lead_visible_clean": 6312,
+     "lead_ghosted": 7557,
+     "no_intent": 9677,
+     "abandon_ux": 537
     }
    },
    "sms_buyer": {
-    "visitors": 113,
+    "visitors": 4042,
     "outcomes": {
-     "lead_ghosted": 4,
-     "informed_bounce": 91,
-     "no_intent": 7,
-     "lead_visible_clean": 6,
-     "abandon_ux": 1,
-     "unresolved_bounce": 4
+     "lead_ghosted": 183,
+     "informed_bounce": 3063,
+     "no_intent": 399,
+     "lead_visible_clean": 172,
+     "abandon_ux": 15,
+     "unresolved_bounce": 210
     }
    },
    "speed_seeker": {
-    "visitors": 251,
+    "visitors": 7989,
     "outcomes": {
-     "lead_visible_clean": 29,
-     "no_intent": 72,
-     "informed_bounce": 35,
-     "lead_ghosted": 33,
-     "unresolved_bounce": 79,
-     "abandon_ux": 3
+     "lead_visible_clean": 1104,
+     "no_intent": 2474,
+     "informed_bounce": 1131,
+     "lead_ghosted": 1229,
+     "unresolved_bounce": 1973,
+     "abandon_ux": 78
     }
    },
    "enterprise": {
-    "visitors": 175,
+    "visitors": 6179,
     "outcomes": {
-     "informed_bounce": 168,
-     "unresolved_bounce": 2,
-     "no_intent": 2,
-     "lead_visible_clean": 3
+     "informed_bounce": 5828,
+     "unresolved_bounce": 107,
+     "no_intent": 146,
+     "lead_visible_clean": 43,
+     "abandon_ux": 4,
+     "lead_ghosted": 51
     }
    },
    "analytics_buyer": {
-    "visitors": 186,
+    "visitors": 6111,
     "outcomes": {
-     "informed_bounce": 164,
-     "lead_visible_clean": 4,
-     "unresolved_bounce": 7,
-     "lead_ghosted": 3,
-     "no_intent": 8
+     "informed_bounce": 5521,
+     "lead_visible_clean": 83,
+     "unresolved_bounce": 198,
+     "lead_ghosted": 106,
+     "no_intent": 197,
+     "abandon_ux": 6
     }
    },
    "comparer": {
-    "visitors": 418,
+    "visitors": 14227,
     "outcomes": {
-     "informed_bounce": 375,
-     "lead_visible_clean": 12,
-     "lead_ghosted": 9,
-     "unresolved_bounce": 9,
-     "no_intent": 12,
-     "abandon_ux": 1
+     "informed_bounce": 12748,
+     "lead_visible_clean": 254,
+     "lead_ghosted": 358,
+     "unresolved_bounce": 258,
+     "no_intent": 589,
+     "abandon_ux": 20
     }
    },
    "skeptic": {
-    "visitors": 186,
+    "visitors": 6060,
     "outcomes": {
-     "informed_bounce": 63,
-     "unresolved_bounce": 22,
-     "no_intent": 60,
-     "lead_visible_clean": 20,
-     "lead_ghosted": 21
+     "informed_bounce": 1984,
+     "unresolved_bounce": 782,
+     "no_intent": 1955,
+     "lead_visible_clean": 566,
+     "lead_ghosted": 732,
+     "abandon_ux": 41
     }
    },
    "trial_seeker": {
-    "visitors": 263,
+    "visitors": 9156,
     "outcomes": {
-     "informed_bounce": 130,
-     "no_intent": 67,
-     "unresolved_bounce": 16,
-     "lead_ghosted": 22,
-     "lead_visible_clean": 28
+     "informed_bounce": 4210,
+     "no_intent": 2343,
+     "unresolved_bounce": 704,
+     "lead_ghosted": 983,
+     "lead_visible_clean": 840,
+     "abandon_ux": 76
     }
    },
    "tire_kicker": {
-    "visitors": 189,
+    "visitors": 6028,
     "outcomes": {
-     "browse_only": 189
+     "browse_only": 6028
     }
    },
    "developer": {
-    "visitors": 248,
+    "visitors": 8083,
     "outcomes": {
-     "informed_bounce": 228,
-     "lead_visible_clean": 7,
-     "lead_ghosted": 3,
-     "unresolved_bounce": 5,
-     "no_intent": 5
+     "informed_bounce": 7558,
+     "lead_visible_clean": 72,
+     "lead_ghosted": 103,
+     "unresolved_bounce": 181,
+     "no_intent": 161,
+     "abandon_ux": 8
     }
    },
    "bot_smart": {
-    "visitors": 45,
+    "visitors": 1561,
     "outcomes": {
-     "bot": 45
+     "bot": 1561
     }
    },
    "bot_naive": {
-    "visitors": 86,
+    "visitors": 2561,
     "outcomes": {
-     "bot": 86
+     "bot": 2561
     }
    },
    "handoff_buyer": {
-    "visitors": 135,
+    "visitors": 3920,
     "outcomes": {
-     "lead_ghosted": 16,
-     "lead_visible_clean": 12,
-     "informed_bounce": 45,
-     "no_intent": 35,
-     "unresolved_bounce": 26,
-     "abandon_ux": 1
+     "lead_ghosted": 513,
+     "lead_visible_clean": 458,
+     "informed_bounce": 1124,
+     "no_intent": 1017,
+     "unresolved_bounce": 781,
+     "abandon_ux": 27
     }
    }
   },
   "byDevice": {
    "desktop": {
-    "visitors": 1562,
+    "visitors": 51876,
     "outcomes": {
-     "lead_visible_clean": 172,
-     "informed_bounce": 686,
-     "lead_ghosted": 202,
-     "unresolved_bounce": 86,
-     "browse_only": 91,
-     "no_intent": 248,
-     "bot": 66,
-     "abandon_ux": 11
+     "lead_visible_clean": 5079,
+     "informed_bounce": 22383,
+     "lead_ghosted": 6186,
+     "unresolved_bounce": 2679,
+     "browse_only": 3133,
+     "no_intent": 9813,
+     "bot": 2184,
+     "abandon_ux": 419
     }
    },
    "iphone": {
-    "visitors": 753,
+    "visitors": 26205,
     "outcomes": {
-     "lead_ghosted": 78,
-     "lead_visible_clean": 86,
-     "informed_bounce": 310,
-     "no_intent": 151,
-     "browse_only": 46,
-     "abandon_ux": 3,
-     "unresolved_bounce": 40,
-     "bot": 39
+     "lead_ghosted": 3063,
+     "lead_visible_clean": 2665,
+     "informed_bounce": 11296,
+     "no_intent": 4960,
+     "browse_only": 1569,
+     "abandon_ux": 212,
+     "unresolved_bounce": 1348,
+     "bot": 1092
     }
    },
    "small": {
-    "visitors": 242,
+    "visitors": 6971,
     "outcomes": {
-     "lead_ghosted": 22,
-     "informed_bounce": 114,
-     "no_intent": 38,
-     "lead_visible_clean": 22,
-     "unresolved_bounce": 20,
-     "browse_only": 15,
-     "bot": 10,
-     "abandon_ux": 1
+     "lead_ghosted": 820,
+     "informed_bounce": 2988,
+     "no_intent": 1341,
+     "lead_visible_clean": 704,
+     "unresolved_bounce": 373,
+     "browse_only": 427,
+     "bot": 264,
+     "abandon_ux": 54
     }
    },
    "pixel": {
-    "visitors": 443,
+    "visitors": 14948,
     "outcomes": {
-     "informed_bounce": 189,
-     "lead_ghosted": 47,
-     "unresolved_bounce": 24,
-     "no_intent": 76,
-     "lead_visible_clean": 52,
-     "browse_only": 37,
-     "bot": 16,
-     "abandon_ux": 2
+     "informed_bounce": 6500,
+     "lead_ghosted": 1746,
+     "unresolved_bounce": 794,
+     "no_intent": 2844,
+     "lead_visible_clean": 1456,
+     "browse_only": 899,
+     "bot": 582,
+     "abandon_ux": 127
     }
    }
   },
@@ -1040,17 +1101,17 @@
   },
   "sweep": {
    "chat": {
-    "n": 3000,
+    "n": 100000,
     "brokenReplies": 0,
     "broken": {},
     "examples": [],
-    "answeredNeed": 1391,
-    "needAsks": 1770,
-    "silentOnNeed": 379,
+    "answeredNeed": 46775,
+    "needAsks": 60235,
+    "silentOnNeed": 13460,
     "byIntent": {}
    },
    "phone": {
-    "n": 3000,
+    "n": 20000,
     "brokenReplies": 0,
     "examples": [],
     "greetingBroken": 0,
@@ -1080,7 +1141,60 @@
     "brokenPromises": 0
    }
   },
-  "sample": null,
+  "sample": {
+   "journeys": 300,
+   "tableMisses": 0,
+   "clientOutcomeAgreement": 98,
+   "screenMatchesServer": 100,
+   "classes": {
+    "request": 281,
+    "block:workEmail": 19
+   },
+   "mismatches": [
+    {
+     "cat": "idn_domain",
+     "email": "olga@münchen-northwind.io",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "iphone"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "tom@münchen-mail.acme.co.uk",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "desktop"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "sam@münchen-northwind.io",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "small"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "chen@münchen-brightdental.org",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "iphone"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "jose@münchen-northwind.io",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "pixel"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "olga@münchen-brightdental.org",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "iphone"
+    }
+   ]
+  },
   "model": {
    "root": "/home/claude/squadron-tel",
    "probes": {
@@ -1362,231 +1476,234 @@
  },
  "afterSink": {
   "label": "after-sink",
-  "runs": 3000,
+  "runs": 100000,
   "kpis": {
-   "journeys": 3000,
-   "buyers": 2698,
-   "visible": 645,
-   "clean": 645,
+   "journeys": 100000,
+   "buyers": 89867,
+   "visible": 21898,
+   "clean": 21898,
    "misledLeads": 0,
    "wrongPlan": 0,
    "ghosted": 0,
-   "informed": 1304,
-   "unresolved": 149,
-   "noIntent": 573,
-   "uxAbandon": 27,
+   "informed": 42951,
+   "unresolved": 5222,
+   "noIntent": 19002,
+   "uxAbandon": 794,
    "sawFalsePromise": 0
   },
   "outcomes": {
-   "lead_visible_clean": 645,
-   "no_intent": 573,
-   "informed_bounce": 1304,
-   "unresolved_bounce": 149,
-   "bot": 127,
-   "browse_only": 175,
-   "abandon_ux": 27
+   "lead_visible_clean": 21898,
+   "no_intent": 19002,
+   "informed_bounce": 42951,
+   "unresolved_bounce": 5222,
+   "bot": 4081,
+   "browse_only": 6052,
+   "abandon_ux": 794
   },
   "abandon": {
-   "browser_email_rejected": 8,
-   "disabled_submit_not_understood": 14,
-   "server_error_not_fixed": 4,
-   "network": 1
+   "browser_email_rejected": 319,
+   "disabled_submit_not_understood": 348,
+   "server_error_not_fixed": 77,
+   "network": 50
   },
   "flags": {
-   "browser_rejected_email": 73,
-   "typo_fixed_after_browser_message": 51,
-   "stuck_on_disabled_submit": 26,
-   "network_failed_first_try": 6
+   "browser_rejected_email": 2424,
+   "typo_fixed_after_browser_message": 1646,
+   "stuck_on_disabled_submit": 684,
+   "network_failed_first_try": 168
   },
   "signups": {
-   "sent": 657,
-   "ok": 645,
+   "sent": 22276,
+   "ok": 21898,
    "rejected": {
-    "bad_email": 12
+    "bad_email": 378
    },
-   "delivered": 645,
+   "delivered": 21898,
    "undelivered": 0,
    "duplicate": 0,
    "spam": 0,
    "falseReject": 0,
    "brokenMsg": 0,
-   "botRequests": 439,
-   "botHoneypotted": 330
+   "botRequests": 14116,
+   "botHoneypotted": 8759
   },
   "alex": {
-   "asks": 904,
-   "replies": 904,
+   "asks": 31009,
+   "replies": 31009,
    "broken": 0,
    "claimed": 0,
-   "denied": 678,
-   "silent": 67,
+   "denied": 22304,
+   "silent": 3313,
    "byEngine": {
-    "kb": 899,
-    "static": 5
+    "kb": 30777,
+    "static": 232
    }
   },
   "byPersona": {
    "ready_buyer": {
-    "visitors": 753,
+    "visitors": 24190,
     "outcomes": {
-     "lead_visible_clean": 435,
-     "no_intent": 298,
-     "abandon_ux": 20
+     "lead_visible_clean": 13953,
+     "no_intent": 9709,
+     "abandon_ux": 528
     }
    },
    "handoff_buyer": {
-    "visitors": 118,
+    "visitors": 3962,
     "outcomes": {
-     "lead_visible_clean": 30,
-     "no_intent": 36,
-     "unresolved_bounce": 16,
-     "informed_bounce": 35,
-     "abandon_ux": 1
+     "lead_visible_clean": 997,
+     "no_intent": 994,
+     "unresolved_bounce": 767,
+     "informed_bounce": 1173,
+     "abandon_ux": 31
     }
    },
    "enterprise": {
-    "visitors": 196,
+    "visitors": 6315,
     "outcomes": {
-     "informed_bounce": 188,
-     "no_intent": 4,
-     "unresolved_bounce": 1,
-     "lead_visible_clean": 3
+     "informed_bounce": 5932,
+     "no_intent": 152,
+     "unresolved_bounce": 108,
+     "lead_visible_clean": 117,
+     "abandon_ux": 6
     }
    },
    "trial_seeker": {
-    "visitors": 265,
+    "visitors": 9125,
     "outcomes": {
-     "no_intent": 71,
-     "lead_visible_clean": 49,
-     "informed_bounce": 121,
-     "unresolved_bounce": 23,
-     "abandon_ux": 1
+     "no_intent": 2317,
+     "lead_visible_clean": 1835,
+     "informed_bounce": 4173,
+     "unresolved_bounce": 735,
+     "abandon_ux": 65
     }
    },
    "speed_seeker": {
-    "visitors": 216,
+    "visitors": 8076,
     "outcomes": {
-     "unresolved_bounce": 65,
-     "no_intent": 72,
-     "informed_bounce": 28,
-     "abandon_ux": 2,
-     "lead_visible_clean": 49
+     "unresolved_bounce": 2027,
+     "no_intent": 2495,
+     "informed_bounce": 1082,
+     "abandon_ux": 81,
+     "lead_visible_clean": 2391
     }
    },
    "analytics_buyer": {
-    "visitors": 189,
+    "visitors": 6118,
     "outcomes": {
-     "informed_bounce": 171,
-     "unresolved_bounce": 6,
-     "lead_visible_clean": 5,
-     "no_intent": 6,
-     "abandon_ux": 1
+     "informed_bounce": 5549,
+     "unresolved_bounce": 195,
+     "lead_visible_clean": 181,
+     "no_intent": 184,
+     "abandon_ux": 9
     }
    },
    "skeptic": {
-    "visitors": 189,
+    "visitors": 5955,
     "outcomes": {
-     "informed_bounce": 68,
-     "no_intent": 61,
-     "unresolved_bounce": 19,
-     "lead_visible_clean": 41
+     "informed_bounce": 1902,
+     "no_intent": 2003,
+     "unresolved_bounce": 738,
+     "lead_visible_clean": 1271,
+     "abandon_ux": 41
     }
    },
    "comparer": {
-    "visitors": 434,
+    "visitors": 14114,
     "outcomes": {
-     "informed_bounce": 392,
-     "unresolved_bounce": 11,
-     "no_intent": 15,
-     "lead_visible_clean": 15,
-     "abandon_ux": 1
+     "informed_bounce": 12631,
+     "unresolved_bounce": 259,
+     "no_intent": 584,
+     "lead_visible_clean": 623,
+     "abandon_ux": 17
     }
    },
    "developer": {
-    "visitors": 230,
+    "visitors": 8042,
     "outcomes": {
-     "informed_bounce": 218,
-     "lead_visible_clean": 6,
-     "unresolved_bounce": 4,
-     "no_intent": 1,
-     "abandon_ux": 1
+     "informed_bounce": 7527,
+     "lead_visible_clean": 177,
+     "unresolved_bounce": 159,
+     "no_intent": 176,
+     "abandon_ux": 3
     }
    },
    "bot_naive": {
-    "visitors": 91,
+    "visitors": 2562,
     "outcomes": {
-     "bot": 91
+     "bot": 2562
     }
    },
    "sms_buyer": {
-    "visitors": 108,
+    "visitors": 3970,
     "outcomes": {
-     "informed_bounce": 83,
-     "no_intent": 9,
-     "lead_visible_clean": 12,
-     "unresolved_bounce": 4
+     "informed_bounce": 2982,
+     "no_intent": 388,
+     "lead_visible_clean": 353,
+     "unresolved_bounce": 234,
+     "abandon_ux": 13
     }
    },
    "tire_kicker": {
-    "visitors": 175,
+    "visitors": 6052,
     "outcomes": {
-     "browse_only": 175
+     "browse_only": 6052
     }
    },
    "bot_smart": {
-    "visitors": 36,
+    "visitors": 1519,
     "outcomes": {
-     "bot": 36
+     "bot": 1519
     }
    }
   },
   "byDevice": {
    "desktop": {
-    "visitors": 1554,
+    "visitors": 51963,
     "outcomes": {
-     "lead_visible_clean": 322,
-     "no_intent": 304,
-     "unresolved_bounce": 81,
-     "informed_bounce": 672,
-     "browse_only": 99,
-     "abandon_ux": 12,
-     "bot": 64
+     "lead_visible_clean": 11353,
+     "no_intent": 9827,
+     "unresolved_bounce": 2724,
+     "informed_bounce": 22389,
+     "browse_only": 3155,
+     "abandon_ux": 408,
+     "bot": 2107
     }
    },
    "pixel": {
-    "visitors": 458,
+    "visitors": 15085,
     "outcomes": {
-     "lead_visible_clean": 100,
-     "no_intent": 83,
-     "informed_bounce": 200,
-     "unresolved_bounce": 21,
-     "abandon_ux": 7,
-     "bot": 21,
-     "browse_only": 26
+     "lead_visible_clean": 3244,
+     "no_intent": 2848,
+     "informed_bounce": 6519,
+     "unresolved_bounce": 813,
+     "abandon_ux": 134,
+     "bot": 630,
+     "browse_only": 897
     }
    },
    "iphone": {
-    "visitors": 782,
+    "visitors": 25961,
     "outcomes": {
-     "informed_bounce": 348,
-     "no_intent": 140,
-     "lead_visible_clean": 181,
-     "bot": 33,
-     "browse_only": 36,
-     "unresolved_bounce": 38,
-     "abandon_ux": 6
+     "informed_bounce": 11062,
+     "no_intent": 4966,
+     "lead_visible_clean": 5782,
+     "bot": 1070,
+     "browse_only": 1554,
+     "unresolved_bounce": 1325,
+     "abandon_ux": 202
     }
    },
    "small": {
-    "visitors": 206,
+    "visitors": 6991,
     "outcomes": {
-     "bot": 9,
-     "informed_bounce": 84,
-     "lead_visible_clean": 42,
-     "unresolved_bounce": 9,
-     "no_intent": 46,
-     "browse_only": 14,
-     "abandon_ux": 2
+     "bot": 274,
+     "informed_bounce": 2981,
+     "lead_visible_clean": 1519,
+     "unresolved_bounce": 360,
+     "no_intent": 1361,
+     "browse_only": 446,
+     "abandon_ux": 50
     }
    }
   },
@@ -1663,17 +1780,17 @@
   },
   "sweep": {
    "chat": {
-    "n": 3000,
+    "n": 100000,
     "brokenReplies": 0,
     "broken": {},
     "examples": [],
-    "answeredNeed": 1391,
-    "needAsks": 1770,
-    "silentOnNeed": 379,
+    "answeredNeed": 46775,
+    "needAsks": 60235,
+    "silentOnNeed": 13460,
     "byIntent": {}
    },
    "phone": {
-    "n": 3000,
+    "n": 20000,
     "brokenReplies": 0,
     "examples": [],
     "greetingBroken": 0,
@@ -1703,7 +1820,60 @@
     "brokenPromises": 0
    }
   },
-  "sample": null,
+  "sample": {
+   "journeys": 300,
+   "tableMisses": 0,
+   "clientOutcomeAgreement": 98,
+   "screenMatchesServer": 100,
+   "classes": {
+    "request": 281,
+    "block:workEmail": 19
+   },
+   "mismatches": [
+    {
+     "cat": "idn_domain",
+     "email": "olga@münchen-northwind.io",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "iphone"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "tom@münchen-mail.acme.co.uk",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "desktop"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "sam@münchen-northwind.io",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "small"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "chen@münchen-brightdental.org",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "iphone"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "jose@münchen-northwind.io",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "pixel"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "olga@münchen-brightdental.org",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "iphone"
+    }
+   ]
+  },
   "model": {
    "root": "/home/claude/squadron-tel",
    "probes": {
@@ -1985,241 +2155,249 @@
  },
  "afterFlaky": {
   "label": "after-flaky",
-  "runs": 3000,
+  "runs": 100000,
   "kpis": {
-   "journeys": 3000,
-   "buyers": 2703,
-   "visible": 590,
-   "clean": 590,
+   "journeys": 100000,
+   "buyers": 89781,
+   "visible": 20296,
+   "clean": 20296,
    "misledLeads": 0,
    "wrongPlan": 0,
-   "ghosted": 44,
-   "informed": 1307,
-   "unresolved": 167,
-   "noIntent": 570,
-   "uxAbandon": 25,
+   "ghosted": 1788,
+   "informed": 42725,
+   "unresolved": 5250,
+   "noIntent": 18889,
+   "uxAbandon": 833,
    "sawFalsePromise": 0
   },
   "outcomes": {
-   "lead_visible_clean": 590,
-   "informed_bounce": 1307,
-   "bot": 142,
-   "unresolved_bounce": 167,
-   "no_intent": 570,
-   "browse_only": 155,
-   "abandon_ux": 25,
-   "lead_ghosted": 44
+   "lead_visible_clean": 20296,
+   "informed_bounce": 42725,
+   "bot": 4117,
+   "unresolved_bounce": 5250,
+   "no_intent": 18889,
+   "browse_only": 6102,
+   "abandon_ux": 833,
+   "lead_ghosted": 1788
   },
   "abandon": {
-   "browser_email_rejected": 13,
-   "disabled_submit_not_understood": 9,
-   "server_error_not_fixed": 3
+   "browser_email_rejected": 342,
+   "disabled_submit_not_understood": 352,
+   "server_error_not_fixed": 81,
+   "network": 58
   },
   "flags": {
-   "browser_rejected_email": 81,
-   "typo_fixed_after_browser_message": 55,
-   "stuck_on_disabled_submit": 15,
-   "network_failed_first_try": 5
+   "browser_rejected_email": 2453,
+   "typo_fixed_after_browser_message": 1688,
+   "stuck_on_disabled_submit": 689,
+   "network_failed_first_try": 169
   },
   "signups": {
-   "sent": 646,
-   "ok": 634,
+   "sent": 22460,
+   "ok": 22084,
    "rejected": {
-    "bad_email": 12
+    "bad_email": 376
    },
-   "delivered": 556,
-   "undelivered": 78,
+   "delivered": 18821,
+   "undelivered": 3263,
    "duplicate": 0,
    "spam": 0,
    "falseReject": 0,
    "brokenMsg": 0,
-   "botRequests": 472,
-   "botHoneypotted": 392
+   "botRequests": 14416,
+   "botHoneypotted": 9080
   },
   "alex": {
-   "asks": 913,
-   "replies": 913,
+   "asks": 30914,
+   "replies": 30914,
    "broken": 0,
    "claimed": 0,
-   "denied": 689,
-   "silent": 83,
+   "denied": 22069,
+   "silent": 3345,
    "byEngine": {
-    "kb": 911,
-    "static": 2
+    "kb": 30697,
+    "static": 217
    }
   },
   "byPersona": {
    "ready_buyer": {
-    "visitors": 696,
+    "visitors": 24275,
     "outcomes": {
-     "lead_visible_clean": 382,
-     "no_intent": 267,
-     "abandon_ux": 20,
-     "lead_ghosted": 27
+     "lead_visible_clean": 13026,
+     "no_intent": 9544,
+     "abandon_ux": 562,
+     "lead_ghosted": 1143
     }
    },
    "developer": {
-    "visitors": 227,
+    "visitors": 7967,
     "outcomes": {
-     "informed_bounce": 214,
-     "lead_visible_clean": 5,
-     "unresolved_bounce": 4,
-     "no_intent": 3,
-     "abandon_ux": 1
+     "informed_bounce": 7444,
+     "lead_visible_clean": 160,
+     "unresolved_bounce": 176,
+     "no_intent": 168,
+     "abandon_ux": 6,
+     "lead_ghosted": 13
     }
    },
    "bot_naive": {
-    "visitors": 113,
+    "visitors": 2602,
     "outcomes": {
-     "bot": 113
+     "bot": 2602
     }
    },
    "speed_seeker": {
-    "visitors": 247,
+    "visitors": 8018,
     "outcomes": {
-     "unresolved_bounce": 73,
-     "no_intent": 83,
-     "informed_bounce": 27,
-     "lead_ghosted": 4,
-     "lead_visible_clean": 59,
-     "abandon_ux": 1
+     "unresolved_bounce": 2016,
+     "no_intent": 2445,
+     "informed_bounce": 1062,
+     "lead_ghosted": 204,
+     "lead_visible_clean": 2213,
+     "abandon_ux": 78
     }
    },
    "enterprise": {
-    "visitors": 194,
+    "visitors": 6222,
     "outcomes": {
-     "informed_bounce": 183,
-     "no_intent": 5,
-     "unresolved_bounce": 3,
-     "lead_ghosted": 1,
-     "lead_visible_clean": 2
+     "informed_bounce": 5832,
+     "no_intent": 155,
+     "unresolved_bounce": 115,
+     "lead_ghosted": 6,
+     "lead_visible_clean": 109,
+     "abandon_ux": 5
     }
    },
    "bot_smart": {
-    "visitors": 29,
+    "visitors": 1515,
     "outcomes": {
-     "bot": 29
+     "bot": 1515
     }
    },
    "sms_buyer": {
-    "visitors": 134,
+    "visitors": 3899,
     "outcomes": {
-     "informed_bounce": 95,
-     "lead_visible_clean": 16,
-     "no_intent": 18,
-     "unresolved_bounce": 5
+     "informed_bounce": 2883,
+     "lead_visible_clean": 340,
+     "no_intent": 414,
+     "unresolved_bounce": 221,
+     "abandon_ux": 10,
+     "lead_ghosted": 31
     }
    },
    "handoff_buyer": {
-    "visitors": 144,
+    "visitors": 4087,
     "outcomes": {
-     "no_intent": 44,
-     "lead_visible_clean": 29,
-     "unresolved_bounce": 30,
-     "informed_bounce": 40,
-     "lead_ghosted": 1
+     "no_intent": 1036,
+     "lead_visible_clean": 917,
+     "unresolved_bounce": 812,
+     "informed_bounce": 1226,
+     "lead_ghosted": 64,
+     "abandon_ux": 32
     }
    },
    "comparer": {
-    "visitors": 428,
+    "visitors": 14135,
     "outcomes": {
-     "informed_bounce": 392,
-     "unresolved_bounce": 6,
-     "no_intent": 16,
-     "lead_visible_clean": 12,
-     "abandon_ux": 1,
-     "lead_ghosted": 1
+     "informed_bounce": 12669,
+     "unresolved_bounce": 254,
+     "no_intent": 591,
+     "lead_visible_clean": 545,
+     "abandon_ux": 23,
+     "lead_ghosted": 53
     }
    },
    "trial_seeker": {
-    "visitors": 272,
+    "visitors": 9028,
     "outcomes": {
-     "no_intent": 72,
-     "informed_bounce": 128,
-     "lead_visible_clean": 47,
-     "abandon_ux": 2,
-     "unresolved_bounce": 18,
-     "lead_ghosted": 5
+     "no_intent": 2315,
+     "informed_bounce": 4152,
+     "lead_visible_clean": 1630,
+     "abandon_ux": 66,
+     "unresolved_bounce": 716,
+     "lead_ghosted": 149
     }
    },
    "analytics_buyer": {
-    "visitors": 179,
+    "visitors": 6090,
     "outcomes": {
-     "unresolved_bounce": 6,
-     "informed_bounce": 162,
-     "lead_visible_clean": 4,
-     "no_intent": 6,
-     "lead_ghosted": 1
+     "unresolved_bounce": 188,
+     "informed_bounce": 5524,
+     "lead_visible_clean": 162,
+     "no_intent": 190,
+     "lead_ghosted": 19,
+     "abandon_ux": 7
     }
    },
    "tire_kicker": {
-    "visitors": 155,
+    "visitors": 6102,
     "outcomes": {
-     "browse_only": 155
+     "browse_only": 6102
     }
    },
    "skeptic": {
-    "visitors": 182,
+    "visitors": 6060,
     "outcomes": {
-     "informed_bounce": 66,
-     "unresolved_bounce": 22,
-     "lead_visible_clean": 34,
-     "no_intent": 56,
-     "lead_ghosted": 4
+     "informed_bounce": 1933,
+     "unresolved_bounce": 752,
+     "lead_visible_clean": 1194,
+     "no_intent": 2031,
+     "lead_ghosted": 106,
+     "abandon_ux": 44
     }
    }
   },
   "byDevice": {
    "desktop": {
-    "visitors": 1553,
+    "visitors": 51834,
     "outcomes": {
-     "lead_visible_clean": 296,
-     "bot": 70,
-     "unresolved_bounce": 93,
-     "informed_bounce": 665,
-     "no_intent": 301,
-     "browse_only": 87,
-     "abandon_ux": 14,
-     "lead_ghosted": 27
+     "lead_visible_clean": 10559,
+     "bot": 2148,
+     "unresolved_bounce": 2718,
+     "informed_bounce": 22181,
+     "no_intent": 9720,
+     "browse_only": 3148,
+     "abandon_ux": 433,
+     "lead_ghosted": 927
     }
    },
    "iphone": {
-    "visitors": 763,
+    "visitors": 26247,
     "outcomes": {
-     "lead_visible_clean": 163,
-     "informed_bounce": 344,
-     "bot": 45,
-     "no_intent": 138,
-     "browse_only": 27,
-     "unresolved_bounce": 35,
-     "lead_ghosted": 8,
-     "abandon_ux": 3
+     "lead_visible_clean": 5347,
+     "informed_bounce": 11195,
+     "bot": 1084,
+     "no_intent": 4998,
+     "browse_only": 1606,
+     "unresolved_bounce": 1351,
+     "lead_ghosted": 455,
+     "abandon_ux": 211
     }
    },
    "pixel": {
-    "visitors": 451,
+    "visitors": 14934,
     "outcomes": {
-     "lead_visible_clean": 89,
-     "no_intent": 86,
-     "informed_bounce": 197,
-     "unresolved_bounce": 23,
-     "abandon_ux": 5,
-     "lead_ghosted": 5,
-     "bot": 20,
-     "browse_only": 26
+     "lead_visible_clean": 2980,
+     "no_intent": 2829,
+     "informed_bounce": 6425,
+     "unresolved_bounce": 794,
+     "abandon_ux": 134,
+     "lead_ghosted": 269,
+     "bot": 608,
+     "browse_only": 895
     }
    },
    "small": {
-    "visitors": 233,
+    "visitors": 6985,
     "outcomes": {
-     "bot": 7,
-     "informed_bounce": 101,
-     "lead_visible_clean": 42,
-     "unresolved_bounce": 16,
-     "no_intent": 45,
-     "browse_only": 15,
-     "lead_ghosted": 4,
-     "abandon_ux": 3
+     "bot": 277,
+     "informed_bounce": 2924,
+     "lead_visible_clean": 1410,
+     "unresolved_bounce": 387,
+     "no_intent": 1342,
+     "browse_only": 453,
+     "lead_ghosted": 137,
+     "abandon_ux": 55
     }
    }
   },
@@ -2296,17 +2474,17 @@
   },
   "sweep": {
    "chat": {
-    "n": 3000,
+    "n": 100000,
     "brokenReplies": 0,
     "broken": {},
     "examples": [],
-    "answeredNeed": 1391,
-    "needAsks": 1770,
-    "silentOnNeed": 379,
+    "answeredNeed": 46775,
+    "needAsks": 60235,
+    "silentOnNeed": 13460,
     "byIntent": {}
    },
    "phone": {
-    "n": 3000,
+    "n": 20000,
     "brokenReplies": 0,
     "examples": [],
     "greetingBroken": 0,
@@ -2336,7 +2514,60 @@
     "brokenPromises": 0
    }
   },
-  "sample": null,
+  "sample": {
+   "journeys": 300,
+   "tableMisses": 0,
+   "clientOutcomeAgreement": 98,
+   "screenMatchesServer": 100,
+   "classes": {
+    "request": 281,
+    "block:workEmail": 19
+   },
+   "mismatches": [
+    {
+     "cat": "idn_domain",
+     "email": "olga@münchen-northwind.io",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "iphone"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "tom@münchen-mail.acme.co.uk",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "desktop"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "sam@münchen-northwind.io",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "small"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "chen@münchen-brightdental.org",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "iphone"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "jose@münchen-northwind.io",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "pixel"
+    },
+    {
+     "cat": "idn_domain",
+     "email": "olga@münchen-brightdental.org",
+     "predicted": "block:workEmail",
+     "observed": "request",
+     "prof": "iphone"
+    }
+   ]
+  },
   "model": {
    "root": "/home/claude/squadron-tel",
    "probes": {
