@@ -80,13 +80,25 @@ const PAGES = { 'index.html': read('index.html'), 'deploy.html': read('deploy.ht
   // vercel.json routing
   const vj = JSON.parse(read('vercel.json'));
   const routes = (vj.routes || []).map((r) => r.src);
-  const apis = fs.readdirSync(path.join(ROOT, 'api')).filter((f) => f.endsWith('.js'));
+  const apis = fs.readdirSync(path.join(ROOT, 'api')).filter((f) => f.endsWith('.js') && !f.startsWith('_'));
   const unrouted = apis.filter((f) => !(vj.routes || []).some((r) => r.dest === `/api/${f}`));
   note(A, 'api-routes', 'every file in /api has a route', unrouted.length === 0, unrouted.join(', '));
   const noFn = apis.filter((f) => !(vj.functions || {})[`api/${f}`]);
   note(A, 'api-function-config', 'every API function has a maxDuration', noFn.length === 0, noFn.join(', '), 'warn');
   const gatherDur = ((vj.functions || {})['api/gather.js'] || {}).maxDuration || 10;
   note(A, 'phone-time-budget', 'phone turn finishes inside Twilio\'s 15 s webhook limit (model timeout 4.8 s + fallback)', gatherDur <= 15 && gatherDur >= 6, `maxDuration ${gatherDur}s`);
+  // customer (tenant) chat that other pages embed through /widget.js must keep working next to Alex
+  {
+    const { TENANTS } = await imp('api/_tenants.js');
+    const key = Object.keys(TENANTS)[0], origin = TENANTS[key].origins[0];
+    const ok = await callHandler(H.chat, { method: 'POST', headers: { origin }, body: { key, message: 'how much does it cost' } });
+    note(A, 'tenant-chat-answers', 'customer widget chat (publishable key + allowed origin) still answers from its own knowledge base', ok.status === 200 && ok.json && ok.json.answered === true && ok.headers['access-control-allow-origin'] === origin, ok.text.slice(0, 160));
+    const bad = await callHandler(H.chat, { method: 'POST', headers: { origin: 'https://evil.example' }, body: { key, message: 'hi' } });
+    note(A, 'tenant-chat-origin', 'customer widget chat refuses an origin that is not on its list', bad.status === 403, `status ${bad.status}`);
+    const unk = await callHandler(H.chat, { method: 'POST', headers: { origin }, body: { key: 'nope', message: 'hi' } });
+    note(A, 'tenant-chat-unknown-key', 'customer widget chat refuses an unknown key', unk.status === 401, `status ${unk.status}`);
+    note(A, 'widget-file', 'widget.js is present for embedding', fs.existsSync(path.join(ROOT, 'widget.js')));
+  }
   // no secrets
   const secretRe = /(sk-[A-Za-z0-9_-]{20,}|vck_[A-Za-z0-9]{20,}|\bAC[a-f0-9]{32}\b|AI_GATEWAY_API_KEY\s*=\s*['"][^'"]+['"])/;
   const leaked = [];

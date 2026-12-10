@@ -6,6 +6,7 @@ import { claude } from '../lib/gateway.js';
 import { systemPrompt, parseReply } from '../lib/persona.js';
 import { classify, kbReply } from '../lib/kb.js';
 import { clientIp, limited } from '../lib/rate.js';
+import { findTenant, allTenantOrigins, answer } from './_tenants.js';
 
 const AGENT = { name: 'Alex', title: 'Squadron AI Support' };
 const GREETING = `Hey! I'm **Alex**, Squadron's AI assistant. I can help with pricing, setup, agent voices and integrations. What's on your mind?`;
@@ -24,7 +25,60 @@ function cleanHistory(h) {
   return out;
 }
 
+// ---- Customer (tenant) chat: /widget.js talks to this with a publishable data-key. ----
+// Answers come only from the customer's own knowledge base (api/_tenants.js). If nothing
+// matches, the visitor is handed to a person; nothing is ever invented.
+const MAX_MESSAGE = 500;
+
+function cleanSession(id) {
+  return typeof id === 'string' && /^[a-z0-9]{6,64}$/i.test(id) ? id : Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+}
+
+function handleTenant(req, res, tenant) {
+  res.setHeader('Cache-Control', 'no-store');
+  const origin = req.headers && req.headers.origin;
+  if (origin) {
+    if (!tenant.origins.includes(origin)) return res.status(403).json({ error: 'This key is not allowed on this site.' });
+    res.setHeader('Access-Control-Allow-Origin', origin);
+  }
+  if (req.method === 'GET') {
+    return res.status(200).json({ name: tenant.name, agent: tenant.agent, greeting: tenant.greeting, suggestions: tenant.suggestions, handoff: tenant.handoff });
+  }
+  const { message, sessionId } = req.body || {};
+  if (typeof message !== 'string' || !message.trim()) return res.status(400).json({ error: 'message required' });
+  if (message.length > MAX_MESSAGE) return res.status(400).json({ error: `Please keep messages under ${MAX_MESSAGE} characters.` });
+  const sid = cleanSession(sessionId);
+  const hit = answer(tenant, message);
+  if (!hit) {
+    // Kept short so the team can see what visitors ask that the knowledge base misses.
+    console.log('[UNANSWERED]', JSON.stringify({ tenant: tenant.id, q: message.trim().slice(0, 200) }));
+    return res.status(200).json({ reply: tenant.fallback, sessionId: sid, agent: tenant.agent, answered: false });
+  }
+  return res.status(200).json({ reply: hit.reply, sessionId: sid, agent: tenant.agent, answered: true, topic: hit.id });
+}
+
 export default async function handler(req, res) {
+  // ---- Customer (tenant) chat: /widget.js talks to this with a publishable data-key. ----
+  const reqOrigin = req.headers && req.headers.origin;
+  if (req.method === 'OPTIONS') {
+    // A preflight carries no key, so allow any origin a tenant uses and fall back to the open default.
+    res.setHeader('Access-Control-Allow-Origin', reqOrigin && allTenantOrigins().has(reqOrigin) ? reqOrigin : '*');
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    return res.status(200).end();
+  }
+  const tenantKey = req.method === 'GET' ? (req.query && req.query.key) : req.body && typeof req.body === 'object' ? req.body.key : undefined;
+  if (tenantKey !== undefined && tenantKey !== null && tenantKey !== '') {
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    const tenant = findTenant(tenantKey);
+    if (!tenant) return res.status(401).json({ error: 'Unknown key.' });
+    if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+    return handleTenant(req, res, tenant);
+  }
+  // ---- Squadron's own site chat ----
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');

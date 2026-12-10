@@ -1,7 +1,7 @@
 {
-  "finishedAt": "2026-12-10T08:09:48.142Z",
-  "total": 103,
-  "passed": 102,
+  "finishedAt": "2026-12-10T08:14:10.870Z",
+  "total": 107,
+  "passed": 106,
   "failed": 0,
   "warnings": 1,
   "results": [
@@ -343,6 +343,38 @@
     },
     {
       "area": "static",
+      "id": "tenant-chat-answers",
+      "desc": "customer widget chat (publishable key + allowed origin) still answers from its own knowledge base",
+      "pass": true,
+      "detail": "{\"reply\":\"Station charges **20% of confirmed savings** and nothing else: no platform fee, no seat fees, no setup fee, no per-order fee, and no minimum or minimu",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "tenant-chat-origin",
+      "desc": "customer widget chat refuses an origin that is not on its list",
+      "pass": true,
+      "detail": "status 403",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "tenant-chat-unknown-key",
+      "desc": "customer widget chat refuses an unknown key",
+      "pass": true,
+      "detail": "status 401",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "widget-file",
+      "desc": "widget.js is present for embedding",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
       "id": "no-secrets",
       "desc": "no API keys or tokens committed in source",
       "pass": true,
@@ -386,7 +418,7 @@
       "id": "terminal-types",
       "desc": "hero terminal finishes typing its command within 10 s",
       "pass": true,
-      "detail": "298 chars so far",
+      "detail": "293 chars so far",
       "level": "pass"
     },
     {
@@ -554,7 +586,7 @@
       "id": "asks-claude",
       "desc": "the question is sent to /api/chat in voice mode",
       "pass": true,
-      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"pxvouitwb4m\"}",
+      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"bl71vpeumqd\"}",
       "level": "pass"
     },
     {
@@ -690,7 +722,7 @@
       "id": "widget-xss",
       "desc": "HTML in a reply is shown as text, never executed",
       "pass": true,
-      "detail": "{\"imgs\":0,\"strong\":2}",
+      "detail": "{\"imgs\":0,\"strong\":1}",
       "level": "pass"
     },
     {

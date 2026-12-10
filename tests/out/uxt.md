@@ -1,6 +1,6 @@
 # UX test results
 
-103 checks, 102 passed, 0 failed, 1 known issues.
+107 checks, 106 passed, 0 failed, 1 known issues.
 
 | area | check | result |
 |---|---|---|
@@ -46,6 +46,10 @@
 | static | every file in /api has a route | pass |
 | static | every API function has a maxDuration | pass |
 | static | phone turn finishes inside Twilio's 15 s webhook limit (model timeout 4.8 s + fallback) | pass |
+| static | customer widget chat (publishable key + allowed origin) still answers from its own knowledge base | pass |
+| static | customer widget chat refuses an origin that is not on its list | pass |
+| static | customer widget chat refuses an unknown key | pass |
+| static | widget.js is present for embedding | pass |
 | static | no API keys or tokens committed in source | pass |
 | homepage | desktop: no console or page errors on load | pass |
 | homepage | desktop 1440: no horizontal scroll | pass |
