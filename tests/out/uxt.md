@@ -1,6 +1,6 @@
 # UX test results
 
-107 checks, 106 passed, 0 failed, 1 known issues.
+113 checks, 112 passed, 0 failed, 1 known issues.
 
 | area | check | result |
 |---|---|---|
@@ -40,6 +40,12 @@
 | static | deploy.html: every inline event handler calls a defined function | pass |
 | static | homepage shows 24 agent cards | pass |
 | static | homepage names + roles match the voice roster (what each agent says matches its card) | pass |
+| static | all 24 agents open their intro with "I'm <name>, an AI agent at Squadron" | pass |
+| static | live demo greeting says "an AI agent" | pass |
+| static | chat widget greeting says "an AI agent" | pass |
+| static | browser-voice fallback line says "an AI agent" | pass |
+| static | phone call opens with "an AI agent" intro and a recording notice | pass |
+| static | /api/chat greeting says "an AI agent" | pass |
 | static | all 24 agents map to distinct voices on the primary engine | pass |
 | static | ALEX_INDEX points at Alex | pass |
 | static | every agent has its own portrait image | KNOWN ISSUE: 3 agents reuse another agent's portrait (needs new images) |

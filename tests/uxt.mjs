@@ -71,6 +71,19 @@ const PAGES = { 'index.html': read('index.html'), 'deploy.html': read('deploy.ht
   note(A, 'roster-count', 'homepage shows 24 agent cards', cards.length === 24, `${cards.length}`);
   const mismatch = cards.filter((c) => !roster.ROSTER[c.i] || roster.ROSTER[c.i].name !== c.name || roster.ROSTER[c.i].role !== c.role);
   note(A, 'roster-sync', 'homepage names + roles match the voice roster (what each agent says matches its card)', mismatch.length === 0, mismatch.map((c) => `${c.i}:${c.name}/${c.role}`).join(', '));
+  // every agent opens by saying it is an AI agent (what they speak, what the page shows, what the phone says)
+  const notAi = roster.ROSTER.filter((r) => !new RegExp(`^[^.]{0,30}I'm ${r.name}, an AI agent at Squadron`).test(r.line)).map((r) => r.name);
+  note(A, 'agents-intro-as-ai', 'all 24 agents open their intro with "I\'m <name>, an AI agent at Squadron"', notAi.length === 0, notAi.join(', '));
+  note(A, 'demo-greeting-ai', 'live demo greeting says "an AI agent"', /CAS_GREETING="[^"]*an AI agent/.test(PAGES['index.html']));
+  note(A, 'chat-greeting-ai', 'chat widget greeting says "an AI agent"', /sqAddMsg\("Hey! I'm \*\*Alex\*\*, an AI agent/.test(PAGES['index.html']));
+  note(A, 'preview-fallback-line-ai', 'browser-voice fallback line says "an AI agent"', /const line="Hi, I'm "\+nm\+", an AI agent at Squadron"/.test(PAGES['index.html']));
+  {
+    const v = await callHandler(H.voice, { method: 'POST', url: '/api/voice', body: { CallSid: 'CA' + '0'.repeat(32) } });
+    const first = (v.text.match(/<Say[^>]*>([^<]*)<\/Say>/) || [])[1] || '';
+    note(A, 'phone-greeting-ai', 'phone call opens with "an AI agent" intro and a recording notice', /^[^.]{0,40}an AI agent/i.test(first.replace(/&apos;/g, "'")) && /recorded/i.test(first), first);
+    const g = await callHandler(H.chat, { method: 'POST', body: { message: 'hi' } });
+    note(A, 'chat-api-greeting-ai', '/api/chat greeting says "an AI agent"', /an AI agent/.test((g.json && g.json.reply) || ''), g.text.slice(0, 120));
+  }
   const voices = roster.ROSTER.map((r) => r.gem);
   note(A, 'roster-voices-unique', 'all 24 agents map to distinct voices on the primary engine', new Set(voices).size === voices.length, `${new Set(voices).size} distinct of ${voices.length}`, 'warn');
   note(A, 'alex-index', 'ALEX_INDEX points at Alex', roster.ROSTER[roster.ALEX_INDEX].name === 'Alex', roster.ROSTER[roster.ALEX_INDEX].name);
@@ -342,7 +355,7 @@ for (const w of [390, 360, 768]) {
   await page.goto(BASE + '/', { waitUntil: 'load' });
   await page.evaluate(() => { window.__srScript.push('what is squadron'); });
   await page.click('#speakLiveBtn');
-  const greetedLocal = await waitFor(() => page.evaluate(() => window.__spoken.some((t) => /Alex from Squadron/.test(t))), 6000);
+  const greetedLocal = await waitFor(() => page.evaluate(() => window.__spoken.some((t) => /Alex, an AI agent at Squadron/.test(t))), 6000);
   note(AREA.demo, 'fallback-greeting', 'server voice down: Alex still greets (browser voice)', greetedLocal);
   const replied = await waitFor(() => page.evaluate(() => window.__spoken.length >= 2), 8000);
   note(AREA.demo, 'fallback-conversation', 'server voice down: the conversation continues out loud', replied, await page.evaluate(() => JSON.stringify(window.__spoken)));

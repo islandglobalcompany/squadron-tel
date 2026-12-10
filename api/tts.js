@@ -13,8 +13,9 @@ const WARM_TTL_FALLBACK = 60 * 60 * 1000; // audio from a stand-in engine is re-
 const probeCache = new Map(); // probes spend gateway credit, so remember the answer for a few minutes
 const SKIPPED = /skipped: credit required|free tier|buy ai gateway credit/i;
 
-async function synth(req, agent, text, wanted) {
-  const order = wanted && Object.hasOwn(ENGINES, wanted) ? [wanted, ...ENGINE_ORDER.filter((e) => e !== wanted)] : ENGINE_ORDER;
+async function synth(req, agent, text, wanted, strict = false) {
+  let order = wanted && Object.hasOwn(ENGINES, wanted) ? [wanted, ...ENGINE_ORDER.filter((e) => e !== wanted)] : ENGINE_ORDER;
+  if (strict && wanted && Object.hasOwn(ENGINES, wanted)) order = [wanted]; // only this engine, no stand-ins
   const errors = [];
   for (const id of order) {
     const e = ENGINES[id];
@@ -85,7 +86,7 @@ export default async function handler(req, res) {
     const a = ROSTER[ALEX_INDEX];
     const result = {};
     await Promise.all(
-      Object.keys(ENGINES).map(async (id) => {
+      ENGINE_ORDER.map(async (id) => {
         const t0 = Date.now();
         try {
           const e = ENGINES[id];
@@ -121,7 +122,11 @@ export default async function handler(req, res) {
   }
 
   try {
-    const out = await synth(req, agent, text, wanted);
+    const out = await synth(req, agent, text, wanted, req.method === 'GET' && q.strict === '1');
+    if (req.method === 'GET' && q.format === 'b64') {
+      // For pre-rendering the static previews in /voices: the audio as base64 JSON, never cached.
+      return res.status(200).json({ agent: agent.name, index: idx, engine: out.engine, type: out.type, line: text, b64: out.buf.toString('base64') });
+    }
     if (!live && (out.primary || out.standIn)) warm.set(key, { ...out, expires: out.primary ? 0 : Date.now() + WARM_TTL_FALLBACK });
     res.setHeader('Content-Type', out.type);
     // Previews from the preferred engine are cached for good. Previews from an engine standing in for one this

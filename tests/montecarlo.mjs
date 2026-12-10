@@ -230,7 +230,10 @@ async function phoneHarness(label, handlers, { useGateway }) {
     R.check(first.status === 200 && /xml/.test(first.headers['content-type'] || ''), `${label}:voice_status_or_type`, `${first.status} ${first.headers['content-type']}`);
     let a = analyseTwiml(first.text);
     judgeTwiml(R, a, { xml: first.text, escConfigured, who: label + ':open' });
-    if (useGateway) R.check(/AI|recorded/i.test(a.says.join(' ')), `${label}:opening_missing_ai_notice`, a.says.join(' '));
+    if (useGateway) {
+      R.check(/^.{0,40}\bAI agent\b/i.test(a.says[0] || ''), `${label}:opening_does_not_start_with_ai_agent_intro`, a.says.join(' '));
+      R.check(/recorded/i.test(a.says.join(' ')), `${label}:opening_missing_recording_notice`, a.says.join(' '));
+    }
     let action = a.gather && a.gather.action;
     const nTurns = rng.int(1, 8);
     for (let t = 0; t < nTurns && action; t++) {

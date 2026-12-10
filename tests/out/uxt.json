@@ -1,7 +1,7 @@
 {
-  "finishedAt": "2026-12-10T08:27:56.922Z",
-  "total": 107,
-  "passed": 106,
+  "finishedAt": "2026-12-10T09:11:47.853Z",
+  "total": 113,
+  "passed": 112,
   "failed": 0,
   "warnings": 1,
   "results": [
@@ -295,6 +295,54 @@
     },
     {
       "area": "static",
+      "id": "agents-intro-as-ai",
+      "desc": "all 24 agents open their intro with \"I'm <name>, an AI agent at Squadron\"",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "demo-greeting-ai",
+      "desc": "live demo greeting says \"an AI agent\"",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "chat-greeting-ai",
+      "desc": "chat widget greeting says \"an AI agent\"",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "preview-fallback-line-ai",
+      "desc": "browser-voice fallback line says \"an AI agent\"",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "phone-greeting-ai",
+      "desc": "phone call opens with \"an AI agent\" intro and a recording notice",
+      "pass": true,
+      "detail": "Hi, this is Alex, an AI agent at Squadron support. This call may be recorded. How can I help you today?",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "chat-api-greeting-ai",
+      "desc": "/api/chat greeting says \"an AI agent\"",
+      "pass": true,
+      "detail": "{\"reply\":\"Hey! I'm **Alex**, an AI agent at Squadron. I can help with pricing, setup, agent voices and integrations. Wha",
+      "level": "pass"
+    },
+    {
+      "area": "static",
       "id": "roster-voices-unique",
       "desc": "all 24 agents map to distinct voices on the primary engine",
       "pass": true,
@@ -418,7 +466,7 @@
       "id": "terminal-types",
       "desc": "hero terminal finishes typing its command within 10 s",
       "pass": true,
-      "detail": "293 chars so far",
+      "detail": "296 chars so far",
       "level": "pass"
     },
     {
@@ -538,7 +586,7 @@
       "id": "preview-fallback",
       "desc": "when the server voice is down, the preview speaks with the browser voice (name + role)",
       "pass": true,
-      "detail": "Hi, I'm Atlas, Technical Depth. Ask me anything.",
+      "detail": "Hi, I'm Atlas, an AI agent at Squadron. I handle technical depth. Ask me anything.",
       "level": "pass"
     },
     {
@@ -562,7 +610,7 @@
       "id": "greeting-voice",
       "desc": "Alex's greeting is requested from the voice endpoint",
       "pass": true,
-      "detail": "{\"text\":\"Hi, I'm Alex from Squadron. Ask me about plans, setup, integrations, or how the agents work.\",\"agent\":21}",
+      "detail": "{\"text\":\"Hi, I'm Alex, an AI agent at Squadron. Ask me about plans, setup, integrations, or how the agents work.\",\"agent\":21}",
       "level": "pass"
     },
     {
@@ -586,7 +634,7 @@
       "id": "asks-claude",
       "desc": "the question is sent to /api/chat in voice mode",
       "pass": true,
-      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"abdw2o9n8dl\"}",
+      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"1qkcfir07o3\"}",
       "level": "pass"
     },
     {
@@ -666,7 +714,7 @@
       "id": "fallback-conversation",
       "desc": "server voice down: the conversation continues out loud",
       "pass": true,
-      "detail": "[\"Hi, I'm Alex from Squadron. Ask me about plans, setup, integrations, or how the agents work.\",\"Scout is ninety-nine dollars a month with two hundred fifty voice minutes. Want to compare it with Commander?\"]",
+      "detail": "[\"Hi, I'm Alex, an AI agent at Squadron. Ask me about plans, setup, integrations, or how the agents work.\",\"Scout is ninety-nine dollars a month with two hundred fifty voice minutes. Want to compare it with Commander?\"]",
       "level": "pass"
     },
     {
@@ -682,7 +730,7 @@
       "id": "stt-fallback",
       "desc": "without browser speech recognition the demo records audio and sends it to /api/stt",
       "pass": true,
-      "detail": "mediaType=audio/webm bytes~26139",
+      "detail": "mediaType=audio/webm bytes~234516",
       "level": "pass"
     },
     {

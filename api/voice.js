@@ -8,6 +8,6 @@ export default function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (!validSignature(req)) return res.status(403).send('<?xml version="1.0" encoding="UTF-8"?><Response><Reject/></Response>');
   const greeting =
-    "Hi, you've reached Squadron support. This call is answered by an AI and may be recorded. I'm Alex. What can I help you with today?";
+    "Hi, this is Alex, an AI agent at Squadron support. This call may be recorded. How can I help you today?";
   res.status(200).send(listen(greeting, { n: 0 }));
 }

@@ -9,7 +9,7 @@ import { clientIp, limited } from '../lib/rate.js';
 import { findTenant, allTenantOrigins, answer } from './_tenants.js';
 
 const AGENT = { name: 'Alex', title: 'Squadron AI Support' };
-const GREETING = `Hey! I'm **Alex**, Squadron's AI assistant. I can help with pricing, setup, agent voices and integrations. What's on your mind?`;
+const GREETING = `Hey! I'm **Alex**, an AI agent at Squadron. I can help with pricing, setup, agent voices and integrations. What's on your mind?`;
 
 function cleanHistory(h) {
   if (!Array.isArray(h)) return [];
