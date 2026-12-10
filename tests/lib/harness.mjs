@@ -93,6 +93,8 @@ export function speedUpLongTimers(factor = 200) {
 // gw.claude / gw.speech[model] / gw.stt[model] hold a behaviour:
 //   { kind: 'ok', text? }  { kind: 'http', status }  { kind: 'hang' }  { kind: 'badjson' }
 //   { kind: 'empty' }  { kind: 'throw' }  { kind: 'tiny' }  { kind: 'noaudio' }
+//   { kind: 'credit' }  = a free-tier gateway account: 403 "Free tier users do not have access to this model"
+// gw.direct = behaviour of api.anthropic.com (used when ANTHROPIC_API_KEY is set).
 export function wavBytes(n = 4000) {
   const b = Buffer.alloc(Math.max(n, 800));
   b.write('RIFF', 0); b.writeUInt32LE(b.length - 8, 4); b.write('WAVEfmt ', 8);
@@ -110,8 +112,10 @@ export function installGateway() {
     stt: {},
     defaultSpeech: { kind: 'ok' },
     defaultStt: { kind: 'ok', text: 'how much does the scout plan cost' },
-    calls: { claude: 0, speech: 0, stt: 0, other: 0 },
-    last: { claude: null, speech: null, stt: null },
+    direct: { kind: 'ok', text: 'Scout is ninety-nine dollars a month. Want details on Commander?' },
+    calls: { claude: 0, speech: 0, stt: 0, direct: 0, other: 0 },
+    byModel: {},
+    last: { claude: null, speech: null, stt: null, direct: null },
   };
   const hang = (signal) => new Promise((_, rej) => {
     if (signal) signal.addEventListener('abort', () => { const e = new Error('aborted'); e.name = 'AbortError'; rej(e); });
@@ -121,20 +125,24 @@ export function installGateway() {
 
   globalThis.fetch = async (input, init = {}) => {
     const url = String(input && input.url ? input.url : input);
-    if (!url.includes('ai-gateway.vercel.sh')) { gw.calls.other++; return realFetch(input, init); }
+    if (!url.includes('ai-gateway.vercel.sh') && !url.includes('api.anthropic.com')) { gw.calls.other++; return realFetch(input, init); }
     const headers = Object.fromEntries(Object.entries(init.headers || {}).map(([k, v]) => [k.toLowerCase(), v]));
     let behaviour, kindName;
-    if (url.endsWith('/v1/messages')) { kindName = 'claude'; behaviour = typeof gw.claude === 'function' ? gw.claude() : gw.claude; }
+    if (url.includes('api.anthropic.com')) { kindName = 'direct'; behaviour = gw.direct; }
+    else if (url.endsWith('/v1/messages')) { kindName = 'claude'; behaviour = typeof gw.claude === 'function' ? gw.claude() : gw.claude; }
     else if (url.includes('/speech-model')) { kindName = 'speech'; behaviour = gw.speech[headers['ai-model-id']] || gw.defaultSpeech; }
     else if (url.includes('/transcription-model')) { kindName = 'stt'; behaviour = gw.stt[headers['ai-model-id']] || gw.defaultStt; }
     else return reply(404, '{}');
     gw.calls[kindName]++;
     gw.last[kindName] = { url, headers, body: init.body };
+    const modelKey = kindName === 'speech' || kindName === 'stt' ? headers['ai-model-id'] : (() => { try { return JSON.parse(init.body).model; } catch { return '?'; } })();
+    gw.byModel[modelKey] = (gw.byModel[modelKey] || 0) + 1;
+    if (behaviour.kind === 'credit') return reply(403, JSON.stringify({ error: { message: 'Free tier users do not have access to this model. Buy AI Gateway Credit at https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%3Fmodal%3Dtop-up to use it' } }));
     if (behaviour.kind === 'hang') return hang(init.signal);
     if (behaviour.kind === 'throw') throw new TypeError('fetch failed');
     if (behaviour.kind === 'http') return reply(behaviour.status, JSON.stringify({ error: 'scripted failure' }));
     if (behaviour.kind === 'badjson') return reply(200, '{"content": [ {"type": "te');
-    if (kindName === 'claude') {
+    if (kindName === 'claude' || kindName === 'direct') {
       if (behaviour.kind === 'empty') return reply(200, JSON.stringify({ content: [{ type: 'text', text: '   ' }] }));
       return reply(200, JSON.stringify({ content: [{ type: 'text', text: behaviour.text }] }));
     }

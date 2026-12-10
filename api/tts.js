@@ -2,12 +2,16 @@
 //   GET  /api/tts?agent=0..23[&engine=gemini|gemini-lite|openai|elevenlabs|mai]   preview line
 //   POST /api/tts { text, agent? , engine? }                                      speak a live reply
 //   GET  /api/tts?probe=1                                                         which engines work
+//   GET  /api/tts?probe=voices                                                    which ElevenLabs voice ids work
 // Engines are tried in order (ENGINE_ORDER) so one provider outage never silences the demo.
 import { speech } from '../lib/gateway.js';
-import { ROSTER, ENGINES, ENGINE_ORDER, ALEX_INDEX } from '../lib/roster.js';
+import { ROSTER, ENGINES, ENGINE_ORDER, ALEX_INDEX, EL_VOICE, EL_SPARE } from '../lib/roster.js';
 import { clientIp, limited } from '../lib/rate.js';
 
 const warm = new Map(); // per-instance cache of preview audio
+const WARM_TTL_FALLBACK = 60 * 60 * 1000; // audio from a stand-in engine is re-made hourly, so credit added later takes effect
+const probeCache = new Map(); // probes spend gateway credit, so remember the answer for a few minutes
+const SKIPPED = /skipped: credit required|free tier|buy ai gateway credit/i;
 
 async function synth(req, agent, text, wanted) {
   const order = wanted && Object.hasOwn(ENGINES, wanted) ? [wanted, ...ENGINE_ORDER.filter((e) => e !== wanted)] : ENGINE_ORDER;
@@ -16,7 +20,10 @@ async function synth(req, agent, text, wanted) {
     const e = ENGINES[id];
     try {
       const out = await speech({ req, model: e.model, text, voice: e.voice(agent), instructions: e.instr ? e.instr(agent) : undefined, format: e.format, speed: e.speed });
-      return { ...out, engine: id, primary: id === order[0], errors };
+      // "primary" = the engine this account is meant to use: the first one, unless every engine ahead
+      // of it was skipped for lack of gateway credit. Only the true first engine is cached for good.
+      const credit = errors.length > 0 && errors.every((m) => SKIPPED.test(m));
+      return { ...out, engine: id, primary: errors.length === 0, standIn: credit, errors };
     } catch (err) {
       errors.push(`${id}: ${String(err.message).slice(0, 160)}`);
       console.error('[tts]', id, err.message);
@@ -40,7 +47,31 @@ export default async function handler(req, res) {
   if (limited('tts:' + clientIp(req), 40)) return res.status(429).json({ error: 'Too many voice requests. Try again in a minute.', code: 'rate_limited' });
 
   // Diagnostics: one short line through every engine, no audio returned.
+  if (q.probe === 'voices') {
+    const hit = probeCache.get('voices');
+    if (hit && Date.now() - hit.at < 5 * 60 * 1000) return res.status(200).json(hit.body);
+    const test = async (model, voice) => {
+      try {
+        const out = await speech({ req, model, text: 'Testing one.', voice, format: 'mp3' });
+        return { ok: true, bytes: out.buf.length };
+      } catch (err) {
+        return { ok: false, error: String(err.message).slice(0, 120) };
+      }
+    };
+    const models = ['elevenlabs/eleven-v4-turbo', 'elevenlabs/eleven-flash-v2.5'];
+    const ids = [...new Set([...Object.values(EL_VOICE), ...EL_SPARE.f, ...EL_SPARE.m])];
+    const result = {};
+    for (const model of models) {
+      const rows = await Promise.all(ids.map(async (id) => [id, await test(model, id)]));
+      result[model] = Object.fromEntries(rows);
+    }
+    const body = { probe: 'voices', named: Object.fromEntries(Object.entries(EL_VOICE)), result };
+    probeCache.set('voices', { at: Date.now(), body });
+    return res.status(200).json(body);
+  }
   if (q.probe) {
+    const hit = probeCache.get('engines');
+    if (hit && Date.now() - hit.at < 2 * 60 * 1000) return res.status(200).json(hit.body);
     const a = ROSTER[ALEX_INDEX];
     const result = {};
     await Promise.all(
@@ -55,7 +86,9 @@ export default async function handler(req, res) {
         }
       })
     );
-    return res.status(200).json({ probe: result });
+    const body = { probe: result };
+    probeCache.set('engines', { at: Date.now(), body });
+    return res.status(200).json(body);
   }
 
   const idx = Math.max(0, Math.min(ROSTER.length - 1, parseInt((req.method === 'POST' ? body.agent : q.agent) ?? String(ALEX_INDEX), 10) || 0));
@@ -66,10 +99,12 @@ export default async function handler(req, res) {
   if (!text) return res.status(400).json({ error: 'text required' });
 
   const key = `${idx}:${wanted}`;
+  const w0 = !live ? warm.get(key) : null;
+  if (w0 && w0.expires && Date.now() > w0.expires) warm.delete(key);
   if (!live && warm.has(key)) {
     const w = warm.get(key);
     res.setHeader('Content-Type', w.type);
-    res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=31536000, immutable');
+    res.setHeader('Cache-Control', w.standIn ? 'public, max-age=3600, s-maxage=3600' : 'public, max-age=86400, s-maxage=31536000, immutable');
     res.setHeader('X-Voice-Engine', w.engine);
     res.setHeader('X-Agent-Name', agent.name);
     return res.status(200).send(w.buf);
@@ -77,10 +112,11 @@ export default async function handler(req, res) {
 
   try {
     const out = await synth(req, agent, text, wanted);
-    if (!live && out.primary) warm.set(key, out);
+    if (!live && (out.primary || out.standIn)) warm.set(key, { ...out, expires: out.primary ? 0 : Date.now() + WARM_TTL_FALLBACK });
     res.setHeader('Content-Type', out.type);
-    // Only cache previews that came from the preferred engine.
-    res.setHeader('Cache-Control', !live && out.primary ? 'public, max-age=86400, s-maxage=31536000, immutable' : 'no-store');
+    // Previews from the preferred engine are cached for good. Previews from an engine standing in for one this
+    // account cannot use yet (no gateway credit) are cached for an hour. Anything else is never cached.
+    res.setHeader('Cache-Control', live ? 'no-store' : out.primary ? 'public, max-age=86400, s-maxage=31536000, immutable' : out.standIn ? 'public, max-age=3600, s-maxage=3600' : 'no-store');
     res.setHeader('X-Voice-Engine', out.engine);
     res.setHeader('X-Agent-Name', agent.name);
     return res.status(200).send(out.buf);

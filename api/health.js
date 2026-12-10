@@ -8,6 +8,7 @@ export default function handler(req, res) {
     ok: true,
     gatewayCredential: Boolean(gwToken(req)),
     brain: process.env.SQ_MODEL || 'anthropic/claude-haiku-5.5',
+    anthropicDirectKey: Boolean(process.env.ANTHROPIC_API_KEY),
     realtimeSpeechToSpeech: Boolean(process.env.OPENAI_API_KEY),
     twilioSignatureCheck: Boolean(process.env.TWILIO_AUTH_TOKEN),
     escalationNumberConfigured: Boolean(escalationNumber()),

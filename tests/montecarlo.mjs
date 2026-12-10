@@ -14,11 +14,13 @@ import vm from 'node:vm';
 import { execSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
+import * as gwlib from '../lib/gateway.js';
 import { makeRng, callHandler, quietConsole, speedUpLongTimers, installGateway, pct } from './lib/harness.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const N = Number(process.env.MC_RUNS || 10000);
 const SEED = Number(process.env.MC_SEED || 20261210);
+const BASE_REF = process.env.BASE_REF || '7599c6c'; // the pre-fix Squadron, for before/after comparisons
 const ESC = '+16082661234'; // a plausible, non-fiction number for escalation tests
 
 process.env.AI_GATEWAY_API_KEY = 'mc-test-key';
@@ -449,7 +451,7 @@ async function ttsHarness(label, handler, { modern }) {
     gw.speech = fails;
     const live = rng.chance(0.5);
     const agent = rng.pick([0, 5, 10, 21, 23, 24, -3, 999, 'abc', '', null, 1.7, '7']);
-    const engine = rng.pick(['', '', 'gemini', 'openai', 'elevenlabs', 'mai', 'bogus', '__proto__']);
+    const engine = rng.pick(['', '', 'gemini', 'openai', 'elevenlabs', 'elevenlabs-v4', 'mai', 'bogus', '__proto__']);
     const text = rng.pick(['Hello there, how can I help?', '', '   ', 'a'.repeat(1500), '<b>bold</b> & "quotes"', '日本語', '\u0000\u0001 hi']);
     const req = live
       ? { method: 'POST', url: '/api/tts', headers: { 'x-forwarded-for': ip }, body: { text, agent, engine } }
@@ -558,6 +560,86 @@ async function stateHarness() {
   return R;
 }
 
+// ================================================================== H10  free-tier gateway (no credit) and direct Anthropic key
+async function creditHarness() {
+  const R = Report('credit-blocked-gateway');
+  const rng = makeRng(SEED + 10);
+  const runs = Math.min(N, 4000);
+  const order = rosterMod.ENGINE_ORDER;
+  const savedKey = process.env.ANTHROPIC_API_KEY;
+  const claudeModel = gwlib.CLAUDE_MODEL;
+  let ttsOk = 0, brainClaude = 0, brainKb = 0, brainDirect = 0, skippedCalls = 0;
+  for (let run = 0; run < runs; run++) {
+    R.runs++;
+    gwlib.resetBlocked();
+    rate.resetRate();
+    const ip = `10.${rng.int(0, 255)}.${rng.int(0, 255)}.${rng.int(1, 254)}`;
+    // ---- voices: Gemini always credit-blocked, others sometimes
+    const fails = {};
+    for (const id of Object.keys(rosterMod.ENGINES)) {
+      const m = rosterMod.ENGINES[id].model;
+      fails[m] = id.startsWith('gemini') ? { kind: 'credit' } : rng.chance(0.15) ? { kind: 'credit' } : rng.chance(0.1) ? { kind: 'http', status: 500 } : { kind: 'ok' };
+    }
+    gw.speech = fails; gw.byModel = {};
+    const expected = order.find((e) => fails[rosterMod.ENGINES[e].model].kind === 'ok');
+    const body = () => ({ text: 'Quick answer number ' + rng.int(1, 1e9), agent: rng.int(0, 23) });
+    const r1 = await callHandler(tts, { method: 'POST', url: '/api/tts', headers: { 'x-forwarded-for': ip }, body: body() });
+    const first = { ...gw.byModel };
+    const r2 = await callHandler(tts, { method: 'POST', url: '/api/tts', headers: { 'x-forwarded-for': ip }, body: body() });
+    if (expected) {
+      ttsOk++;
+      R.check(r1.status === 200 && r2.status === 200, 'credit:voice_failed_although_an_engine_works', `${r1.status}/${r2.status} expected=${expected}`);
+      R.check(r1.headers['x-voice-engine'] === expected, 'credit:wrong_stand_in_engine', `${r1.headers['x-voice-engine']} vs ${expected}`);
+      R.check(!/public/.test(r1.headers['cache-control'] || ''), 'credit:live_reply_cached_publicly', r1.headers['cache-control']);
+    } else {
+      R.check(r1.status === 502 && r1.json && r1.json.fallback === 'browser', 'credit:no_browser_fallback_when_all_engines_down', `${r1.status}`);
+    }
+    for (const m of Object.keys(fails)) {
+      if (fails[m].kind === 'credit') {
+        R.check((first[m] || 0) <= 1, 'credit:blocked_engine_called_more_than_once_on_first_request', `${m}: ${first[m]}`);
+        const second = (gw.byModel[m] || 0) - (first[m] || 0);
+        R.check(second === 0, 'credit:blocked_engine_called_again', `${m}: ${second} extra calls`);
+        if (second === 0 && (first[m] || 0) > 0) skippedCalls++;
+      }
+    }
+    // ---- brain: gateway credit-blocked or fine; direct Anthropic key present or not
+    const hasKey = rng.chance(0.4);
+    if (hasKey) process.env.ANTHROPIC_API_KEY = 'sk-ant-mc-test'; else delete process.env.ANTHROPIC_API_KEY;
+    const directOk = hasKey && rng.chance(0.8);
+    const gatewayOk = rng.chance(0.4);
+    gw.direct = directOk ? { kind: 'ok', text: 'Scout is ninety-nine dollars a month with two hundred fifty voice minutes.' } : rng.pick([{ kind: 'http', status: 500 }, { kind: 'http', status: 401 }, { kind: 'hang' }]);
+    gw.claude = gatewayOk ? { kind: 'ok', text: 'Scout is ninety-nine dollars a month with two hundred fifty voice minutes.' } : { kind: 'credit' };
+    const c0 = { gateway: gw.calls.claude, direct: gw.calls.direct };
+    const ask = () => callHandler(chat, { method: 'POST', url: '/api/chat', headers: { 'x-forwarded-for': ip }, body: { message: 'how much is the scout plan', mode: 'chat' } });
+    const a = await ask();
+    const c1 = { gateway: gw.calls.claude, direct: gw.calls.direct };
+    const b = await ask();
+    R.check(a.status === 200 && b.status === 200 && typeof a.json.reply === 'string' && a.json.reply.length > 0, 'credit:chat_not_answered', `${a.status}/${b.status} ${a.text.slice(0, 80)}`);
+    const expectClaude = directOk || gatewayOk;
+    R.check((a.json.engine === 'claude') === expectClaude, 'credit:wrong_brain', `engine=${a.json.engine} directOk=${directOk} gatewayOk=${gatewayOk}`);
+    if (expectClaude) { brainClaude++; if (directOk) brainDirect++; } else brainKb++;
+    R.check(!facts.falseClaims(a.json.reply).length, 'credit:false_claim_in_reply', a.json.reply);
+    if (directOk) {
+      R.check(c1.direct - c0.direct === 1 && c1.gateway === c0.gateway, 'credit:direct_key_not_used_first', `direct+${c1.direct - c0.direct} gateway+${c1.gateway - c0.gateway}`);
+      R.check(gw.last.direct && gw.last.direct.headers['x-api-key'] === 'sk-ant-mc-test' && /claude-haiku-5-5/.test(gw.last.direct.body), 'credit:direct_request_malformed', JSON.stringify(gw.last.direct && gw.last.direct.headers).slice(0, 120));
+    }
+    if (!gatewayOk && !directOk) {
+      const second = gw.calls.claude - c1.gateway;
+      R.check(second === 0, 'credit:blocked_brain_called_again', `${second} gateway calls on the 2nd message`);
+    }
+    if (!hasKey) R.check(c1.direct === c0.direct, 'credit:direct_called_without_key', '');
+  }
+  if (savedKey === undefined) delete process.env.ANTHROPIC_API_KEY; else process.env.ANTHROPIC_API_KEY = savedKey;
+  gw.speech = {}; gw.claude = { kind: 'ok', text: 'Scout is ninety-nine dollars a month. Want details on Commander?' }; gw.direct = { kind: 'ok', text: 'ok' };
+  gwlib.resetBlocked();
+  R.metrics.voiceAnsweredPct = pct(ttsOk, runs);
+  R.metrics.blockedEnginesSkippedAfterFirstFailure = skippedCalls;
+  R.metrics.brainClaudePct = pct(brainClaude, runs);
+  R.metrics.brainViaDirectKeyPct = pct(brainDirect, runs);
+  R.metrics.brainKnowledgeBasePct = pct(brainKb, runs);
+  return R;
+}
+
 // ================================================================== H8  ROI calculator
 function loadCalcROI(src) {
   const m = src.match(/function fmt\(n\)[\s\S]*?function calcROI\(\)\{[\s\S]*?\n\}/);
@@ -580,7 +662,7 @@ async function roiHarness() {
   const R = Report('roi-calculator');
   const rng = makeRng(SEED + 8);
   const after = loadCalcROI(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'));
-  const before = loadCalcROI(execSync('git show HEAD:index.html', { cwd: ROOT, maxBuffer: 1 << 28 }).toString());
+  const before = loadCalcROI(execSync(`git show ${BASE_REF}:index.html`, { cwd: ROOT, maxBuffer: 1 << 28 }).toString());
   let afterWrong = 0, beforeWrong = 0, beforeWorstOverstatePct = 0, beforeOverstated = 0;
   for (let i = 0; i < N; i++) {
     R.runs++;
@@ -609,7 +691,7 @@ async function roiHarness() {
     const m = html.match(new RegExp(`id="${id}">([^<]*)<`));
     R.check(m && m[1] === def[key].textContent, `roi:static_default_${id}_differs_from_script`, `${m && m[1]} vs ${def[key].textContent}`);
   }
-  const htmlBefore = execSync('git show HEAD:index.html', { cwd: ROOT, maxBuffer: 1 << 28 }).toString();
+  const htmlBefore = execSync(`git show ${BASE_REF}:index.html`, { cwd: ROOT, maxBuffer: 1 << 28 }).toString();
   const defB = before.run(2000, 5, 22);
   let staticWrongBefore = 0;
   for (const id of ['roiSaving', 'roiHumanCost', 'roiSquadCost', 'roiPercent']) { const m = htmlBefore.match(new RegExp(`id="${id}">([^<]*)<`)); if (!m || m[1] !== defB[id].textContent) staticWrongBefore++; }
@@ -659,7 +741,7 @@ async function funnelHarness() {
   const R = Report('link-graph-random-walks');
   const rng = makeRng(SEED + 9);
   const sets = {
-    before: pageSet((f) => execSync(`git show HEAD:${f}`, { cwd: ROOT, maxBuffer: 1 << 28 }).toString()),
+    before: pageSet((f) => execSync(`git show ${BASE_REF}:${f}`, { cwd: ROOT, maxBuffer: 1 << 28 }).toString()),
     after: pageSet((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')),
   };
   const out = {};
@@ -741,6 +823,7 @@ await run('call-state codec [AFTER] ', stateHarness);
 await run('ROI calculator   [A vs B]', roiHarness);
 await run('link graph walks [A vs B]', funnelHarness);
 await run('no gateway credential    ', noCredentialHarness);
+await run('free-tier gateway/direct ', creditHarness);
 
 restoreTimers(); restoreGateway(); quiet.restore();
 
