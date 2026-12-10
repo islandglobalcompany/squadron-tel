@@ -1,45 +1,77 @@
-// /api/gather.js — handles speech input from <Gather>
-const VOICE = 'Polly.Joanna-Generative';
+// /api/gather.js — one conversational turn of a phone call.
+// Twilio transcribes the caller (SpeechResult); Claude writes the reply; Amazon Polly
+// Generative voices speak it. If the gateway is down the offline knowledge base answers.
+import { claude } from '../lib/gateway.js';
+import { systemPrompt, parseReply } from '../lib/persona.js';
+import { classify, kbReply } from '../lib/kb.js';
+import { limited } from '../lib/rate.js';
+import { decodeHistory, encodeHistory, handoff, hangup, listen, validSignature } from '../lib/twilio.js';
 
-const RESPONSES = {
-  billing: { match: /bill|charge|invoice|payment|refund|cost|price|subscription|pay|credit/i, say: `For billing questions, your current plan details are in your Squadron dashboard at app dot squadron dot tel. Refunds process within 5 business days. Is there a specific charge you want to look into?` },
-  setup: { match: /setup|install|deploy|start|configure|connect|integrate|phone number|get started/i, say: `Setup is about five minutes. Log into your dashboard, upload your knowledge base, pick an agent voice, and hit Deploy. Your phone number is assigned instantly. Do you need help with a specific step?` },
-  agents: { match: /agent|voice|personality|alex|maya|choose|switch|change agent/i, say: `Squadron has 24 agents — each with a distinct voice and personality. You can preview all of them in the dashboard under Agent Settings. Would you like recommendations based on your industry?` },
-  escalate: { match: /human|person|real|transfer|manager|supervisor|speak to someone/i, say: `Of course. Connecting you with a team member now.` },
-  cancel: { match: /cancel|quit|stop|end|close account/i, say: `I'm sorry to hear you're considering leaving. Our retention team can offer plan adjustments or credits. Let me connect you with them.` },
-  hours: { match: /hour|open|available|when|schedule/i, say: `Squadron AI agents run 24-7 with no downtime. For human support, our team is available Monday through Friday, 9am to 6pm Eastern.` },
-  pricing: { match: /price|plan|tier|scout|commander|enterprise/i, say: `Scout is $99 a month — 250 voice minutes and 3 agents. Commander is $299 a month with 1,000 minutes and API access. Command HQ is $799 a month — unlimited everything, including white-label. Want me to walk you through which fits your volume?` },
-  trial: { match: /trial|free|try|test|demo/i, say: `The Scout plan includes 250 free voice minutes — enough to run real calls. No credit card required. You can deploy at squadron dot tel slash deploy and be live in minutes.` }
-};
+const XML = 'text/xml; charset=utf-8';
+const MAX_SILENCE = 2;
+const MAX_TURNS = 40;
 
-const FOLLOWUP = `Anything else I can help with?`;
-const FALLBACK = `Got it. Let me connect you with a specialist who can go deeper on this.`;
+export default async function handler(req, res) {
+  res.setHeader('Content-Type', XML);
+  res.setHeader('Cache-Control', 'no-store');
+  if (!validSignature(req)) return res.status(403).send('<?xml version="1.0" encoding="UTF-8"?><Response><Reject/></Response>');
 
-export default function handler(req, res) {
-  res.setHeader('Content-Type', 'text/xml');
-  const body = req.body || {};
-  const speech = (body.SpeechResult || req.query?.SpeechResult || '').toLowerCase();
-  const confidence = parseFloat(body.Confidence || req.query?.Confidence || '0');
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const q = req.query || {};
+  const n = Math.max(0, Math.min(99, parseInt(q.n, 10) || 0));
+  const h = String(q.h || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 2000);
+  const history = decodeHistory(h);
+  const callSid = String(body.CallSid || '').slice(0, 40);
 
-  let responseText = null;
-  let shouldEscalate = false;
+  // Runaway-call guard (best effort).
+  if (callSid && limited('call:' + callSid, MAX_TURNS, 30 * 60000)) {
+    return res.status(200).send(hangup("We've been chatting a while. For anything else, please email info at squadron dot tel. Goodbye."));
+  }
 
-  for (const [key, rule] of Object.entries(RESPONSES)) {
-    if (rule.match.test(speech)) {
-      responseText = rule.say;
-      if (key === 'escalate' || key === 'cancel') shouldEscalate = true;
-      break;
+  const speech = String(body.SpeechResult || '').replace(/\s+/g, ' ').trim().slice(0, 400);
+  const confidence = parseFloat(body.Confidence || '1');
+
+  // No speech heard (silence): reprompt twice, then hand off cleanly.
+  if (!speech || String(q.silence) === '1') {
+    if (!speech) {
+      if (n > MAX_SILENCE) return res.status(200).send(handoff("I'm not hearing anything on my end."));
+      const line = n <= 1 ? "Sorry, I didn't catch that. What can I help you with?" : "I'm still here whenever you're ready. You can ask about pricing, setup, or our agents.";
+      return res.status(200).send(listen(line, { h, n }));
     }
   }
 
-  if (!responseText || confidence < 0.3) { responseText = FALLBACK; shouldEscalate = true; }
-
-  let twiml;
-  if (shouldEscalate) {
-    twiml = `<?xml version="1.0" encoding="UTF-8"?><Response><Say voice="${VOICE}">${responseText}</Say><Say voice="${VOICE}">Please hold for just a moment.</Say><Play digits="wwwww"/><Dial><Number>+1${process.env.ESCALATION_PHONE || '8005551234'}</Number></Dial></Response>`;
-  } else {
-    twiml = `<?xml version="1.0" encoding="UTF-8"?><Response><Say voice="${VOICE}">${responseText}</Say><Gather input="speech" action="/api/gather" speechTimeout="auto" language="en-US"><Say voice="${VOICE}">${FOLLOWUP}</Say></Gather><Say voice="${VOICE}">Thanks for calling Squadron. Have a great day!</Say><Hangup/></Response>`;
+  // Very low confidence on a short phrase: ask again instead of guessing or escalating.
+  if (confidence < 0.35 && speech.length < 14) {
+    if (n > MAX_SILENCE) return res.status(200).send(handoff("I'm having trouble hearing you."));
+    return res.status(200).send(listen('Sorry, the line broke up for a second. Could you say that again?', { h, n: n + 1 }));
   }
 
-  res.status(200).send(twiml);
+  const messages = [];
+  for (const [u, a] of history) {
+    messages.push({ role: 'user', content: u }, { role: 'assistant', content: a });
+  }
+  messages.push({ role: 'user', content: speech });
+
+  // Safety-critical intents never depend on the model: emergencies get the 911 line and
+  // requests for a person always go to handoff.
+  const early = classify(speech);
+  let reply;
+  if (early === 'emergency' || early === 'human') {
+    const k = kbReply(speech, 'phone');
+    reply = { text: k.text, action: k.action };
+  } else try {
+    const raw = await claude({ req, system: systemPrompt('phone'), messages, maxTokens: 110, temperature: 0.5, timeoutMs: 4800 });
+    reply = parseReply(raw, 'phone');
+    if (!reply.text) throw new Error('empty reply');
+  } catch (e) {
+    console.error('[gather] gateway failed, using knowledge base:', e && e.message);
+    const k = kbReply(speech, 'phone');
+    reply = { text: k.text, action: k.action };
+  }
+
+  if (reply.action === 'escalate') return res.status(200).send(handoff(reply.text));
+  if (reply.action === 'end') return res.status(200).send(hangup(reply.text));
+
+  const nextH = encodeHistory([...history, [speech, reply.text]]);
+  return res.status(200).send(listen(reply.text, { h: nextH, n: 0 }));
 }

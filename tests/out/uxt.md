@@ -1,0 +1,109 @@
+# UX test results
+
+103 checks, 102 passed, 0 failed, 1 known issues.
+
+| area | check | result |
+|---|---|---|
+| static | index.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises) | pass |
+| static | index.html: no placeholder links (href="#", empty, javascript:) | pass |
+| static | index.html: every in-page anchor has a target | pass |
+| static | index.html: every <img> has alt text | pass |
+| static | index.html: every button has an accessible name | pass |
+| static | index.html: one support address (info@squadron.tel) everywhere | pass |
+| static | deploy.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises) | pass |
+| static | deploy.html: no placeholder links (href="#", empty, javascript:) | pass |
+| static | deploy.html: every in-page anchor has a target | pass |
+| static | deploy.html: every <img> has alt text | pass |
+| static | deploy.html: every button has an accessible name | pass |
+| static | deploy.html: one support address (info@squadron.tel) everywhere | pass |
+| static | terms.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises) | pass |
+| static | terms.html: no placeholder links (href="#", empty, javascript:) | pass |
+| static | terms.html: every in-page anchor has a target | pass |
+| static | terms.html: every <img> has alt text | pass |
+| static | terms.html: every button has an accessible name | pass |
+| static | terms.html: one support address (info@squadron.tel) everywhere | pass |
+| static | privacy.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises) | pass |
+| static | privacy.html: no placeholder links (href="#", empty, javascript:) | pass |
+| static | privacy.html: every in-page anchor has a target | pass |
+| static | privacy.html: every <img> has alt text | pass |
+| static | privacy.html: every button has an accessible name | pass |
+| static | privacy.html: one support address (info@squadron.tel) everywhere | pass |
+| static | 404.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises) | pass |
+| static | 404.html: no placeholder links (href="#", empty, javascript:) | pass |
+| static | 404.html: every in-page anchor has a target | pass |
+| static | 404.html: every <img> has alt text | pass |
+| static | 404.html: every button has an accessible name | pass |
+| static | 404.html: one support address (info@squadron.tel) everywhere | pass |
+| static | index.html: all 4 inline scripts parse | pass |
+| static | index.html: every inline event handler calls a defined function | pass |
+| static | deploy.html: all 2 inline scripts parse | pass |
+| static | deploy.html: every inline event handler calls a defined function | pass |
+| static | homepage shows 24 agent cards | pass |
+| static | homepage names + roles match the voice roster (what each agent says matches its card) | pass |
+| static | all 24 agents map to distinct voices on the primary engine | pass |
+| static | ALEX_INDEX points at Alex | pass |
+| static | every agent has its own portrait image | KNOWN ISSUE: 3 agents reuse another agent's portrait (needs new images) |
+| static | every file in /api has a route | pass |
+| static | every API function has a maxDuration | pass |
+| static | phone turn finishes inside Twilio's 15 s webhook limit (model timeout 4.8 s + fallback) | pass |
+| static | no API keys or tokens committed in source | pass |
+| homepage | desktop: no console or page errors on load | pass |
+| homepage | desktop 1440: no horizontal scroll | pass |
+| homepage | 24 agent cards, each with a labelled voice button and a picture | pass |
+| homepage | hero buttons have real hrefs | pass |
+| homepage | hero terminal finishes typing its command within 10 s | pass |
+| homepage | terminal shows its success box | pass |
+| homepage | ROI calculator matches the published plans for 4 slider settings | pass |
+| homepage | FAQ renders | pass |
+| homepage | 390px wide: no horizontal scroll | pass |
+| homepage | 390px wide: no console errors | pass |
+| homepage | 360px wide: no horizontal scroll | pass |
+| homepage | 360px wide: no console errors | pass |
+| homepage | 768px wide: no horizontal scroll | pass |
+| homepage | 768px wide: no console errors | pass |
+| homepage | with reduced motion the terminal text appears without the typing animation | pass |
+| voices | clicking each of the 24 voice buttons requests that agent's audio | pass |
+| voices | each button asks for its own agent index (0-23) | pass |
+| voices | /api/tts returns real audio bytes with an audio content-type | pass |
+| voices | no page errors during previews | pass |
+| voices | when the server voice is down, the preview speaks with the browser voice (name + role) | pass |
+| voices | the button returns to idle after the fallback voice finishes | pass |
+| live demo | "Speak with a live agent" opens the demo modal | pass |
+| live demo | Alex's greeting is requested from the voice endpoint | pass |
+| live demo | demo checks /api/health once and goes straight to the Claude cascade (no OpenAI key needed) | pass |
+| live demo | recognised speech appears in the transcript | pass |
+| live demo | the question is sent to /api/chat in voice mode | pass |
+| live demo | Alex's answer appears in the transcript | pass |
+| live demo | the answer is sent to the voice endpoint with agent=Alex | pass |
+| live demo | after Alex finishes speaking the mic listens again (multi-turn) | pass |
+| live demo | second question carries the conversation history | pass |
+| live demo | typing a question works and goes to Claude | pass |
+| live demo | mic button toggles between live and muted | pass |
+| live demo | Escape closes the demo and nothing keeps calling the server | pass |
+| live demo | no page errors during the demo | pass |
+| live demo | server voice down: Alex still greets (browser voice) | pass |
+| live demo | server voice down: the conversation continues out loud | pass |
+| live demo | the demo is honest about which voice is speaking | pass |
+| live demo | without browser speech recognition the demo records audio and sends it to /api/stt | pass |
+| live demo | transcribed audio is answered by Claude | pass |
+| chat widget | chat opens and Alex greets | pass |
+| chat widget | a question gets an answer from the API | pass |
+| chat widget | the second message carries history so Alex keeps context | pass |
+| chat widget | HTML in a reply is shown as text, never executed | pass |
+| chat widget | on a server error the widget points to the support email (no fake "team will follow up") | pass |
+| chat widget | no page errors in the chat widget | pass |
+| deploy page | deploy page at 1440px: no horizontal scroll | pass |
+| deploy page | deploy page at 1440px: no console errors | pass |
+| deploy page | form labels, checkbox text, inputs and button meet 4.5:1 contrast | pass |
+| deploy page | deploy page makes no free-trial / no-card claims | pass |
+| deploy page | submit is disabled until the legal boxes are ticked | pass |
+| deploy page | ticking both boxes enables submit | pass |
+| deploy page | a server rejection is shown and the form stays usable | pass |
+| deploy page | success message is the server's: request received, invoice by card or wire, nothing auto-charged | pass |
+| deploy page | form posts name, email, company, plan and the acceptance flags | pass |
+| deploy page | success card does not promise a dashboard, credentials or a ready phone number | pass |
+| deploy page | deploy page at 390px: no horizontal scroll | pass |
+| deploy page | deploy page at 390px: no console errors | pass |
+| other pages | /terms: loads (200), no errors, no horizontal scroll at 390px | pass |
+| other pages | /privacy: loads (200), no errors, no horizontal scroll at 390px | pass |
+| other pages | /does-not-exist: loads (404 status), no errors, no horizontal scroll at 390px | pass |

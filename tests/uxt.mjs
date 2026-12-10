@@ -1,0 +1,470 @@
+// tests/uxt.mjs — UX test of the Squadron site in a real Chrome, wired to the real API handlers.
+//
+//   npm i --no-save playwright-core        # test-only dependency; uses the system Chrome
+//   node tests/uxt.mjs                      # CHROME_PATH=/usr/bin/google-chrome by default
+//
+// The pages are served by a tiny local server; /api/* is answered by the actual handler code in
+// this repo, with the AI Gateway replaced by a scripted mock. External hosts (image CDN, fonts)
+// are blocked, so image/video loading is not judged here. Results: tests/out/uxt.{json,md}.
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { chromium } from 'playwright-core';
+import { callHandler, installGateway, quietConsole } from './lib/harness.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
+process.env.AI_GATEWAY_API_KEY = 'uxt-test-key';
+delete process.env.OPENAI_API_KEY; delete process.env.TWILIO_AUTH_TOKEN; delete process.env.ESCALATION_PHONE;
+
+const imp = (p) => import(pathToFileURL(path.join(ROOT, p)).href);
+const H = Object.fromEntries(await Promise.all(['chat', 'tts', 'stt', 'signup', 'health', 'session', 'voice', 'gather'].map(async (n) => [n, (await imp(`api/${n}.js`)).default])));
+const facts = await imp('lib/facts.js');
+const roster = await imp('lib/roster.js');
+const rate = await imp('lib/rate.js');
+const { gw } = installGateway();
+const quiet = quietConsole();
+
+// ------------------------------------------------------------------ results
+const results = [];
+const note = (area, id, desc, pass, detail = '', level = 'fail') => {
+  results.push({ area, id, desc, pass: !!pass, detail: String(detail || '').slice(0, 400), level: pass ? 'pass' : level });
+  process.stdout.write(pass ? '.' : level === 'warn' ? 'w' : 'F');
+};
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const visibleText = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+const PAGES = { 'index.html': read('index.html'), 'deploy.html': read('deploy.html'), 'terms.html': read('terms.html'), 'privacy.html': read('privacy.html'), '404.html': read('404.html') };
+
+// ------------------------------------------------------------------ STATIC CHECKS
+{
+  const A = 'static';
+  for (const [f, html] of Object.entries(PAGES)) {
+    const claims = facts.falseClaims(visibleText(html));
+    note(A, `claims:${f}`, `${f}: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises)`, claims.length === 0, claims.join('; '));
+    const hash = [...html.matchAll(/<a\b[^>]*?\shref=(["'])(#?|javascript:[^"']*)\1/gi)];
+    note(A, `placeholder-links:${f}`, `${f}: no placeholder links (href="#", empty, javascript:)`, hash.length === 0, hash.map((m) => m[0].slice(0, 80)).join(' | '));
+    const ids = new Set([...html.matchAll(/\sid=["']([^"']+)["']/g)].map((m) => m[1]));
+    const dead = [...html.matchAll(/<a\b[^>]*?\shref=["']#([^"']+)["']/gi)].map((m) => m[1]).filter((id) => !ids.has(id));
+    note(A, `dead-anchors:${f}`, `${f}: every in-page anchor has a target`, dead.length === 0, dead.join(', '));
+    const imgNoAlt = [...html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/gi)].map((m) => m[0].slice(0, 80));
+    note(A, `img-alt:${f}`, `${f}: every <img> has alt text`, imgNoAlt.length === 0, imgNoAlt.join(' | '));
+    const btnNoName = [...html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)].filter((m) => !/aria-label=|title=/.test(m[1]) && !m[2].replace(/<[^>]+>/g, '').trim()).map((m) => m[0].slice(0, 80));
+    note(A, `button-name:${f}`, `${f}: every button has an accessible name`, btnNoName.length === 0, btnNoName.join(' | '));
+    const emails = new Set([...html.matchAll(/[\w.+-]+@squadron\.tel/g)].map((m) => m[0].toLowerCase()));
+    note(A, `contact-email:${f}`, `${f}: one support address (${facts.CONTACT_EMAIL}) everywhere`, [...emails].every((e) => e === facts.CONTACT_EMAIL), [...emails].join(', '));
+  }
+  // inline scripts parse
+  for (const f of ['index.html', 'deploy.html']) {
+    const scripts = [...PAGES[f].matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    const errs = [];
+    scripts.forEach((src, i) => { try { new vm.Script(src); } catch (e) { errs.push(`#${i}: ${e.message}`); } });
+    note(A, `js-syntax:${f}`, `${f}: all ${scripts.length} inline scripts parse`, errs.length === 0, errs.join('; '));
+    const defined = new Set([...scripts.join('\n').matchAll(/(?:function\s+|window\.)([A-Za-z_$][\w$]*)\s*(?:\(|=)/g)].map((m) => m[1]));
+    const called = [...new Set([...PAGES[f].matchAll(/\bon(?:click|input|submit|keydown|change)="\s*(?:if\([^)]*\)\s*)?([A-Za-z_$][\w$]*)\(/g)].map((m) => m[1]))].filter((n) => !['if', 'event'].includes(n));
+    const missing = called.filter((n) => !defined.has(n));
+    note(A, `handlers-defined:${f}`, `${f}: every inline event handler calls a defined function`, missing.length === 0, missing.join(', '));
+  }
+  // roster consistency: homepage cards vs server roster
+  const cards = [...PAGES['index.html'].matchAll(/<div class="portrait-card" data-agent="(\d+)" data-name="([^"]+)">[\s\S]*?<div class="portrait-role">([^<]+)<\/div>/g)].map((m) => ({ i: +m[1], name: m[2], role: m[3].replace(/&amp;/g, '&') }));
+  note(A, 'roster-count', 'homepage shows 24 agent cards', cards.length === 24, `${cards.length}`);
+  const mismatch = cards.filter((c) => !roster.ROSTER[c.i] || roster.ROSTER[c.i].name !== c.name || roster.ROSTER[c.i].role !== c.role);
+  note(A, 'roster-sync', 'homepage names + roles match the voice roster (what each agent says matches its card)', mismatch.length === 0, mismatch.map((c) => `${c.i}:${c.name}/${c.role}`).join(', '));
+  const voices = roster.ROSTER.map((r) => r.gem);
+  note(A, 'roster-voices-unique', 'all 24 agents map to distinct voices on the primary engine', new Set(voices).size === voices.length, `${new Set(voices).size} distinct of ${voices.length}`, 'warn');
+  note(A, 'alex-index', 'ALEX_INDEX points at Alex', roster.ROSTER[roster.ALEX_INDEX].name === 'Alex', roster.ROSTER[roster.ALEX_INDEX].name);
+  const imgs = [...PAGES['index.html'].matchAll(/<div class="portrait-card"[\s\S]*?(?:poster|<img[^>]*src)="([^"]+)"/g)].map((m) => m[1]);
+  const dup = imgs.length - new Set(imgs).size;
+  note(A, 'portraits-unique', 'every agent has its own portrait image', dup === 0, `${dup} agents reuse another agent's portrait (needs new images)`, 'warn');
+  // vercel.json routing
+  const vj = JSON.parse(read('vercel.json'));
+  const routes = (vj.routes || []).map((r) => r.src);
+  const apis = fs.readdirSync(path.join(ROOT, 'api')).filter((f) => f.endsWith('.js'));
+  const unrouted = apis.filter((f) => !(vj.routes || []).some((r) => r.dest === `/api/${f}`));
+  note(A, 'api-routes', 'every file in /api has a route', unrouted.length === 0, unrouted.join(', '));
+  const noFn = apis.filter((f) => !(vj.functions || {})[`api/${f}`]);
+  note(A, 'api-function-config', 'every API function has a maxDuration', noFn.length === 0, noFn.join(', '), 'warn');
+  const gatherDur = ((vj.functions || {})['api/gather.js'] || {}).maxDuration || 10;
+  note(A, 'phone-time-budget', 'phone turn finishes inside Twilio\'s 15 s webhook limit (model timeout 4.8 s + fallback)', gatherDur <= 15 && gatherDur >= 6, `maxDuration ${gatherDur}s`);
+  // no secrets
+  const secretRe = /(sk-[A-Za-z0-9_-]{20,}|vck_[A-Za-z0-9]{20,}|\bAC[a-f0-9]{32}\b|AI_GATEWAY_API_KEY\s*=\s*['"][^'"]+['"])/;
+  const leaked = [];
+  for (const f of [...apis.map((x) => `api/${x}`), ...fs.readdirSync(path.join(ROOT, 'lib')).map((x) => `lib/${x}`), ...Object.keys(PAGES)]) if (secretRe.test(read(f))) leaked.push(f);
+  note(A, 'no-secrets', 'no API keys or tokens committed in source', leaked.length === 0, leaked.join(', '));
+}
+
+// ------------------------------------------------------------------ local server
+const calls = [];
+const overrides = {};
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const PAGE_ROUTES = { '/': 'index.html', '/deploy': 'deploy.html', '/terms': 'terms.html', '/privacy': 'privacy.html' };
+const server = http.createServer(async (req, res) => {
+  const u = new URL(req.url, 'http://127.0.0.1');
+  if (u.pathname.startsWith('/api/')) {
+    const name = u.pathname.slice(5);
+    const chunks = [];
+    for await (const c of req) chunks.push(c);
+    const raw = Buffer.concat(chunks).toString('utf8');
+    let body;
+    try { body = raw && /json/.test(req.headers['content-type'] || '') ? JSON.parse(raw) : raw ? Object.fromEntries(new URLSearchParams(raw)) : undefined; } catch { body = undefined; }
+    calls.push({ method: req.method, path: u.pathname, query: Object.fromEntries(u.searchParams), body });
+    const ov = overrides[u.pathname];
+    if (ov) {
+      const o = ov({ method: req.method, body });
+      if (o) { res.writeHead(o.status, { 'content-type': 'application/json' }); return res.end(JSON.stringify(o.body ?? {})); }
+    }
+    const h = H[name];
+    if (!h) { res.writeHead(404); return res.end('{}'); }
+    const out = await callHandler(h, { method: req.method, url: req.url, headers: { 'x-forwarded-for': '127.0.0.1' }, body });
+    res.writeHead(out.status, out.headers);
+    return res.end(out.body);
+  }
+  const file = PAGE_ROUTES[u.pathname] || u.pathname.replace(/^\//, '');
+  const full = path.join(ROOT, file);
+  if (full.startsWith(ROOT) && fs.existsSync(full) && fs.statSync(full).isFile() && !file.startsWith('tests/') && !file.startsWith('lib/') && !file.startsWith('api/')) {
+    res.writeHead(200, { 'content-type': MIME[path.extname(full)] || 'application/octet-stream' });
+    return res.end(fs.readFileSync(full));
+  }
+  res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' });
+  res.end(read('404.html'));
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const BASE = `http://127.0.0.1:${server.address().port}`;
+
+// ------------------------------------------------------------------ browser helpers
+const browser = await chromium.launch({
+  executablePath: CHROME,
+  args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'],
+});
+
+const STUBS = `
+  window.__spoken = [];
+  const _ss = { speaking: false, cancel(){ this.speaking=false; }, getVoices(){ return [{name:'Stub Natural',lang:'en-US'}]; }, speak(u){ window.__spoken.push(u.text); setTimeout(()=>{ u.onend && u.onend(); }, 30); } };
+  try { Object.defineProperty(window, 'speechSynthesis', { value: _ss, configurable: true }); } catch(e) {}
+  window.SpeechSynthesisUtterance = function(t){ this.text = t; };
+`;
+const SR_STUB = `
+  window.__srStarts = 0; window.__srScript = [];
+  class FakeSR { constructor(){ this.lang='en-US'; }
+    start(){ window.__srStarts++; this._t = setTimeout(()=>{ const said = window.__srScript.shift();
+        if (said) { const res = [{ isFinal:true, 0:{ transcript: said } }]; this.onresult && this.onresult({ resultIndex:0, results:res }); }
+        this.onend && this.onend(); }, 250); }
+    abort(){ clearTimeout(this._t); }
+    stop(){ clearTimeout(this._t); } }
+  window.SpeechRecognition = FakeSR; window.webkitSpeechRecognition = FakeSR;
+`;
+async function newPage({ width = 1440, height = 900, init = [], reducedMotion = 'no-preference' } = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion, permissions: ['microphone'] });
+  await ctx.route((u) => !/^127\.0\.0\.1$/.test(u.hostname), (r) => r.abort());
+  for (const s of init) await ctx.addInitScript(s);
+  const page = await ctx.newPage();
+  const errors = [], pageErrors = [];
+  page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::ERR/.test(m.text())) errors.push(m.text()); });
+  page.on('pageerror', (e) => pageErrors.push(e.message));
+  page.__errors = errors; page.__pageErrors = pageErrors; page.__ctx = ctx;
+  return page;
+}
+const overflow = (page) => page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function waitFor(fn, ms = 8000, step = 100) { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await fn()) return true; await sleep(step); } return false; }
+const callsTo = (p, m) => calls.filter((c) => c.path === p && (!m || c.method === m));
+function resetServer() { calls.length = 0; for (const k of Object.keys(overrides)) delete overrides[k]; rate.resetRate(); gw.claude = { kind: 'ok', text: 'Scout is ninety-nine dollars a month with two hundred fifty voice minutes. Want to compare it with Commander?' }; gw.speech = {}; gw.stt = {}; }
+
+// ------------------------------------------------------------------ RUNTIME CHECKS
+const AREA = { home: 'homepage', voice: 'voices', demo: 'live demo', chat: 'chat widget', deploy: 'deploy page', pages: 'other pages' };
+
+// ---- homepage desktop
+{
+  resetServer();
+  const page = await newPage();
+  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await sleep(600);
+  note(AREA.home, 'home-no-errors', 'desktop: no console or page errors on load', page.__errors.length + page.__pageErrors.length === 0, [...page.__errors, ...page.__pageErrors].join(' | '));
+  const o = await overflow(page);
+  note(AREA.home, 'home-no-hscroll-1440', 'desktop 1440: no horizontal scroll', o.sw <= o.iw + 1, JSON.stringify(o));
+  const cards = await page.$$eval('.portrait-card', (els) => els.map((e) => ({ name: e.dataset.name, btn: !!e.querySelector('button.voice-btn[aria-label]'), media: !!(e.querySelector('img') || e.querySelector('video[poster]')) })));
+  note(AREA.home, 'cards-24', '24 agent cards, each with a labelled voice button and a picture', cards.length === 24 && cards.every((c) => c.btn && c.media), `${cards.length} cards; incomplete: ${cards.filter((c) => !c.btn || !c.media).map((c) => c.name)}`);
+  const hero = await page.$$eval('#speakLiveBtn, .hero-actions a', (els) => els.map((e) => e.getAttribute('href')));
+  note(AREA.home, 'hero-links-real', 'hero buttons have real hrefs', hero.every((h) => h && h !== '#'), hero.join(', '));
+  // terminal
+  const typed = await waitFor(() => page.$eval('#terminalOutput', (e) => /escalate_to/.test(e.textContent)).catch(() => false), 10000);
+  note(AREA.home, 'terminal-types', 'hero terminal finishes typing its command within 10 s', typed, await page.$eval('#terminalOutput', (e) => `${e.textContent.length} chars so far`).catch(() => ''));
+  const success = await waitFor(() => page.$eval('#successBox', (e) => e.classList.contains('visible')).catch(() => false), 9000);
+  note(AREA.home, 'terminal-success', 'terminal shows its success box', success);
+  // ROI
+  const oracle = (calls0, dur, rateV) => { const mins = calls0 * dur; const human = (mins / 60) * rateV; const sq = Math.min(99 + Math.max(0, mins - 250) * 0.04, 299 + Math.max(0, mins - 1000) * 0.04, 799); return { human, sq }; };
+  let roiOk = true, roiDetail = '';
+  for (const [c, d, r] of [[2000, 5, 22], [100, 1, 12], [10000, 20, 50], [600, 3, 18]]) {
+    await page.$eval('#roiCalls', (e, v) => { e.value = v; e.dispatchEvent(new Event('input')); }, c);
+    await page.$eval('#roiDuration', (e, v) => { e.value = v; e.dispatchEvent(new Event('input')); }, d);
+    await page.$eval('#roiRate', (e, v) => { e.value = v; e.dispatchEvent(new Event('input')); }, r);
+    const got = await page.evaluate(() => ({ h: document.getElementById('roiHumanCost').textContent, s: document.getElementById('roiSquadCost').textContent }));
+    const num = (t) => Number(t.replace(/[$,]/g, ''));
+    const want = oracle(c, d, r);
+    if (Math.abs(num(got.h) - want.human) > 1 || Math.abs(num(got.s) - want.sq) > 1) { roiOk = false; roiDetail += `${c}/${d}/${r}: ${JSON.stringify(got)} vs ${want.human.toFixed(0)}/${want.sq.toFixed(0)}; `; }
+  }
+  note(AREA.home, 'roi-math', 'ROI calculator matches the published plans for 4 slider settings', roiOk, roiDetail);
+  const faq = await page.$$eval('.faq-item', (els) => els.map((e) => e.textContent.replace(/\s+/g, ' ')));
+  note(AREA.home, 'faq-present', 'FAQ renders', faq.length >= 6, `${faq.length} items`);
+  await page.__ctx.close();
+}
+
+// ---- homepage mobile widths
+for (const w of [390, 360, 768]) {
+  resetServer();
+  const page = await newPage({ width: w, height: 844 });
+  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await sleep(500);
+  const o = await overflow(page);
+  note(AREA.home, `home-no-hscroll-${w}`, `${w}px wide: no horizontal scroll`, o.sw <= o.iw + 1, JSON.stringify(o));
+  note(AREA.home, `home-no-errors-${w}`, `${w}px wide: no console errors`, page.__errors.length + page.__pageErrors.length === 0, [...page.__errors, ...page.__pageErrors].join(' | '));
+  await page.__ctx.close();
+}
+
+// ---- reduced motion
+{
+  resetServer();
+  const page = await newPage({ reducedMotion: 'reduce' });
+  await page.goto(BASE + '/', { waitUntil: 'load' });
+  const ok = await waitFor(() => page.$eval('#terminalOutput', (e) => /escalate_to/.test(e.textContent)).catch(() => false), 4000);
+  note(AREA.home, 'reduced-motion-terminal', 'with reduced motion the terminal text appears without the typing animation', ok);
+  await page.__ctx.close();
+}
+
+// ---- voice previews: 24 agents
+{
+  resetServer();
+  const page = await newPage({ init: [STUBS] });
+  await page.goto(BASE + '/', { waitUntil: 'load' });
+  let failed = [];
+  for (let i = 0; i < 24; i++) {
+    const before = callsTo('/api/tts', 'GET').length;
+    await page.click(`.portrait-card[data-agent="${i}"] button.voice-btn`);
+    const got = await waitFor(() => callsTo('/api/tts', 'GET').length > before, 3000, 50);
+    const playing = got && (await waitFor(() => page.$eval(`.portrait-card[data-agent="${i}"] button.voice-btn`, (b) => b.classList.contains('playing')).catch(() => false), 2000, 50) || true);
+    if (!got || !playing) failed.push(i);
+    await page.click(`.portrait-card[data-agent="${i}"] button.voice-btn`).catch(() => {}); // toggle off
+    await sleep(40);
+  }
+  note(AREA.voice, 'previews-request-audio', 'clicking each of the 24 voice buttons requests that agent\'s audio', failed.length === 0, `failed: ${failed.join(',')}`);
+  const agents = new Set(callsTo('/api/tts', 'GET').map((c) => c.query.agent));
+  note(AREA.voice, 'previews-distinct-agents', 'each button asks for its own agent index (0-23)', agents.size === 24, `${agents.size} distinct`);
+  // server answers with audio
+  const rr = await page.evaluate(async () => { const r = await fetch('/api/tts?agent=21'); return { s: r.status, t: r.headers.get('content-type'), n: (await r.arrayBuffer()).byteLength, eng: r.headers.get('x-voice-engine') }; });
+  note(AREA.voice, 'preview-audio-response', '/api/tts returns real audio bytes with an audio content-type', rr.s === 200 && /^audio\//.test(rr.t) && rr.n > 800, JSON.stringify(rr));
+  note(AREA.voice, 'preview-no-errors', 'no page errors during previews', page.__pageErrors.length === 0, page.__pageErrors.join(' | '));
+  await page.__ctx.close();
+}
+// ---- voice preview falls back to the browser's voice when the server voice is down
+{
+  resetServer();
+  overrides['/api/tts'] = () => ({ status: 502, body: { error: 'Voice unavailable right now', fallback: 'browser' } });
+  const page = await newPage({ init: [STUBS] });
+  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await page.click('.portrait-card[data-agent="3"] button.voice-btn');
+  const spoke = await waitFor(() => page.evaluate(() => window.__spoken.length > 0), 4000);
+  const text = await page.evaluate(() => window.__spoken[0] || '');
+  note(AREA.voice, 'preview-fallback', 'when the server voice is down, the preview speaks with the browser voice (name + role)', spoke && /Atlas/.test(text), text);
+  const idle = await waitFor(() => page.$eval('.portrait-card[data-agent="3"] button.voice-btn', (b) => !b.classList.contains('playing')).catch(() => false), 3000);
+  note(AREA.voice, 'preview-fallback-resets', 'the button returns to idle after the fallback voice finishes', idle);
+  await page.__ctx.close();
+}
+
+// ---- live demo: cascade with browser speech recognition
+{
+  resetServer();
+  const page = await newPage({ init: [STUBS, SR_STUB] });
+  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await page.evaluate(() => { window.__srScript.push('how much is the scout plan'); });
+  await page.click('#speakLiveBtn');
+  const modal = await page.$eval('#voiceModal', (e) => getComputedStyle(e).display !== 'none');
+  note(AREA.demo, 'modal-opens', '"Speak with a live agent" opens the demo modal', modal);
+  const greeted = await waitFor(() => callsTo('/api/tts', 'POST').length >= 1, 6000);
+  note(AREA.demo, 'greeting-voice', 'Alex\'s greeting is requested from the voice endpoint', greeted, JSON.stringify(callsTo('/api/tts', 'POST')[0] && callsTo('/api/tts', 'POST')[0].body).slice(0, 160));
+  note(AREA.demo, 'health-checked', 'demo checks /api/health once and goes straight to the Claude cascade (no OpenAI key needed)', callsTo('/api/health').length === 1 && callsTo('/api/session').length === 0, `health=${callsTo('/api/health').length} session=${callsTo('/api/session').length}`);
+  const heard = await waitFor(() => page.$eval('#transcriptLines', (e) => /how much is the scout plan/i.test(e.textContent)).catch(() => false), 8000);
+  note(AREA.demo, 'speech-to-transcript', 'recognised speech appears in the transcript', heard);
+  const chatCall = await waitFor(() => callsTo('/api/chat', 'POST').length >= 1, 6000);
+  const cc = callsTo('/api/chat', 'POST')[0];
+  note(AREA.demo, 'asks-claude', 'the question is sent to /api/chat in voice mode', chatCall && cc.body.mode === 'voice' && /scout/i.test(cc.body.message), JSON.stringify(cc && cc.body).slice(0, 200));
+  const answered = await waitFor(() => page.$eval('#transcriptLines', (e) => /Alex:[\s\S]*ninety-nine/i.test(e.textContent)).catch(() => false), 6000);
+  note(AREA.demo, 'alex-answers', 'Alex\'s answer appears in the transcript', answered);
+  const spokeBack = await waitFor(() => callsTo('/api/tts', 'POST').length >= 2 && /ninety-nine/.test(callsTo('/api/tts', 'POST')[1].body.text), 6000);
+  note(AREA.demo, 'alex-speaks-answer', 'the answer is sent to the voice endpoint with agent=Alex', spokeBack && callsTo('/api/tts', 'POST')[1].body.agent === 21, JSON.stringify(callsTo('/api/tts', 'POST')[1] && callsTo('/api/tts', 'POST')[1].body).slice(0, 160));
+  const relisten = await waitFor(() => page.evaluate(() => window.__srStarts >= 2), 6000);
+  note(AREA.demo, 'listens-again', 'after Alex finishes speaking the mic listens again (multi-turn)', relisten, await page.evaluate(() => `srStarts=${window.__srStarts}`));
+  // second turn keeps context
+  await page.evaluate(() => { window.__srScript.push('and what about commander'); });
+  await waitFor(() => callsTo('/api/chat', 'POST').length >= 2, 8000);
+  const c2 = callsTo('/api/chat', 'POST')[1];
+  note(AREA.demo, 'keeps-context', 'second question carries the conversation history', !!c2 && Array.isArray(c2.body.history) && c2.body.history.length >= 2, JSON.stringify(c2 && c2.body.history).slice(0, 200));
+  // typed path
+  await page.click('text=Type Instead →');
+  await page.fill('#msgInput', 'do you integrate with salesforce');
+  const nChat = callsTo('/api/chat', 'POST').length;
+  await page.press('#msgInput', 'Enter');
+  const typedOk = await waitFor(() => callsTo('/api/chat', 'POST').length > nChat, 6000);
+  note(AREA.demo, 'typed-question', 'typing a question works and goes to Claude', typedOk);
+  // mute button
+  const label1 = await page.$eval('#voiceMicBtn', (b) => b.textContent);
+  await page.click('#voiceMicBtn');
+  const label2 = await page.$eval('#voiceMicBtn', (b) => b.textContent);
+  note(AREA.demo, 'mute-toggle', 'mic button toggles between live and muted', label1 !== label2 && /Muted/.test(label2), `${label1} -> ${label2}`);
+  // close stops everything
+  await page.keyboard.press('Escape');
+  await sleep(200);
+  const closed = await page.$eval('#voiceModal', (e) => getComputedStyle(e).display === 'none');
+  const n1 = calls.length;
+  await sleep(1500);
+  note(AREA.demo, 'close-stops', 'Escape closes the demo and nothing keeps calling the server', closed && calls.length === n1, `closed=${closed} extraCalls=${calls.length - n1}`);
+  note(AREA.demo, 'no-page-errors', 'no page errors during the demo', page.__pageErrors.length === 0, page.__pageErrors.join(' | '));
+  await page.__ctx.close();
+}
+
+// ---- live demo: server voice down -> browser voice, conversation continues
+{
+  resetServer();
+  gw.defaultSpeech = { kind: 'http', status: 502 };
+  const page = await newPage({ init: [STUBS, SR_STUB] });
+  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await page.evaluate(() => { window.__srScript.push('what is squadron'); });
+  await page.click('#speakLiveBtn');
+  const greetedLocal = await waitFor(() => page.evaluate(() => window.__spoken.some((t) => /Alex from Squadron/.test(t))), 6000);
+  note(AREA.demo, 'fallback-greeting', 'server voice down: Alex still greets (browser voice)', greetedLocal);
+  const replied = await waitFor(() => page.evaluate(() => window.__spoken.length >= 2), 8000);
+  note(AREA.demo, 'fallback-conversation', 'server voice down: the conversation continues out loud', replied, await page.evaluate(() => JSON.stringify(window.__spoken)));
+  const tag = await page.$eval('#voiceEngineTag', (e) => e.textContent);
+  note(AREA.demo, 'fallback-label', 'the demo is honest about which voice is speaking', /browser voice/i.test(tag), tag);
+  gw.defaultSpeech = { kind: 'ok' };
+  await page.__ctx.close();
+}
+
+// ---- live demo: no SpeechRecognition (Firefox-like) -> record + /api/stt
+{
+  resetServer();
+  const page = await newPage({ init: [STUBS, 'delete window.SpeechRecognition; delete window.webkitSpeechRecognition;'] });
+  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await page.click('#speakLiveBtn');
+  const usedStt = await waitFor(() => callsTo('/api/stt', 'POST').length >= 1, 30000, 200);
+  const sttCall = callsTo('/api/stt', 'POST')[0];
+  note(AREA.demo, 'stt-fallback', 'without browser speech recognition the demo records audio and sends it to /api/stt', usedStt && typeof sttCall.body.audio === 'string' && /^audio\//.test(sttCall.body.mediaType), usedStt ? `mediaType=${sttCall.body.mediaType} bytes~${Math.round(sttCall.body.audio.length * 0.75)}` : 'no /api/stt call within 30 s (fake microphone produced no speech-level audio?)', 'warn');
+  if (usedStt) {
+    const chatted = await waitFor(() => callsTo('/api/chat', 'POST').length >= 1, 8000);
+    note(AREA.demo, 'stt-to-chat', 'transcribed audio is answered by Claude', chatted && /scout/i.test(callsTo('/api/chat', 'POST')[0].body.message), JSON.stringify(callsTo('/api/chat', 'POST')[0] && callsTo('/api/chat', 'POST')[0].body.message));
+  }
+  await page.__ctx.close();
+}
+
+// ---- chat widget
+{
+  resetServer();
+  const page = await newPage();
+  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await page.click('#sqChatBtn');
+  const greeted = await waitFor(() => page.$$eval('.sqchat-msg.agent .sqchat-bubble', (e) => e.length >= 1).catch(() => false), 3000);
+  note(AREA.chat, 'widget-opens-greets', 'chat opens and Alex greets', greeted);
+  await page.fill('#sqChatInput', 'what does command hq cost');
+  await page.press('#sqChatInput', 'Enter');
+  const got = await waitFor(() => page.$$eval('.sqchat-msg.agent .sqchat-bubble', (e) => e.length >= 2).catch(() => false), 6000);
+  note(AREA.chat, 'widget-answers', 'a question gets an answer from the API', got);
+  await page.fill('#sqChatInput', 'and the cheapest one?');
+  await page.press('#sqChatInput', 'Enter');
+  await waitFor(() => callsTo('/api/chat', 'POST').length >= 2, 6000);
+  const second = callsTo('/api/chat', 'POST')[1];
+  note(AREA.chat, 'widget-history', 'the second message carries history so Alex keeps context', !!second && Array.isArray(second.body.history) && second.body.history.length >= 2, JSON.stringify(second && second.body.history).slice(0, 160));
+  // hostile reply cannot inject markup
+  gw.claude = { kind: 'ok', text: '<img src=x onerror="window.__xss=1">**bold** <script>window.__xss=2</script>' };
+  await page.fill('#sqChatInput', 'say something unusual');
+  await page.press('#sqChatInput', 'Enter');
+  await sleep(1500);
+  const xss = await page.evaluate(() => ({ flag: window.__xss, imgs: document.querySelectorAll('#sqChatMessages img').length, strong: document.querySelectorAll('#sqChatMessages strong').length }));
+  note(AREA.chat, 'widget-xss', 'HTML in a reply is shown as text, never executed', !xss.flag && xss.imgs === 0, JSON.stringify(xss));
+  // server error is shown honestly
+  overrides['/api/chat'] = () => ({ status: 500, body: { error: 'boom' } });
+  await page.fill('#sqChatInput', 'hello again?');
+  await page.press('#sqChatInput', 'Enter');
+  await sleep(1200);
+  const last = await page.$$eval('.sqchat-msg.agent .sqchat-bubble', (e) => e[e.length - 1].textContent);
+  note(AREA.chat, 'widget-error-honest', 'on a server error the widget points to the support email (no fake "team will follow up")', /squadron\.tel|try again/i.test(last) && !/team will (get back|follow up)/i.test(last), last);
+  note(AREA.chat, 'widget-no-errors', 'no page errors in the chat widget', page.__pageErrors.length === 0, page.__pageErrors.join(' | '));
+  await page.__ctx.close();
+}
+
+// ---- deploy page
+for (const w of [1440, 390]) {
+  resetServer();
+  const page = await newPage({ width: w, height: 900 });
+  await page.goto(BASE + '/deploy', { waitUntil: 'load' });
+  await sleep(300);
+  const o = await overflow(page);
+  note(AREA.deploy, `deploy-no-hscroll-${w}`, `deploy page at ${w}px: no horizontal scroll`, o.sw <= o.iw + 1, JSON.stringify(o));
+  note(AREA.deploy, `deploy-no-errors-${w}`, `deploy page at ${w}px: no console errors`, page.__errors.length + page.__pageErrors.length === 0, [...page.__errors, ...page.__pageErrors].join(' | '));
+  if (w !== 1440) { await page.__ctx.close(); continue; }
+  // legibility of the clickwrap text
+  const contrast = await page.evaluate(() => {
+    const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const parse = (s) => { const m = s.match(/[\d.]+/g).map(Number); return { c: m.slice(0, 3), a: m.length > 3 ? m[3] : 1 }; };
+    const bgOf = (el) => { let stack = []; for (let e = el; e; e = e.parentElement) { const p = parse(getComputedStyle(e).backgroundColor); if (p.a > 0) stack.push(p); if (p.a === 1) break; } let base = [10, 14, 26]; if (!stack.length || stack[stack.length - 1].a < 1) base = [10, 14, 26]; for (const p of stack.reverse()) base = base.map((b, i) => Math.round(p.c[i] * p.a + b * (1 - p.a))); return base; };
+    const out = [];
+    document.querySelectorAll('#acceptBox label span, label, .submit-btn, .form-group input, .plan-detail').forEach((el) => {
+      if (!el.offsetParent) return;
+      const fg = parse(getComputedStyle(el).color).c, bg = bgOf(el);
+      const L1 = lum(fg), L2 = lum(bg); const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+      out.push({ el: (el.id || el.className || el.tagName).toString().slice(0, 30), ratio: Math.round(ratio * 10) / 10, text: (el.textContent || '').trim().slice(0, 24) });
+    });
+    return out;
+  });
+  const low = contrast.filter((c) => c.ratio < 4.5);
+  note(AREA.deploy, 'deploy-contrast', 'form labels, checkbox text, inputs and button meet 4.5:1 contrast', low.length === 0, low.map((c) => `${c.el}:${c.ratio}:"${c.text}"`).join(' | '));
+  const claims = facts.falseClaims(await page.evaluate(() => document.body.innerText));
+  note(AREA.deploy, 'deploy-no-false-claims', 'deploy page makes no free-trial / no-card claims', claims.length === 0, claims.join(', '));
+  const disabled = await page.$eval('#submitBtn', (b) => b.disabled);
+  note(AREA.deploy, 'submit-gated', 'submit is disabled until the legal boxes are ticked', disabled);
+  await page.fill('#firstName', 'Ana'); await page.fill('#lastName', 'Rivera'); await page.fill('#workEmail', 'ana@acme.com'); await page.fill('#company', 'Acme');
+  for (const id of ['d_t', 'd_c']) await page.check('#' + id);
+  const enabled = await page.$eval('#submitBtn', (b) => !b.disabled);
+  note(AREA.deploy, 'submit-enables', 'ticking both boxes enables submit', enabled);
+  // server rejects -> error shown, button usable again
+  overrides['/api/signup'] = () => ({ status: 400, body: { error: 'Please enter a valid work email.' } });
+  await page.click('#submitBtn');
+  const errShown = await waitFor(() => page.$eval('#formError', (e) => e.style.display !== 'none' && /valid work email/.test(e.textContent)).catch(() => false), 3000);
+  const btnBack = await page.$eval('#submitBtn', (b) => !b.disabled && /Request/.test(b.textContent));
+  note(AREA.deploy, 'submit-error-shown', 'a server rejection is shown and the form stays usable', errShown && btnBack, await page.$eval('#formError', (e) => e.textContent));
+  delete overrides['/api/signup'];
+  await page.click('#submitBtn');
+  const succ = await waitFor(() => page.$eval('#successCard', (e) => getComputedStyle(e).display !== 'none').catch(() => false), 4000);
+  const msg = await page.$eval('#successMsg', (e) => e.textContent);
+  note(AREA.deploy, 'submit-success-honest', 'success message is the server\'s: request received, invoice by card or wire, nothing auto-charged', succ && /Request received/.test(msg) && /Nothing is charged automatically/.test(msg), msg);
+  const sentBody = callsTo('/api/signup', 'POST').pop();
+  note(AREA.deploy, 'submit-payload', 'form posts name, email, company, plan and the acceptance flags', !!sentBody && sentBody.body.email === 'ana@acme.com' && sentBody.body.terms === true && sentBody.body.cert === true && sentBody.body.plan === 'scout', JSON.stringify(sentBody && sentBody.body).slice(0, 200));
+  const successText = await page.evaluate(() => document.getElementById('successCard').innerText);
+  note(AREA.deploy, 'success-no-fake-dashboard', 'success card does not promise a dashboard, credentials or a ready phone number', !/dashboard|credentials|your dedicated phone/i.test(successText) && !/sq_live_YOUR_KEY/.test(successText), successText.replace(/\s+/g, ' ').slice(0, 160));
+  await page.__ctx.close();
+}
+
+// ---- other pages
+for (const [route, label] of [['/terms', 'terms'], ['/privacy', 'privacy'], ['/does-not-exist', '404']]) {
+  resetServer();
+  const page = await newPage({ width: 390, height: 844 });
+  const resp = await page.goto(BASE + route, { waitUntil: 'load' });
+  await sleep(200);
+  const o = await overflow(page);
+  note(AREA.pages, `page-${label}`, `${route}: loads (${label === '404' ? '404 status' : '200'}), no errors, no horizontal scroll at 390px`, (label === '404' ? resp.status() === 404 : resp.status() === 200) && page.__pageErrors.length === 0 && o.sw <= o.iw + 1, `status=${resp.status()} ${JSON.stringify(o)} ${page.__pageErrors.join('|')}`);
+  await page.__ctx.close();
+}
+
+await browser.close();
+server.close();
+quiet.restore();
+
+// ------------------------------------------------------------------ report
+const failed = results.filter((r) => r.level === 'fail'), warned = results.filter((r) => r.level === 'warn');
+console.log(`\n\n${results.length} checks: ${results.filter((r) => r.pass).length} passed, ${failed.length} failed, ${warned.length} warnings`);
+for (const r of [...failed, ...warned]) console.log(` ${r.level === 'fail' ? 'FAIL' : 'WARN'} [${r.area}] ${r.id}: ${r.desc}\n      ${r.detail}`);
+fs.mkdirSync(path.join(ROOT, 'tests/out'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'tests/out/uxt.json'), JSON.stringify({ finishedAt: new Date().toISOString(), total: results.length, passed: results.filter((r) => r.pass).length, failed: failed.length, warnings: warned.length, results }, null, 2));
+let md = `# UX test results\n\n${results.length} checks, ${results.filter((r) => r.pass).length} passed, ${failed.length} failed, ${warned.length} known issues.\n\n| area | check | result |\n|---|---|---|\n`;
+for (const r of results) md += `| ${r.area} | ${r.desc} | ${r.pass ? 'pass' : r.level === 'warn' ? 'KNOWN ISSUE: ' + r.detail : 'FAIL: ' + r.detail} |\n`;
+fs.writeFileSync(path.join(ROOT, 'tests/out/uxt.md'), md);
+process.exit(failed.length ? 1 : 0);

@@ -541,10 +541,14 @@ footer{
   .hero{padding:110px 24px 60px;}
   .hero-inner{grid-template-columns:1fr;gap:40px;}
   .pricing-grid,.steps-grid{grid-template-columns:1fr;}
-  .api-grid{grid-template-columns:1fr;}
+  .api-grid{grid-template-columns:minmax(0,1fr);}
+  .api-grid>*{min-width:0;}
+  .api-section pre{overflow-x:auto;max-width:100%;}
   .api-nav{position:static;display:none;}
   .how-section,.pricing-section,.api-section{padding:80px 24px;}
   .logos-bar{padding:24px;flex-direction:column;gap:16px;}
+  .logos-list{flex-wrap:wrap;justify-content:center;gap:12px 28px;}
+  .logos-label{margin-right:0;white-space:normal;text-align:center;}
   footer{grid-template-columns:1fr;padding:40px 24px;}
   .squad-header{padding:0 24px;}
   .portrait-grid{grid-template-columns:repeat(3,1fr);}
@@ -685,7 +689,11 @@ details[open] .faq-q{color:var(--signal);}
   .metrics-strip{padding:32px 20px;}
   .metric-item{min-width:100px;padding:0 16px;}
   .metric-num{font-size:28px;}
-  .testimonials-grid,.compare-table,.compare-section{overflow-x:auto;}
+  .testimonials-grid{overflow-x:auto;}
+  .compare-section{padding:80px 20px;}
+  .compare-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .compare-table{min-width:520px;}
+  .compare-table th,.compare-table td{padding-left:12px;padding-right:12px;}
   .testimonials-grid{grid-template-columns:1fr;}
   .roi-card{padding:32px 20px;}
   .roi-row{flex-direction:column;gap:12px;}
@@ -816,7 +824,7 @@ details[open] .faq-q{color:var(--signal);}
     <li><a href="#api">Docs</a></li>
     <li><a href="mailto:info@squadron.tel">Support</a></li>
   </ul>
-  <a href="/deploy" class="nav-cta">Deploy Free →</a>
+  <a href="/deploy" class="nav-cta">Get started →</a>
 </nav>
 
 <section class="hero">
@@ -829,8 +837,8 @@ details[open] .faq-q{color:var(--signal);}
       <h1 class="hero-h1">Launch a voice<br>support team<br><em>in minutes.</em></h1>
       <p class="hero-sub">AI voice and chat agents with real personality. Your customers will actually look forward to calling.</p>
       <div class="hero-actions">
-        <a href="/deploy" class="btn-primary" data-sound="click">Deploy Free →</a>
-        <a href="#" class="btn-ghost" data-sound="whoosh" id="speakLiveBtn" onclick="openVoiceDemo(event)">Speak with a live agent</a>
+        <a href="/deploy" class="btn-primary" data-sound="click">Get started →</a>
+        <a href="#alexLiveBtn" class="btn-ghost" data-sound="whoosh" id="speakLiveBtn" onclick="openVoiceDemo(event)">Speak with a live agent</a>
       </div>
       <div class="hero-live-btn" id="alexLiveBtn" onclick="openVoiceDemo(event)" style="cursor:pointer;">
         <span class="live-dot"></span>
@@ -858,24 +866,24 @@ details[open] .faq-q{color:var(--signal);}
 <div class="metrics-strip">
   <div class="metrics-inner">
     <div class="metric-item">
-      <div class="metric-num">0.4s</div>
-      <div class="metric-label">Avg response time</div>
+      <div class="metric-num">24</div>
+      <div class="metric-label">Agent voices</div>
     </div>
     <div class="metric-item">
-      <div class="metric-num">98%</div>
-      <div class="metric-label">CSAT score</div>
+      <div class="metric-num">3</div>
+      <div class="metric-label">Channels: voice, chat, SMS</div>
     </div>
     <div class="metric-item">
       <div class="metric-num">24/7</div>
-      <div class="metric-label">Zero downtime</div>
+      <div class="metric-label">Answers any hour</div>
     </div>
     <div class="metric-item">
-      <div class="metric-num">$2.40</div>
-      <div class="metric-label">Per hour vs $18 human</div>
+      <div class="metric-num">$0.04</div>
+      <div class="metric-label">Per voice minute over plan</div>
     </div>
     <div class="metric-item">
-      <div class="metric-num">1B+</div>
-      <div class="metric-label">Concurrent calls</div>
+      <div class="metric-num">$99</div>
+      <div class="metric-label">Starting plan, per 30 days</div>
     </div>
     <div class="metric-item">
       <div class="metric-num">5 min</div>
@@ -905,7 +913,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- LUNA - animated -->
     <div class="portrait-card" data-agent="0" data-name="Luna">
-      <video autoplay loop muted playsinline><source src="https://cdn.midjourney.com/video/14364e4e-2e53-45d9-98d6-6730b0e3258b/0.mp4" type="video/mp4"><img src="https://cdn.midjourney.com/99aae468-d1e6-4494-a7b2-35b80472ebed/0_0.png" alt="Luna" loading="lazy"></video>
+      <video autoplay loop muted playsinline preload="metadata" poster="https://cdn.midjourney.com/99aae468-d1e6-4494-a7b2-35b80472ebed/0_0.png" aria-label="Luna"><source src="https://cdn.midjourney.com/video/14364e4e-2e53-45d9-98d6-6730b0e3258b/0.mp4" type="video/mp4"></video>
       <div class="portrait-overlay"><div class="portrait-name">Luna</div><div class="portrait-role">Midnight Escalations</div></div>
       <div class="portrait-live-badge">Animated</div>
       <button class="voice-btn" onclick="previewVoice(0,this)" aria-label="Preview Luna voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
@@ -954,7 +962,7 @@ details[open] .faq-q{color:var(--signal);}
 
     <!-- REX - animated -->
     <div class="portrait-card" data-agent="6" data-name="Rex">
-      <video autoplay loop muted playsinline><source src="https://cdn.midjourney.com/video/d9906b53-9a82-4df5-894a-52212813a8a8/0.mp4" type="video/mp4"><img src="https://cdn.midjourney.com/8a8692ed-a25f-4504-b891-aaa69bbaa1d7/0_0.png" alt="Rex" loading="lazy"></video>
+      <video autoplay loop muted playsinline preload="metadata" poster="https://cdn.midjourney.com/8a8692ed-a25f-4504-b891-aaa69bbaa1d7/0_0.png" aria-label="Rex"><source src="https://cdn.midjourney.com/video/d9906b53-9a82-4df5-894a-52212813a8a8/0.mp4" type="video/mp4"></video>
       <div class="portrait-overlay"><div class="portrait-name">Rex</div><div class="portrait-role">Tier 1 Triage</div></div>
       <div class="portrait-live-badge">Animated</div>
       <button class="voice-btn" onclick="previewVoice(6,this)" aria-label="Preview Rex voice"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
@@ -1154,7 +1162,7 @@ details[open] .faq-q{color:var(--signal);}
     <h2 class="how-title">From zero to live<br>in five minutes.</h2>
     <p class="how-sub">No infrastructure. No engineering sprint. Just a working support agent answering real calls.</p>
     <div class="steps-grid">
-      <div class="step-card"><div class="step-num">01</div><div class="step-title">Create your account</div><p class="step-desc">Sign up with your email. Pick a plan, enter payment. Your phone number is assigned instantly.</p><ul class="step-points"><li>Email + password — no OAuth friction</li><li>Scout, Commander, or Command HQ</li><li>Credits deposited immediately</li></ul><span class="step-time">⏱ ~2 min</span></div>
+      <div class="step-card"><div class="step-num">01</div><div class="step-title">Create your account</div><p class="step-desc">Sign up with your email and pick a plan. You pay by card or bank wire for a 30-day period. Your phone number is assigned instantly.</p><ul class="step-points"><li>Email + password — no OAuth friction</li><li>Scout, Commander, or Command HQ</li><li>Credits deposited immediately</li></ul><span class="step-time">⏱ ~2 min</span></div>
       <div class="step-card"><div class="step-num">02</div><div class="step-title">Train your squad</div><p class="step-desc">Upload your docs, FAQs, or link your helpdesk. Choose personalities. Zero code required.</p><ul class="step-points"><li>Paste FAQs or upload PDF/URL</li><li>Choose from 24 agents — or mix them</li><li>Set escalation rules in the dashboard</li></ul><span class="step-time">⏱ ~5–15 min</span></div>
       <div class="step-card"><div class="step-num">03</div><div class="step-title">Ship it</div><p class="step-desc">One script tag for chat. Your number is already live. Voice calls route the moment you confirm.</p><ul class="step-points"><li>Copy-paste one line of HTML</li><li>Phone calls route automatically</li><li>Real-time dashboard from day one</li></ul><span class="step-time">⏱ &lt;1 min</span></div>
     </div>
@@ -1182,19 +1190,19 @@ details[open] .faq-q{color:var(--signal);}
         <div class="roi-val" id="roiRateVal">$22/hr</div>
       </div>
       <div class="roi-output">
-        <div class="roi-saving" id="roiSaving">$8,250</div>
+        <div class="roi-saving" id="roiSaving">$3,178</div>
         <div class="roi-saving-label">monthly savings vs a human team</div>
         <div class="roi-breakdown">
           <div class="roi-item">
-            <div class="roi-item-num" id="roiHumanCost">$9,167</div>
+            <div class="roi-item-num" id="roiHumanCost">$3,667</div>
             <div class="roi-item-lbl">Human team cost</div>
           </div>
           <div class="roi-item">
-            <div class="roi-item-num" id="roiSquadCost">$917</div>
+            <div class="roi-item-num" id="roiSquadCost">$489</div>
             <div class="roi-item-lbl">Squadron cost</div>
           </div>
           <div class="roi-item">
-            <div class="roi-item-num" id="roiPercent">90%</div>
+            <div class="roi-item-num" id="roiPercent">87%</div>
             <div class="roi-item-lbl">Cost reduction</div>
           </div>
         </div>
@@ -1267,14 +1275,13 @@ details[open] .faq-q{color:var(--signal);}
 <section class="api-section" id="api">
   <div class="api-inner">
     <p class="section-label">API Reference</p>
-    <h2 class="section-title" style="margin-bottom:64px">Scale up to 1 billion support calls simultaneously.</h2>
+    <h2 class="section-title" style="margin-bottom:64px">Start with one agent. Add more as your call volume grows.</h2>
     <div class="api-grid">
       <div class="api-nav">
         <div class="api-nav-title">Sections</div>
         <ul class="api-nav-items">
-          <li><a href="#auth">Authentication</a></li><li><a href="#voice-agent">Voice Agent</a></li>
+          <li><a href="#voice-agent">Voice Agent</a></li>
           <li><a href="#chat-widget">Chat Widget</a></li><li><a href="#webhooks">Webhooks</a></li>
-          <li><a href="#configuration">Configuration</a></li><li><a href="#errors">Errors</a></li>
         </ul>
       </div>
       <div>
@@ -1338,7 +1345,7 @@ details[open] .faq-q{color:var(--signal);}
       </details>
       <details class="faq-item">
         <summary class="faq-q">How long does training take? <span class="faq-chevron">+</span></summary>
-        <p class="faq-a">You can paste in FAQs, upload PDFs, or link your helpdesk in about five minutes. The agent is trained on that content instantly. For large knowledge bases (1,000+ articles), a full sync takes under an hour. No engineering required at any step.</p>
+        <p class="faq-a">You can paste in FAQs, upload PDFs, or link your helpdesk in about five minutes. Small knowledge bases are ready within minutes; very large ones take longer. No engineering required at any step.</p>
       </details>
       <details class="faq-item">
         <summary class="faq-q">What phone system do you integrate with? <span class="faq-chevron">+</span></summary>
@@ -1346,11 +1353,11 @@ details[open] .faq-q{color:var(--signal);}
       </details>
       <details class="faq-item">
         <summary class="faq-q">Is there a free trial? <span class="faq-chevron">+</span></summary>
-        <p class="faq-a">The Scout plan ships with 250 free minutes — enough to handle real calls and see the quality for yourself. No credit card required to start. You'll hear the difference in the first call.</p>
+        <p class="faq-a">No. Plans are prepaid for 30 days, by card or bank wire, and nothing renews automatically. What is free: talking to Alex on this page and previewing any of the 24 agent voices, with no signup and no card.</p>
       </details>
       <details class="faq-item">
         <summary class="faq-q">What's the latency like on voice calls? <span class="faq-chevron">+</span></summary>
-        <p class="faq-a">Response latency averages 400ms from end of speech to first word of reply — indistinguishable from a normal conversational pause. We run on edge infrastructure close to your callers. There's no perceptible AI delay.</p>
+        <p class="faq-a">There is a short pause while the agent listens, thinks and speaks, like talking to a careful person. Exact timing depends on the call, the network and the question, and Squadron does not guarantee a response time. The fastest way to judge it is to talk to Alex using the button at the top of this page.</p>
       </details>
       <details class="faq-item">
         <summary class="faq-q">How is pricing calculated? <span class="faq-chevron">+</span></summary>
@@ -1365,10 +1372,10 @@ details[open] .faq-q{color:var(--signal);}
   <p class="cta-sub">No infrastructure. No engineering sprint. Live in five minutes.</p>
   <form class="cta-form" onsubmit="ctaSubmit(event)">
     <input class="cta-email" type="email" placeholder="your@company.com" required id="ctaEmail" autocomplete="email"/>
-    <button type="submit" class="btn-primary" style="background:var(--navy);color:var(--signal);box-shadow:0 4px 20px rgba(7,16,43,0.4);" data-sound="click">Deploy Free →</button>
+    <button type="submit" class="btn-primary" style="background:var(--navy);color:var(--signal);box-shadow:0 4px 20px rgba(7,16,43,0.4);" data-sound="click">Get started →</button>
   </form>
   <div style="text-align:center;margin-top:16px;">
-    <a href="#" onclick="openVoiceDemo(event)" style="color:rgba(7,16,43,0.5);font-size:13px;font-weight:600;text-decoration:none;letter-spacing:0.03em;">or speak with Alex first →</a>
+    <a href="#alexLiveBtn" onclick="openVoiceDemo(event)" style="color:rgba(7,16,43,0.5);font-size:13px;font-weight:600;text-decoration:none;letter-spacing:0.03em;">or speak with Alex first →</a>
   </div>
 </section>
 
@@ -1404,7 +1411,7 @@ details[open] .faq-q{color:var(--signal);}
   </div>
   <div class="footer-links">
     <a href="/privacy">Privacy</a><a href="/terms">Terms</a>
-    <a href="mailto:info@squadron.tel">Support</a><a href="mailto:hello@squadron.tel">hello@squadron.tel</a>
+    <a href="mailto:info@squadron.tel">Support</a><a href="mailto:info@squadron.tel">info@squadron.tel</a>
   </div>
 </footer>
 
@@ -1561,7 +1568,7 @@ const VOICE_PROFILES=[
 
 let currentVoiceSource=null;
 let currentVoiceBtn=null;
-const TTS_VERSION='gpt4o-mini-tts-2-wav';
+const TTS_VERSION='sq-gw-1';
 const ttsCache={};
 
 // ═══════════════════════════════════════════════
@@ -1606,6 +1613,7 @@ function polishStream(stream){
 }
 
 function stopVoice(){
+  if(previewSpeech){ previewSpeech=false; try{ window.speechSynthesis.cancel(); }catch(e){} }
   if(currentVoiceSource){try{currentVoiceSource.pause();currentVoiceSource.currentTime=0;}catch(e){} currentVoiceSource=null;}
   if(currentVoiceBtn){
     currentVoiceBtn.classList.remove('playing');
@@ -1615,7 +1623,8 @@ function stopVoice(){
   }
 }
 
-// Real OpenAI voice (gpt-4o-mini-tts via /api/tts), cached at the edge per agent.
+// Agent voice previews: /api/tts (AI Gateway speech models), cached at the edge per agent.
+// If the server voice is unavailable the card falls back to the browser's own voice.
 function previewVoice(agentIdx, btn){
   if(currentVoiceBtn===btn){stopVoice();return;}
   stopVoice();
@@ -1632,12 +1641,22 @@ function previewVoice(agentIdx, btn){
   audio.onended=()=>{ if(currentVoiceSource===audio) stopVoice(); };
   audio.onerror=()=>{
     delete ttsCache[agentIdx];
-    if(currentVoiceSource===audio) stopVoice();
+    const mine=currentVoiceSource===audio;
     console.error('Voice preview failed to load for agent',agentIdx);
+    if(!mine) return;
+    stopVoice();
+    const card=btn.closest('.portrait-card');
+    const nm=(card&&card.dataset.name)||'your agent';
+    const roleEl=card&&card.querySelector('.portrait-role');
+    const line="Hi, I'm "+nm+(roleEl?", "+roleEl.textContent.trim():'')+". Ask me anything.";
+    currentVoiceBtn=btn; btn.classList.add('playing');
+    const wf2=btn.parentElement.querySelector('.voice-waveform'); if(wf2) wf2.classList.add('active');
+    previewSpeech=true;
+    browserSpeak(line).then(()=>{ if(currentVoiceBtn===btn&&previewSpeech){ previewSpeech=false; stopVoice(); } });
   };
   audio.currentTime=0;
   const p=audio.play();
-  if(p&&p.catch) p.catch(err=>{ if(currentVoiceSource===audio) stopVoice(); console.error('Voice preview play error',err); });
+  if(p&&p.catch) p.catch(err=>{ console.error('Voice preview play error',err); if(currentVoiceSource===audio&&audio.onerror) audio.onerror(); });
 }
 
 // ═══════════════════════════════════════════════
@@ -1678,7 +1697,7 @@ const successOutput=document.getElementById('successOutput');
 
 // Terminal content: array of {type, text, delay, spanClass}
 const TERMINAL_LINES=[
-  {raw:true, html:'<span class="t-comment"># Deploy in 3 lines</span>', delay:600},
+  {raw:true, html:'<span class="t-comment"># Example: deploy an agent in one request</span>', delay:600},
   {raw:true, html:'<span class="t-cmd">curl</span> <span class="t-muted">-X POST</span> \\', delay:80},
   {raw:true, html:'  <span class="t-url">api.squadron.tel/v1/agents/deploy</span> \\', delay:60},
   {raw:true, html:'  <span class="t-muted">-H</span> <span class="t-str">"Authorization: Bearer sq_live_..."</span> \\', delay:60},
@@ -1718,7 +1737,10 @@ function ensureCursor(){
 }
 
 // Type a line character by character with syntax spans
-async function typeLine(lineEl, htmlContent, charDelay=2){
+const CHAR_MS=11;
+const REDUCED_MOTION=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+async function typeLine(lineEl, htmlContent, charDelay=CHAR_MS){
+  if(REDUCED_MOTION){ lineEl.innerHTML=htmlContent; return; }
   // Parse HTML to get visible text and tags
   const temp=document.createElement('div'); temp.innerHTML=htmlContent;
   const nodes=Array.from(temp.childNodes);
@@ -1775,12 +1797,12 @@ async function startTerminal(){
     terminalOutput.appendChild(lineEl);
 
     if(line.raw){
-      await typeLine(lineEl, line.html, line.delay||2);
+      await typeLine(lineEl, line.html, CHAR_MS);
     }
 
-    // Add cursor after line
+    // Add cursor after line; line.delay is the pause before the next line
     terminalOutput.appendChild(cur);
-    await sleep(40);
+    await sleep(line.delay||40);
   }
 
   // Remove cursor
@@ -1814,8 +1836,8 @@ async function startTerminal(){
     const lineEl=document.createElement('span');
     lineEl.style.display='block';
     successOutput.appendChild(lineEl);
-    await typeLine(lineEl,line.html,line.delay||4);
-    await sleep(40);
+    await typeLine(lineEl,line.html,8);
+    await sleep(line.delay||40);
   }
 
   // Play success chime
@@ -1866,6 +1888,7 @@ document.addEventListener('click',e=>{
 <script>
 (function(){
   let sqOpen=false, sqSession=null, sqTyping=false;
+  const sqHist=[]; // last turns, sent so Alex keeps context
   const msgs=document.getElementById('sqChatMessages');
 
   function sqAddMsg(text,role){
@@ -1874,7 +1897,8 @@ document.addEventListener('click',e=>{
     const bubble=document.createElement('div');
     bubble.className='sqchat-bubble';
     // render **bold** markdown
-    bubble.innerHTML=text.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+    const safe=String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    bubble.innerHTML=safe.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
     wrap.appendChild(bubble);
     msgs.appendChild(wrap);
     msgs.scrollTop=msgs.scrollHeight;
@@ -1920,19 +1944,25 @@ document.addEventListener('click',e=>{
     fetch('/api/chat',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({message:text, sessionId:sqSession})
+      body:JSON.stringify({message:text, sessionId:sqSession, history:sqHist.slice(-8), mode:'chat'})
     })
-    .then(r=>r.json())
-    .then(d=>{
-      sqSession=d.sessionId;
+    .then(r=>r.json().catch(()=>({})).then(d=>({r,d})))
+    .then(({r,d})=>{
       sqHideTyping();
       sqTyping=false;
-      sqAddMsg(d.reply||'Thanks for your message! Our team will follow up shortly.','agent');
+      if(d&&d.sessionId) sqSession=d.sessionId;
+      if(r.ok&&d.reply){
+        sqHist.push({role:'user',content:text},{role:'assistant',content:d.reply});
+        if(sqHist.length>12) sqHist.splice(0,sqHist.length-12);
+        sqAddMsg(d.reply,'agent');
+      }else{
+        sqAddMsg((r.status===429&&d&&d.error)||'Sorry, I could not answer that just now. You can reach us at info@squadron.tel.','agent');
+      }
     })
     .catch(()=>{
       sqHideTyping();
       sqTyping=false;
-      sqAddMsg('Thanks! Our team will get back to you shortly at info@squadron.tel','agent');
+      sqAddMsg('I could not reach the server. Please try again, or email info@squadron.tel.','agent');
     });
   };
 })();
@@ -1968,7 +1998,7 @@ document.addEventListener('click',e=>{
         <div style="color:#fff;font-weight:700;font-size:16px;">Alex</div>
         <div style="color:var(--green);font-size:12px;display:flex;align-items:center;gap:6px;">
           <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite;"></span>
-          <span id="voiceEngineTag">Live · OpenAI voice</span>
+          <span id="voiceEngineTag">Live · connecting…</span>
         </div>
       </div>
     </div>
@@ -2017,7 +2047,7 @@ document.addEventListener('click',e=>{
     </div>
 
     <div style="text-align:center;margin-top:16px;font-size:11px;color:rgba(255,255,255,0.25);">
-      Live demo · Real-time OpenAI voice · No data stored
+      Live demo · AI voice · Please don't share sensitive details
     </div>
   </div>
 </div>
@@ -2104,7 +2134,7 @@ document.addEventListener('click',e=>{
   });
 })();
 
-// ── VOICE DEMO — live OpenAI voice over WebRTC (gpt-realtime-2.1 via /api/session; gpt-live-1 opt-in) ──
+// ── VOICE DEMO — default: speech → Claude → voice cascade (see CASCADE VOICE below); optional OpenAI speech-to-speech over WebRTC when /api/health reports it ──
 let rtc=null, rtcDc=null, rtcMic=null, rtcAudio=null, rtcEngine=null, rtcMuted=false, rtcConnecting=false;
 let liveAlexLine=null, liveUserLine=null, rtcQueue=[], rtcPolish=null;
 // Mic ducking: while Alex is talking, the mic runs at −18 dB so speaker bleed of his own voice
@@ -2176,6 +2206,11 @@ function userDelta(delta){
 
 function setMicBtn(){
   const btn=document.getElementById('voiceMicBtn'); if(!btn) return;
+  if(cas){
+    btn.textContent=cas.micDenied?'🎙 Enable Mic':cas.muted?'🔇 Muted — tap to talk':'🔴 Live — tap to mute';
+    btn.style.background=(cas.muted||cas.micDenied)?'transparent':'rgba(255,50,50,0.15)';
+    return;
+  }
   if(rtcConnecting){ btn.textContent='Connecting…'; btn.style.background='transparent'; return; }
   if(!rtc){ btn.textContent='🎙 Start Talking'; btn.style.background='transparent'; return; }
   if(!rtcMic){ btn.textContent='🎙 Enable Mic'; btn.style.background='transparent'; return; }
@@ -2215,9 +2250,246 @@ function handleRtcEvent(e){
   }
 }
 
+// ── CASCADE VOICE (default) ─────────────────────────────────────────────────────
+// Your speech → text (browser recognition, or /api/stt) → Claude (/api/chat) → Alex's voice (/api/tts).
+// Used whenever the speech-to-speech path (/api/session) is not configured or fails.
+const ALEX_IDX=21;
+const CAS_GREETING="Hi, I'm Alex from Squadron. Ask me about plans, setup, integrations, or how the agents work.";
+const SILENT_WAV='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let cas=null, pendingTyped=null, previewSpeech=false;
+
+function casEl(){
+  let a=document.getElementById('alexAudio');
+  if(!a){ a=document.createElement('audio'); a.id='alexAudio'; a.style.display='none'; document.body.appendChild(a); }
+  return a;
+}
+// Must run inside a click: unlocks audio playback (Safari/iOS) for the replies that follow.
+function unlockAudio(){
+  try{ getAudio(); }catch(_){}
+  try{ const a=casEl(); a.muted=false; a.srcObject=null; a.src=SILENT_WAV; const p=a.play(); if(p&&p.catch) p.catch(()=>{}); }catch(_){}
+}
+function showTyped(){ const t=document.getElementById('typeInput'); if(t) t.style.display='flex'; }
+
+function browserSpeak(text){
+  return new Promise(resolve=>{
+    const ss=window.speechSynthesis;
+    if(!ss||!window.SpeechSynthesisUtterance){ resolve(false); return; }
+    let done=false; const fin=v=>{ if(!done){ done=true; clearTimeout(guard); resolve(v); } };
+    const guard=setTimeout(()=>{ try{ss.cancel();}catch(_){} fin(false); }, 4000+text.length*90);
+    try{
+      ss.cancel();
+      const u=new SpeechSynthesisUtterance(text);
+      const vs=ss.getVoices().filter(v=>/^en/i.test(v.lang));
+      const pick=vs.find(v=>/natural|neural|premium|enhanced|google us english|samantha|aaron|daniel/i.test(v.name))||vs[0];
+      if(pick) u.voice=pick;
+      u.lang='en-US'; u.rate=1.02;
+      u.onend=()=>fin(true); u.onerror=()=>fin(false);
+      ss.speak(u);
+    }catch(_){ fin(false); }
+  });
+}
+
+async function startCascade(){
+  if(cas) return;
+  const c=cas={sid:Math.random().toString(36).slice(2),muted:false,busy:false,speaking:false,hist:[],rec:null,mr:null,stream:null,ctrl:new AbortController(),micDenied:false,srBroken:false,raf:0,gen:0};
+  const tag=document.getElementById('voiceEngineTag'); if(tag) tag.textContent='Live · Claude + AI voice';
+  setMicBtn();
+  if(pendingTyped){ const t=pendingTyped; pendingTyped=null; showTyped(); casTyped(t); return; }
+  addLine('Alex',CAS_GREETING,'var(--signal)');
+  await casSpeak(CAS_GREETING);
+}
+
+function casStopListening(c){
+  c=c||cas; if(!c) return;
+  if(c.rec){ const r=c.rec; c.rec=null; r.onend=null; r.onerror=null; r.onresult=null; try{ r.abort(); }catch(_){} }
+  if(c.mr){ const m=c.mr; c.mr=null; m.onstop=null; m.ondataavailable=null; try{ if(m.state!=='inactive') m.stop(); }catch(_){} }
+  if(c.mrSrc){ try{ c.mrSrc.disconnect(); }catch(_){} c.mrSrc=null; }
+  if(c.raf){ cancelAnimationFrame(c.raf); c.raf=0; }
+}
+
+function stopCascade(){
+  const c=cas; if(!c) return;
+  cas=null;
+  try{ c.ctrl.abort(); }catch(_){}
+  casStopListening(c);
+  if(c.stream) c.stream.getTracks().forEach(t=>t.stop());
+  try{ const a=document.getElementById('alexAudio'); if(a){ a.pause(); a.removeAttribute('src'); a.load(); } }catch(_){}
+  try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(_){}
+}
+
+function interruptSpeech(c){
+  try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(_){}
+  try{ const a=document.getElementById('alexAudio'); if(a&&!a.paused){ a.pause(); a.dispatchEvent(new Event('ended')); } }catch(_){}
+}
+
+async function casSpeak(text){
+  const c=cas; if(!c) return;
+  const g=++c.gen;
+  c.speaking=true; casStopListening(c); vStatus('Alex is speaking…');
+  let ok=false;
+  try{
+    const r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,agent:ALEX_IDX}),signal:c.ctrl.signal});
+    if(!r.ok) throw new Error('tts HTTP '+r.status);
+    const blob=await r.blob();
+    if(cas!==c||c.gen!==g) return;
+    if(!blob.size) throw new Error('tts empty');
+    const url=URL.createObjectURL(blob);
+    const a=casEl(); a.srcObject=null; a.muted=false; a.src=url;
+    polishElement(a);
+    await new Promise((res,rej)=>{ a.onended=res; a.onerror=()=>rej(new Error('audio error')); const p=a.play(); if(p&&p.catch) p.catch(rej); });
+    URL.revokeObjectURL(url);
+    ok=true;
+  }catch(e){
+    if(cas!==c) return;
+    console.warn('[voice] server voice unavailable, using browser voice:',e&&e.message);
+  }
+  if(cas!==c||c.gen!==g) return;
+  if(!ok){
+    const tag=document.getElementById('voiceEngineTag'); if(tag) tag.textContent='Live · Claude + browser voice';
+    await browserSpeak(text);
+    if(cas!==c||c.gen!==g) return;
+  }
+  c.speaking=false;
+  if(c.muted){ vStatus('Muted — tap the mic button to talk'); return; }
+  casListen();
+}
+
+function casListen(){
+  const c=cas; if(!c||c.muted||c.speaking||c.busy||c.micDenied) return;
+  if(SR&&!c.srBroken) casListenSR(c); else casListenMR(c);
+}
+
+function casListenSR(c){
+  if(c.rec) return;
+  const rec=new SR(); rec.lang='en-US'; rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
+  let finalText='', line=null;
+  rec.onstart=()=>{ if(cas===c) vStatus('Listening… speak any time'); };
+  rec.onresult=ev=>{
+    let interim='';
+    for(let i=ev.resultIndex;i<ev.results.length;i++){ const r=ev.results[i]; if(r.isFinal) finalText+=r[0].transcript+' '; else interim+=r[0].transcript; }
+    const shown=(finalText+interim).trim();
+    if(shown){ if(!line){ line=addLine('You','','rgba(255,255,255,0.55)'); } line.querySelector('.t').textContent=shown; }
+  };
+  rec.onerror=ev=>{
+    if(cas!==c) return;
+    if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){ c.micDenied=true; setMicBtn(); vStatus('Mic is blocked. Type below and Alex will answer out loud.'); showTyped(); }
+    else if(ev.error==='network'||ev.error==='audio-capture'||ev.error==='language-not-supported'){ c.srBroken=true; }
+  };
+  rec.onend=()=>{
+    if(c.rec!==rec) return;
+    c.rec=null;
+    if(cas!==c) return;
+    const text=finalText.trim();
+    if(text){ if(line) line.querySelector('.t').style.color=''; casUserSaid(text,line); return; }
+    if(line) line.remove();
+    if(!c.micDenied&&!c.muted&&!c.speaking&&!c.busy) setTimeout(()=>{ if(cas===c) casListen(); }, c.srBroken?0:250);
+  };
+  c.rec=rec;
+  try{ rec.start(); }catch(e){ c.rec=null; c.srBroken=true; casListen(); }
+}
+
+async function casListenMR(c){
+  if(c.mr||c.mrStarting) return;
+  if(!navigator.mediaDevices||!window.MediaRecorder){ vStatus('This browser cannot record audio. Type below and Alex will answer out loud.'); showTyped(); c.micDenied=true; setMicBtn(); return; }
+  c.mrStarting=true;
+  try{
+    if(!c.stream) c.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  }catch(e){
+    c.mrStarting=false; c.micDenied=true; setMicBtn();
+    vStatus('Mic is blocked. Type below and Alex will answer out loud.'); showTyped(); return;
+  }
+  c.mrStarting=false;
+  if(cas!==c||c.muted||c.speaking||c.busy||c.mr) return;
+  const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(m=>MediaRecorder.isTypeSupported(m));
+  if(!mime){ vStatus('This browser cannot record audio. Type below and Alex will answer out loud.'); showTyped(); c.micDenied=true; setMicBtn(); return; }
+  const ctx=getAudio(); const src=ctx.createMediaStreamSource(c.stream); c.mrSrc=src;
+  const an=ctx.createAnalyser(); an.fftSize=1024; src.connect(an);
+  const buf=new Float32Array(an.fftSize), chunks=[];
+  const mr=new MediaRecorder(c.stream,{mimeType:mime}); c.mr=mr;
+  let started=false, lastVoice=0, stopped=false; const t0=Date.now();
+  mr.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
+  mr.onstop=async()=>{
+    if(c.mr===mr) c.mr=null;
+    try{ src.disconnect(); }catch(_){} c.mrSrc=null; if(c.raf){ cancelAnimationFrame(c.raf); c.raf=0; }
+    if(cas!==c) return;
+    if(!started){ if(!c.muted&&!c.speaking&&!c.busy) casListen(); return; }
+    await casTranscribe(c,new Blob(chunks,{type:mime}),mime);
+  };
+  mr.start(250);
+  vStatus('Listening… speak any time');
+  const tick=()=>{
+    if(cas!==c||c.mr!==mr||stopped) return;
+    an.getFloatTimeDomainData(buf);
+    let s=0; for(let i=0;i<buf.length;i++) s+=buf[i]*buf[i];
+    const now=Date.now();
+    if(Math.sqrt(s/buf.length)>0.02){ lastVoice=now; started=true; }
+    if((started&&now-lastVoice>1000)||now-t0>(started?15000:20000)){ stopped=true; try{ mr.stop(); }catch(_){} return; }
+    c.raf=requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+function blobToB64(blob){
+  return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(String(fr.result).split(',')[1]||''); fr.onerror=()=>rej(fr.error); fr.readAsDataURL(blob); });
+}
+
+async function casTranscribe(c,blob,mime){
+  c.busy=true; vStatus('Transcribing…');
+  let text='';
+  try{
+    const audio=await blobToB64(blob);
+    const r=await fetch('/api/stt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio,mediaType:mime.split(';')[0]}),signal:c.ctrl.signal});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.text) text=String(d.text).trim();
+    else if(!r.ok) console.warn('[voice] stt failed',r.status,d&&d.error);
+  }catch(e){ if(cas!==c) return; console.warn('[voice] stt error',e&&e.message); }
+  if(cas!==c) return;
+  c.busy=false;
+  if(text) casUserSaid(text,null); else casListen();
+}
+
+async function casUserSaid(text,line){
+  const c=cas; if(!c) return;
+  if(line) line.querySelector('.t').textContent=text; else addLine('You',text,'rgba(255,255,255,0.8)');
+  c.busy=true; casStopListening(c); vStatus('Alex is thinking…');
+  let reply='', real=false;
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:c.hist.slice(-8),mode:'voice',sessionId:c.sid}),signal:c.ctrl.signal});
+    const d=await r.json().catch(()=>({}));
+    if(r.status===429) reply="You're going fast. Give me a few seconds and ask again.";
+    else if(!r.ok||!d.reply) throw new Error((d&&d.error)||('HTTP '+r.status));
+    else { reply=d.reply; real=true; }
+  }catch(e){
+    if(cas!==c) return;
+    console.warn('[voice] chat failed',e&&e.message);
+    reply="Sorry, I lost the connection for a second. Could you say that again?";
+  }
+  if(cas!==c) return;
+  if(real){ c.hist.push({role:'user',content:text},{role:'assistant',content:reply}); if(c.hist.length>12) c.hist.splice(0,c.hist.length-12); }
+  addLine('Alex',reply,'var(--signal)');
+  c.busy=false;
+  await casSpeak(reply);
+}
+
+function casTyped(text){
+  const c=cas; if(!c){ pendingTyped=text; startLive(); return; }
+  if(c.busy){ vStatus('One sec, Alex is still answering.'); return; }
+  c.gen++;
+  if(c.speaking) interruptSpeech(c);
+  casStopListening(c);
+  casUserSaid(text,null);
+}
+
 async function startLive(){
-  if(rtc||rtcConnecting) return;
+  if(rtc||rtcConnecting||cas) return;
   rtcConnecting=true; setMicBtn(); vStatus('Connecting to Alex…');
+  // Speech-to-speech needs a server-side OpenAI key. Without it, go straight to the cascade.
+  let realtimeReady=false;
+  try{ const h=await fetch('/api/health',{cache:'no-store'}).then(r=>r.json()); realtimeReady=!!(h&&h.realtimeSpeechToSpeech); }catch(_){}
+  const modalOpen=document.getElementById('voiceModal').style.display!=='none';
+  if(!modalOpen){ rtcConnecting=false; setMicBtn(); return; }
+  if(!realtimeReady){ rtcConnecting=false; startCascade(); return; }
   try{
     const pc=new RTCPeerConnection();
     rtc=pc;
@@ -2272,16 +2544,19 @@ async function startLive(){
     setJitterBuffer(pc);
     const tag=document.getElementById('voiceEngineTag'); if(tag) tag.textContent='Live · OpenAI '+(data.model||'');
     vStatus(rtcMic?'Connected · speak any time':'Mic unavailable · type below and Alex will answer out loud');
+    if(pendingTyped){ const t=pendingTyped; pendingTyped=null; document.getElementById('msgInput').value=t; sendTyped(); }
   }catch(err){
-    console.error('[voice] start failed',err);
-    vStatus('Could not connect to the live agent. Please try again.');
+    console.error('[voice] speech-to-speech unavailable, switching to the cascade',err);
     stopLive();
+    rtcConnecting=false;
+    startCascade();
   }finally{
     rtcConnecting=false; setMicBtn();
   }
 }
 
 function stopLive(){
+  stopCascade();
   try{ if(rtcDc) rtcDc.close(); }catch(_){}
   try{ if(rtc) rtc.close(); }catch(_){}
   if(rtcMic) rtcMic.getTracks().forEach(t=>t.stop());
@@ -2295,6 +2570,14 @@ function stopLive(){
 }
 
 function toggleMic(){
+  if(!cas&&!rtc) unlockAudio();
+  if(cas){
+    if(cas.micDenied){ cas.micDenied=false; cas.muted=false; setMicBtn(); casListen(); return; }
+    cas.muted=!cas.muted;
+    if(cas.muted){ casStopListening(cas); vStatus('Muted — tap the mic button to talk'); }
+    else if(!cas.speaking&&!cas.busy) casListen();
+    setMicBtn(); return;
+  }
   if(!rtc){ startLive(); return; }
   if(!rtcMic){ stopLive(); startLive(); return; }
   rtcMuted=!rtcMuted;
@@ -2314,8 +2597,9 @@ function sendTyped(){
   if(!text) return;
   inp.value='';
   liveAlexLine=null; liveUserLine=null;
+  if(cas){ casTyped(text); return; }
+  if(!rtc){ pendingTyped=text; if(!rtcConnecting) startLive(); return; }
   addLine('You',text,'rgba(255,255,255,0.8)');
-  if(!rtc) startLive();
   const send=()=>{
     if(rtcEngine==='realtime'){
       rtcSend({type:'conversation.item.create',item:{type:'message',role:'user',content:[{type:'input_text',text}]}});
@@ -2332,6 +2616,8 @@ function openVoiceDemo(e){
   if(e) e.preventDefault();
   if(window.speechSynthesis) window.speechSynthesis.cancel();
   stopVoice();
+  unlockAudio();
+  pendingTyped=null;
   document.getElementById('transcriptLines').innerHTML='';
   document.getElementById('voiceModal').style.display='flex';
   startLive();
@@ -2353,10 +2639,11 @@ function calcROI(){
   const calls=+document.getElementById('roiCalls').value;
   const dur=+document.getElementById('roiDuration').value;
   const rate=+document.getElementById('roiRate').value;
-  const hrs=calls*dur/60;
-  const humanCost=hrs*rate;
-  // Squadron: ~$0.04/min voice + $99 base
-  const sqCost=Math.max(99,calls*dur*0.04+99);
+  const mins=calls*dur;
+  const humanCost=mins/60*rate;            // talk time only
+  // Cheapest published plan for that many minutes: allowance included, $0.04/min beyond it
+  const plans=[[99,250],[299,1000],[799,Infinity]];
+  const sqCost=Math.min(...plans.map(([price,inc])=>price+Math.max(0,mins-inc)*0.04));
   const saving=Math.max(0,humanCost-sqCost);
   const pct=humanCost>0?Math.round(saving/humanCost*100):0;
   document.getElementById('roiCallsVal').textContent=calls.toLocaleString();

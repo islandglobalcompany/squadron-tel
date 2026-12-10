@@ -1,0 +1,833 @@
+{
+  "finishedAt": "2026-12-10T08:09:48.142Z",
+  "total": 103,
+  "passed": 102,
+  "failed": 0,
+  "warnings": 1,
+  "results": [
+    {
+      "area": "static",
+      "id": "claims:index.html",
+      "desc": "index.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "placeholder-links:index.html",
+      "desc": "index.html: no placeholder links (href=\"#\", empty, javascript:)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "dead-anchors:index.html",
+      "desc": "index.html: every in-page anchor has a target",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "img-alt:index.html",
+      "desc": "index.html: every <img> has alt text",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "button-name:index.html",
+      "desc": "index.html: every button has an accessible name",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "contact-email:index.html",
+      "desc": "index.html: one support address (info@squadron.tel) everywhere",
+      "pass": true,
+      "detail": "info@squadron.tel",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "claims:deploy.html",
+      "desc": "deploy.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "placeholder-links:deploy.html",
+      "desc": "deploy.html: no placeholder links (href=\"#\", empty, javascript:)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "dead-anchors:deploy.html",
+      "desc": "deploy.html: every in-page anchor has a target",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "img-alt:deploy.html",
+      "desc": "deploy.html: every <img> has alt text",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "button-name:deploy.html",
+      "desc": "deploy.html: every button has an accessible name",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "contact-email:deploy.html",
+      "desc": "deploy.html: one support address (info@squadron.tel) everywhere",
+      "pass": true,
+      "detail": "info@squadron.tel",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "claims:terms.html",
+      "desc": "terms.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "placeholder-links:terms.html",
+      "desc": "terms.html: no placeholder links (href=\"#\", empty, javascript:)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "dead-anchors:terms.html",
+      "desc": "terms.html: every in-page anchor has a target",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "img-alt:terms.html",
+      "desc": "terms.html: every <img> has alt text",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "button-name:terms.html",
+      "desc": "terms.html: every button has an accessible name",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "contact-email:terms.html",
+      "desc": "terms.html: one support address (info@squadron.tel) everywhere",
+      "pass": true,
+      "detail": "info@squadron.tel",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "claims:privacy.html",
+      "desc": "privacy.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "placeholder-links:privacy.html",
+      "desc": "privacy.html: no placeholder links (href=\"#\", empty, javascript:)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "dead-anchors:privacy.html",
+      "desc": "privacy.html: every in-page anchor has a target",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "img-alt:privacy.html",
+      "desc": "privacy.html: every <img> has alt text",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "button-name:privacy.html",
+      "desc": "privacy.html: every button has an accessible name",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "contact-email:privacy.html",
+      "desc": "privacy.html: one support address (info@squadron.tel) everywhere",
+      "pass": true,
+      "detail": "info@squadron.tel",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "claims:404.html",
+      "desc": "404.html: no copy that contradicts the Terms (free trial, no card, SOC 2, latency/uptime promises)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "placeholder-links:404.html",
+      "desc": "404.html: no placeholder links (href=\"#\", empty, javascript:)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "dead-anchors:404.html",
+      "desc": "404.html: every in-page anchor has a target",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "img-alt:404.html",
+      "desc": "404.html: every <img> has alt text",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "button-name:404.html",
+      "desc": "404.html: every button has an accessible name",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "contact-email:404.html",
+      "desc": "404.html: one support address (info@squadron.tel) everywhere",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "js-syntax:index.html",
+      "desc": "index.html: all 4 inline scripts parse",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "handlers-defined:index.html",
+      "desc": "index.html: every inline event handler calls a defined function",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "js-syntax:deploy.html",
+      "desc": "deploy.html: all 2 inline scripts parse",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "handlers-defined:deploy.html",
+      "desc": "deploy.html: every inline event handler calls a defined function",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "roster-count",
+      "desc": "homepage shows 24 agent cards",
+      "pass": true,
+      "detail": "24",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "roster-sync",
+      "desc": "homepage names + roles match the voice roster (what each agent says matches its card)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "roster-voices-unique",
+      "desc": "all 24 agents map to distinct voices on the primary engine",
+      "pass": true,
+      "detail": "24 distinct of 24",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "alex-index",
+      "desc": "ALEX_INDEX points at Alex",
+      "pass": true,
+      "detail": "Alex",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "portraits-unique",
+      "desc": "every agent has its own portrait image",
+      "pass": false,
+      "detail": "3 agents reuse another agent's portrait (needs new images)",
+      "level": "warn"
+    },
+    {
+      "area": "static",
+      "id": "api-routes",
+      "desc": "every file in /api has a route",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "api-function-config",
+      "desc": "every API function has a maxDuration",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "phone-time-budget",
+      "desc": "phone turn finishes inside Twilio's 15 s webhook limit (model timeout 4.8 s + fallback)",
+      "pass": true,
+      "detail": "maxDuration 10s",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "no-secrets",
+      "desc": "no API keys or tokens committed in source",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "homepage",
+      "id": "home-no-errors",
+      "desc": "desktop: no console or page errors on load",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "homepage",
+      "id": "home-no-hscroll-1440",
+      "desc": "desktop 1440: no horizontal scroll",
+      "pass": true,
+      "detail": "{\"sw\":1440,\"iw\":1440}",
+      "level": "pass"
+    },
+    {
+      "area": "homepage",
+      "id": "cards-24",
+      "desc": "24 agent cards, each with a labelled voice button and a picture",
+      "pass": true,
+      "detail": "24 cards; incomplete: ",
+      "level": "pass"
+    },
+    {
+      "area": "homepage",
+      "id": "hero-links-real",
+      "desc": "hero buttons have real hrefs",
+      "pass": true,
+      "detail": "/deploy, #alexLiveBtn",
+      "level": "pass"
+    },
+    {
+      "area": "homepage",
+      "id": "terminal-types",
+      "desc": "hero terminal finishes typing its command within 10 s",
+      "pass": true,
+      "detail": "298 chars so far",
+      "level": "pass"
+    },
+    {
+      "area": "homepage",
+      "id": "terminal-success",
+      "desc": "terminal shows its success box",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "homepage",
+      "id": "roi-math",
+      "desc": "ROI calculator matches the published plans for 4 slider settings",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "homepage",
+      "id": "faq-present",
+      "desc": "FAQ renders",
+      "pass": true,
+      "detail": "7 items",
+      "level": "pass"
+    },
+    {
+      "area": "homepage",
+      "id": "home-no-hscroll-390",
+      "desc": "390px wide: no horizontal scroll",
+      "pass": true,
+      "detail": "{\"sw\":390,\"iw\":390}",
+      "level": "pass"
+    },
+    {
+      "area": "homepage",
+      "id": "home-no-errors-390",
+      "desc": "390px wide: no console errors",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "homepage",
+      "id": "home-no-hscroll-360",
+      "desc": "360px wide: no horizontal scroll",
+      "pass": true,
+      "detail": "{\"sw\":360,\"iw\":360}",
+      "level": "pass"
+    },
+    {
+      "area": "homepage",
+      "id": "home-no-errors-360",
+      "desc": "360px wide: no console errors",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "homepage",
+      "id": "home-no-hscroll-768",
+      "desc": "768px wide: no horizontal scroll",
+      "pass": true,
+      "detail": "{\"sw\":768,\"iw\":768}",
+      "level": "pass"
+    },
+    {
+      "area": "homepage",
+      "id": "home-no-errors-768",
+      "desc": "768px wide: no console errors",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "homepage",
+      "id": "reduced-motion-terminal",
+      "desc": "with reduced motion the terminal text appears without the typing animation",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "voices",
+      "id": "previews-request-audio",
+      "desc": "clicking each of the 24 voice buttons requests that agent's audio",
+      "pass": true,
+      "detail": "failed: ",
+      "level": "pass"
+    },
+    {
+      "area": "voices",
+      "id": "previews-distinct-agents",
+      "desc": "each button asks for its own agent index (0-23)",
+      "pass": true,
+      "detail": "24 distinct",
+      "level": "pass"
+    },
+    {
+      "area": "voices",
+      "id": "preview-audio-response",
+      "desc": "/api/tts returns real audio bytes with an audio content-type",
+      "pass": true,
+      "detail": "{\"s\":200,\"t\":\"audio/wav\",\"n\":4000,\"eng\":\"gemini\"}",
+      "level": "pass"
+    },
+    {
+      "area": "voices",
+      "id": "preview-no-errors",
+      "desc": "no page errors during previews",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "voices",
+      "id": "preview-fallback",
+      "desc": "when the server voice is down, the preview speaks with the browser voice (name + role)",
+      "pass": true,
+      "detail": "Hi, I'm Atlas, Technical Depth. Ask me anything.",
+      "level": "pass"
+    },
+    {
+      "area": "voices",
+      "id": "preview-fallback-resets",
+      "desc": "the button returns to idle after the fallback voice finishes",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "modal-opens",
+      "desc": "\"Speak with a live agent\" opens the demo modal",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "greeting-voice",
+      "desc": "Alex's greeting is requested from the voice endpoint",
+      "pass": true,
+      "detail": "{\"text\":\"Hi, I'm Alex from Squadron. Ask me about plans, setup, integrations, or how the agents work.\",\"agent\":21}",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "health-checked",
+      "desc": "demo checks /api/health once and goes straight to the Claude cascade (no OpenAI key needed)",
+      "pass": true,
+      "detail": "health=1 session=0",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "speech-to-transcript",
+      "desc": "recognised speech appears in the transcript",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "asks-claude",
+      "desc": "the question is sent to /api/chat in voice mode",
+      "pass": true,
+      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"pxvouitwb4m\"}",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "alex-answers",
+      "desc": "Alex's answer appears in the transcript",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "alex-speaks-answer",
+      "desc": "the answer is sent to the voice endpoint with agent=Alex",
+      "pass": true,
+      "detail": "{\"text\":\"Scout is ninety-nine dollars a month with two hundred fifty voice minutes. Want to compare it with Commander?\",\"agent\":21}",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "listens-again",
+      "desc": "after Alex finishes speaking the mic listens again (multi-turn)",
+      "pass": true,
+      "detail": "srStarts=2",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "keeps-context",
+      "desc": "second question carries the conversation history",
+      "pass": true,
+      "detail": "[{\"role\":\"user\",\"content\":\"how much is the scout plan\"},{\"role\":\"assistant\",\"content\":\"Scout is ninety-nine dollars a month with two hundred fifty voice minutes. Want to compare it with Commander?\"}]",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "typed-question",
+      "desc": "typing a question works and goes to Claude",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "mute-toggle",
+      "desc": "mic button toggles between live and muted",
+      "pass": true,
+      "detail": "🔴 Live — tap to mute -> 🔇 Muted — tap to talk",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "close-stops",
+      "desc": "Escape closes the demo and nothing keeps calling the server",
+      "pass": true,
+      "detail": "closed=true extraCalls=0",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "no-page-errors",
+      "desc": "no page errors during the demo",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "fallback-greeting",
+      "desc": "server voice down: Alex still greets (browser voice)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "fallback-conversation",
+      "desc": "server voice down: the conversation continues out loud",
+      "pass": true,
+      "detail": "[\"Hi, I'm Alex from Squadron. Ask me about plans, setup, integrations, or how the agents work.\",\"Scout is ninety-nine dollars a month with two hundred fifty voice minutes. Want to compare it with Commander?\"]",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "fallback-label",
+      "desc": "the demo is honest about which voice is speaking",
+      "pass": true,
+      "detail": "Live · Claude + browser voice",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "stt-fallback",
+      "desc": "without browser speech recognition the demo records audio and sends it to /api/stt",
+      "pass": true,
+      "detail": "mediaType=audio/webm bytes~234516",
+      "level": "pass"
+    },
+    {
+      "area": "live demo",
+      "id": "stt-to-chat",
+      "desc": "transcribed audio is answered by Claude",
+      "pass": true,
+      "detail": "\"how much does the scout plan cost\"",
+      "level": "pass"
+    },
+    {
+      "area": "chat widget",
+      "id": "widget-opens-greets",
+      "desc": "chat opens and Alex greets",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "chat widget",
+      "id": "widget-answers",
+      "desc": "a question gets an answer from the API",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "chat widget",
+      "id": "widget-history",
+      "desc": "the second message carries history so Alex keeps context",
+      "pass": true,
+      "detail": "[{\"role\":\"user\",\"content\":\"what does command hq cost\"},{\"role\":\"assistant\",\"content\":\"Scout is ninety-nine dollars a month with two hundred fifty voice minutes.",
+      "level": "pass"
+    },
+    {
+      "area": "chat widget",
+      "id": "widget-xss",
+      "desc": "HTML in a reply is shown as text, never executed",
+      "pass": true,
+      "detail": "{\"imgs\":0,\"strong\":2}",
+      "level": "pass"
+    },
+    {
+      "area": "chat widget",
+      "id": "widget-error-honest",
+      "desc": "on a server error the widget points to the support email (no fake \"team will follow up\")",
+      "pass": true,
+      "detail": "Sorry, I could not answer that just now. You can reach us at info@squadron.tel.",
+      "level": "pass"
+    },
+    {
+      "area": "chat widget",
+      "id": "widget-no-errors",
+      "desc": "no page errors in the chat widget",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "deploy-no-hscroll-1440",
+      "desc": "deploy page at 1440px: no horizontal scroll",
+      "pass": true,
+      "detail": "{\"sw\":1440,\"iw\":1440}",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "deploy-no-errors-1440",
+      "desc": "deploy page at 1440px: no console errors",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "deploy-contrast",
+      "desc": "form labels, checkbox text, inputs and button meet 4.5:1 contrast",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "deploy-no-false-claims",
+      "desc": "deploy page makes no free-trial / no-card claims",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "submit-gated",
+      "desc": "submit is disabled until the legal boxes are ticked",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "submit-enables",
+      "desc": "ticking both boxes enables submit",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "submit-error-shown",
+      "desc": "a server rejection is shown and the form stays usable",
+      "pass": true,
+      "detail": "Please enter a valid work email.",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "submit-success-honest",
+      "desc": "success message is the server's: request received, invoice by card or wire, nothing auto-charged",
+      "pass": true,
+      "detail": "Request received. We'll email ana@acme.com with next steps, including the invoice for your first 30-day period (card or bank wire). Nothing is charged automatically.",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "submit-payload",
+      "desc": "form posts name, email, company, plan and the acceptance flags",
+      "pass": true,
+      "detail": "{\"terms\":true,\"cert\":true,\"wire\":false,\"termsVersion\":\"2026-10-03\",\"firstName\":\"Ana\",\"lastName\":\"Rivera\",\"email\":\"ana@acme.com\",\"company\":\"Acme\",\"callVolume\":\"500-2000\",\"useCase\":\"support\",\"plan\":\"sco",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "success-no-fake-dashboard",
+      "desc": "success card does not promise a dashboard, credentials or a ready phone number",
+      "pass": true,
+      "detail": "🚀 Request received Request received. We'll email ana@acme.com with next steps, including the invoice for your first 30-day period (card or bank wire). Nothing ",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "deploy-no-hscroll-390",
+      "desc": "deploy page at 390px: no horizontal scroll",
+      "pass": true,
+      "detail": "{\"sw\":390,\"iw\":390}",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "deploy-no-errors-390",
+      "desc": "deploy page at 390px: no console errors",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "other pages",
+      "id": "page-terms",
+      "desc": "/terms: loads (200), no errors, no horizontal scroll at 390px",
+      "pass": true,
+      "detail": "status=200 {\"sw\":390,\"iw\":390} ",
+      "level": "pass"
+    },
+    {
+      "area": "other pages",
+      "id": "page-privacy",
+      "desc": "/privacy: loads (200), no errors, no horizontal scroll at 390px",
+      "pass": true,
+      "detail": "status=200 {\"sw\":390,\"iw\":390} ",
+      "level": "pass"
+    },
+    {
+      "area": "other pages",
+      "id": "page-404",
+      "desc": "/does-not-exist: loads (404 status), no errors, no horizontal scroll at 390px",
+      "pass": true,
+      "detail": "status=404 {\"sw\":390,\"iw\":390} ",
+      "level": "pass"
+    }
+  ]
+}

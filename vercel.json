@@ -17,6 +17,12 @@
     },
     "api/session.js": {
       "maxDuration": 30
+    },
+    "api/stt.js": {
+      "maxDuration": 30
+    },
+    "api/health.js": {
+      "maxDuration": 5
     }
   },
   "routes": [
@@ -59,6 +65,14 @@
     {
       "src": "/api/session",
       "dest": "/api/session.js"
+    },
+    {
+      "src": "/api/stt",
+      "dest": "/api/stt.js"
+    },
+    {
+      "src": "/api/health",
+      "dest": "/api/health.js"
     },
     {
       "handle": "filesystem"

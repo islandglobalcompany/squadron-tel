@@ -1,0 +1,11 @@
+{
+  "name": "squadron-tel",
+  "private": true,
+  "type": "module",
+  "version": "2.0.0",
+  "scripts": {
+    "uxt": "node tests/uxt.mjs",
+    "montecarlo": "node tests/montecarlo.mjs",
+    "test": "node tests/uxt.mjs && node tests/montecarlo.mjs"
+  }
+}

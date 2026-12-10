@@ -1,41 +1,64 @@
-// /api/chat.js — Squadron live chat API
+// /api/chat.js — Squadron live chat (Alex), powered by Claude via the Vercel AI Gateway.
+// Falls back to the offline knowledge base (lib/kb.js) if the gateway is unreachable.
+// POST { message, sessionId?, history?: [{role, content}], mode?: 'chat'|'voice' }
+// GET  ?q=...   (smoke test)
+import { claude } from '../lib/gateway.js';
+import { systemPrompt, parseReply } from '../lib/persona.js';
+import { classify, kbReply } from '../lib/kb.js';
+import { clientIp, limited } from '../lib/rate.js';
+
 const AGENT = { name: 'Alex', title: 'Squadron AI Support' };
-const KB = [
-  { match: /price|cost|plan|how much|billing|invoice|pay|subscription/, reply: `Our plans start at **$99/month** (Scout — 250 voice minutes, 3 agents). Commander is **$299/month** with 1,000 minutes and API access. Command HQ is **$799/month** — unlimited everything. Need help picking the right plan?` },
-  { match: /setup|start|how do i|get started|deploy|install|begin|launch/, reply: `Getting live takes about 5 minutes:\n1. Create your account at squadron.tel/deploy\n2. Upload your FAQs or knowledge base\n3. Choose your agent voices\n4. Hit Deploy — your number is ready instantly\n\nWant me to walk you through any step?` },
-  { match: /agent|voice|personality|24|how many|choose|demo/, reply: `Squadron has **24 AI agents** — each with a distinct voice and personality. You can preview any of them on the homepage. Mix and match for your support stack.` },
-  { match: /phone|number|twilio|call|inbound|route|forward/, reply: `Phone support is powered by **Twilio** under the hood. You get a real phone number with your plan — calls route instantly when you deploy.` },
-  { match: /human|escalat|transfer|real person|manager|speak to/, reply: `Squadron agents escalate automatically when a customer asks for a human, expresses frustration, or hits an out-of-scope question. The handoff includes the full call transcript so your team has context.` },
-  { match: /cancel|quit|stop|close account/, reply: `I'd hate to see you go. Before anything, is there something specific that's not working? Our team can offer plan adjustments, extra credits, or a strategy call.` },
-  { match: /integrat|crm|salesforce|hubspot|zapier|webhook|api/, reply: `Squadron integrates out of the box with **Salesforce, HubSpot, Zendesk, Intercom**, and **Zapier**. Full REST API + webhooks on Commander and above.` },
-  { match: /latency|fast|slow|lag|delay|response time/, reply: `Our average response latency is **0.4 seconds** end-to-end. We run on Vercel Edge close to your callers.` },
-  { match: /trial|free|demo|try|test/, reply: `The **Scout plan ships with 250 free voice minutes** — enough to handle real calls. No credit card required to start.` },
-  { match: /secure|gdpr|soc|compliance|data|privacy/, reply: `Squadron has not completed a SOC 2 audit. Traffic is encrypted in transit, and our Privacy Policy at /privacy explains how data is handled.` },
-];
-const GREETING = `Hey! I'm **Alex**, your Squadron AI assistant. I can help with pricing, setup, agent voices, integrations, and anything else about Squadron. What's on your mind?`;
-const FALLBACK_REPLIES = [
-  `Great question. Let me get you the right answer — can you share a bit more about what you're trying to do?`,
-  `I want to make sure I give you accurate info. Could you tell me more about your use case?`,
-  `Happy to help with that! To point you in the right direction, are you asking about setup, pricing, or something else?`
-];
-let fallbackIdx = 0;
-export default function handler(req, res) {
+const GREETING = `Hey! I'm **Alex**, Squadron's AI assistant. I can help with pricing, setup, agent voices and integrations. What's on your mind?`;
+
+function cleanHistory(h) {
+  if (!Array.isArray(h)) return [];
+  const out = [];
+  for (const m of h.slice(-8)) {
+    if (!m || (m.role !== 'user' && m.role !== 'assistant')) continue;
+    const content = String(m.content ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, 600).trim();
+    if (!content) continue;
+    if (out.length && out[out.length - 1].role === m.role) out[out.length - 1].content += '\n' + content;
+    else out.push({ role: m.role, content });
+  }
+  while (out.length && out[0].role !== 'user') out.shift();
+  return out;
+}
+
+export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'OPTIONS') return res.status(200).end();
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const { message, sessionId } = req.body || {};
+  if (req.method !== 'POST' && req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
+
+  const body = req.method === 'GET' ? { message: req.query && req.query.q, mode: req.query && req.query.mode } : req.body && typeof req.body === 'object' ? req.body : {};
+  const message = String(body.message ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, 600);
   if (!message) return res.status(400).json({ error: 'message required' });
-  const sid = sessionId || Math.random().toString(36).slice(2);
-  if (!message.trim() || /^(hi|hello|hey|howdy|sup|yo|start)$/i.test(message.trim())) {
-    return res.status(200).json({ reply: GREETING, sessionId: sid, agent: AGENT });
+  if (limited('chat:' + clientIp(req), 30)) return res.status(429).json({ error: 'Too many messages. Give me a minute and try again.', code: 'rate_limited' });
+
+  const mode = body.mode === 'voice' ? 'voice' : 'chat';
+  const sid = String(body.sessionId || '').slice(0, 40) || Math.random().toString(36).slice(2);
+
+  if (/^(hi|hello|hey|howdy|sup|yo|start)[!. ]*$/i.test(message) && mode === 'chat') {
+    return res.status(200).json({ reply: GREETING, sessionId: sid, agent: AGENT, engine: 'static' });
   }
-  const lower = message.toLowerCase();
-  for (const item of KB) {
-    if (item.match.test(lower)) return res.status(200).json({ reply: item.reply, sessionId: sid, agent: AGENT });
+
+  if (classify(message) === 'emergency') {
+    const k = kbReply(message, mode === 'voice' ? 'phone' : 'chat');
+    return res.status(200).json({ reply: k.text, sessionId: sid, agent: AGENT, engine: 'kb', intent: k.intent });
   }
-  const fallback = FALLBACK_REPLIES[fallbackIdx % FALLBACK_REPLIES.length];
-  fallbackIdx++;
-  return res.status(200).json({ reply: fallback, sessionId: sid, agent: AGENT });
+
+  const history = cleanHistory(body.history);
+  const messages = [...history, { role: 'user', content: message }];
+  try {
+    const raw = await claude({ req, system: systemPrompt(mode), messages, maxTokens: mode === 'voice' ? 120 : 220, temperature: 0.5 });
+    const { text } = parseReply(raw, mode);
+    if (!text) throw new Error('empty reply');
+    return res.status(200).json({ reply: text, sessionId: sid, agent: AGENT, engine: 'claude' });
+  } catch (e) {
+    console.error('[chat] gateway failed, using knowledge base:', e && e.message);
+    const k = kbReply(message, mode === 'voice' ? 'phone' : 'chat');
+    return res.status(200).json({ reply: k.text, sessionId: sid, agent: AGENT, engine: 'kb', intent: k.intent });
+  }
 }

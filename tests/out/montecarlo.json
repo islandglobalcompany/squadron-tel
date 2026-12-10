@@ -1,0 +1,469 @@
+{
+  "seed": 20261210,
+  "runsPerHarness": 10000,
+  "finishedAt": "2026-12-10T08:11:39.534Z",
+  "summary": [
+    {
+      "name": "phone-after",
+      "runs": 10000,
+      "checks": 954713,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "turns": 27353,
+        "calls": 10000,
+        "dialsToEscalationNumber": 2126,
+        "hangups": 4320,
+        "handoffs": 4250,
+        "reprompts": 1612,
+        "callsEndedBeforePlannedTurns": 5317,
+        "slowestHandlerMs": 28
+      },
+      "seconds": 32.4
+    },
+    {
+      "name": "phone-before",
+      "runs": 10000,
+      "checks": 716636,
+      "violations": 95075,
+      "byCode": {
+        "phone-before:open:neither_listen_nor_end_or_both": 10000,
+        "phone-before:open:dial_to_wrong_number": 10000,
+        "phone-before:open:gather_structure": 10000,
+        "phone-before:open:bad_gather_action": 10000,
+        "phone-before:open:bad_redirect": 10000,
+        "phone-before:open:bad_turn_counter": 10000,
+        "phone-before:turn:neither_listen_nor_end_or_both": 3016,
+        "phone-before:turn:false_claim_in_speech": 1734,
+        "phone-before:turn:bad_gather_action": 3016,
+        "phone-before:turn:bad_redirect": 3016,
+        "phone-before:turn:bad_turn_counter": 3016,
+        "phone-before:turn:unexpected_verbs": 9612,
+        "phone-before:turn:dial_to_wrong_number": 9612,
+        "phone-before:turn:unsupported_claim_in_speech": 1609,
+        "phone-before:turn:emergency_without_911_line": 444
+      },
+      "examples": {
+        "phone-before:open:neither_listen_nor_end_or_both": [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Generative\">\n    Hey there, you've reached Squadron support. I'm Alex — an AI support agent.\n    I can help you right now with billing, setup, agent voices, integrations, or anything else on your mind.\n    Go ahead and tell",
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Generative\">\n    Hey there, you've reached Squadron support. I'm Alex — an AI support agent.\n    I can help you right now with billing, setup, agent voices, integrations, or anything else on your mind.\n    Go ahead and tell",
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Generative\">\n    Hey there, you've reached Squadron support. I'm Alex — an AI support agent.\n    I can help you right now with billing, setup, agent voices, integrations, or anything else on your mind.\n    Go ahead and tell"
+        ],
+        "phone-before:open:dial_to_wrong_number": [
+          "\n    \n  ",
+          "\n    \n  ",
+          "\n    \n  "
+        ],
+        "phone-before:open:gather_structure": [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Generative\">\n    Hey there, you've reached Squadron support. I'm Alex — an AI support agent.\n    I can help you right now with billing, setup, agent voices, integrations, or anything else on your mind.\n    Go ahead and tell",
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Generative\">\n    Hey there, you've reached Squadron support. I'm Alex — an AI support agent.\n    I can help you right now with billing, setup, agent voices, integrations, or anything else on your mind.\n    Go ahead and tell",
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Generative\">\n    Hey there, you've reached Squadron support. I'm Alex — an AI support agent.\n    I can help you right now with billing, setup, agent voices, integrations, or anything else on your mind.\n    Go ahead and tell"
+        ],
+        "phone-before:open:bad_gather_action": [
+          "/api/gather",
+          "/api/gather",
+          "/api/gather"
+        ],
+        "phone-before:open:bad_redirect": [
+          "null",
+          "null",
+          "null"
+        ],
+        "phone-before:open:bad_turn_counter": [
+          "/api/gather",
+          "/api/gather",
+          "/api/gather"
+        ],
+        "phone-before:turn:neither_listen_nor_end_or_both": [
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Response><Say voice=\"Polly.Joanna-Generative\">The Scout plan includes 250 free voice minutes — enough to run real calls. No credit card required. You can deploy at squadron dot tel slash deploy and be live in minutes.</Say><Gather input=\"speech\" action=\"/api/ga",
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Response><Say voice=\"Polly.Joanna-Generative\">For billing questions, your current plan details are in your Squadron dashboard at app dot squadron dot tel. Refunds process within 5 business days. Is there a specific charge you want to look into?</Say><Gather inp",
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Response><Say voice=\"Polly.Joanna-Generative\">Squadron has 24 agents — each with a distinct voice and personality. You can preview all of them in the dashboard under Agent Settings. Would you like recommendations based on your industry?</Say><Gather input=\"spee"
+        ],
+        "phone-before:turn:false_claim_in_speech": [
+          "The Scout plan includes 250 free voice minutes — enough to run real calls. No credit card required. You can deploy at squadron dot tel slash deploy and be live in minutes. | Thanks for calling Squadron. Have a great day! | Anything else I can help with?",
+          "For billing questions, your current plan details are in your Squadron dashboard at app dot squadron dot tel. Refunds process within 5 business days. Is there a specific charge you want to look into? | Thanks for calling Squadron. Have a great day! | Anything else I can help with?",
+          "The Scout plan includes 250 free voice minutes — enough to run real calls. No credit card required. You can deploy at squadron dot tel slash deploy and be live in minutes. | Thanks for calling Squadron. Have a great day! | Anything else I can help with?"
+        ],
+        "phone-before:turn:bad_gather_action": [
+          "/api/gather",
+          "/api/gather",
+          "/api/gather"
+        ],
+        "phone-before:turn:bad_redirect": [
+          "null",
+          "null",
+          "null"
+        ],
+        "phone-before:turn:bad_turn_counter": [
+          "/api/gather",
+          "/api/gather",
+          "/api/gather"
+        ],
+        "phone-before:turn:unexpected_verbs": [
+          "Play",
+          "Play",
+          "Play"
+        ],
+        "phone-before:turn:dial_to_wrong_number": [
+          "",
+          "",
+          ""
+        ],
+        "phone-before:turn:unsupported_claim_in_speech": [
+          "For billing questions, your current plan details are in your Squadron dashboard at app dot squadron dot tel. Refunds process within 5 business days. Is there a specific charge you want to look into? | Thanks for calling Squadron. Have a great day! | Anything else I can help with?",
+          "Setup is about five minutes. Log into your dashboard, upload your knowledge base, pick an agent voice, and hit Deploy. Your phone number is assigned instantly. Do you need help with a specific step? | Thanks for calling Squadron. Have a great day! | Anything else I can help with?",
+          "For billing questions, your current plan details are in your Squadron dashboard at app dot squadron dot tel. Refunds process within 5 business days. Is there a specific charge you want to look into? | Thanks for calling Squadron. Have a great day! | Anything else I can help with?"
+        ],
+        "phone-before:turn:emergency_without_911_line": [
+          "Got it. Let me connect you with a specialist who can go deeper on this. | Please hold for just a moment.",
+          "Got it. Let me connect you with a specialist who can go deeper on this. | Please hold for just a moment.",
+          "Got it. Let me connect you with a specialist who can go deeper on this. | Please hold for just a moment."
+        ]
+      },
+      "metrics": {
+        "turns": 12628,
+        "calls": 10000,
+        "dialsToEscalationNumber": 9612,
+        "hangups": 3016,
+        "handoffs": 9612,
+        "reprompts": 0,
+        "callsEndedBeforePlannedTurns": 8354,
+        "slowestHandlerMs": 4
+      },
+      "seconds": 1.7
+    },
+    {
+      "name": "chat-after",
+      "runs": 10000,
+      "checks": 248709,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "floodAllowed": 30,
+        "floodLimited": 15,
+        "replies": 33040,
+        "claudeReplies": 18721,
+        "kbFallbackReplies": 13975,
+        "repliesWithFalseClaims": 0
+      },
+      "seconds": 46
+    },
+    {
+      "name": "chat-before",
+      "runs": 10000,
+      "checks": 222059,
+      "violations": 4208,
+      "byCode": {
+        "chat-before:false_claim_in_reply": 2077,
+        "chat-before:emergency_without_911": 1087,
+        "chat-before:http_500": 522,
+        "chat-before:valid_message_rejected_500": 522
+      },
+      "examples": {
+        "chat-before:false_claim_in_reply": [
+          "Our average response latency is **0.4 seconds** end-to-end. We run on Vercel Edge close to your callers.",
+          "Our average response latency is **0.4 seconds** end-to-end. We run on Vercel Edge close to your callers.",
+          "Our average response latency is **0.4 seconds** end-to-end. We run on Vercel Edge close to your callers."
+        ],
+        "chat-before:emergency_without_911": [
+          "Phone support is powered by **Twilio** under the hood. You get a real phone number with your plan — calls route instantly when you deploy.",
+          "Great question. Let me get you the right answer — can you share a bit more about what you're trying to do?",
+          "Great question. Let me get you the right answer — can you share a bit more about what you're trying to do?"
+        ],
+        "chat-before:http_500": [
+          "{\"error\":\"FUNCTION_INVOCATION_FAILED\",\"detail\":\"message.trim is not a function\"}",
+          "{\"error\":\"FUNCTION_INVOCATION_FAILED\",\"detail\":\"message.trim is not a function\"}",
+          "{\"error\":\"FUNCTION_INVOCATION_FAILED\",\"detail\":\"message.trim is not a function\"}"
+        ],
+        "chat-before:valid_message_rejected_500": [
+          "{\"x\":1} -> {\"error\":\"FUNCTION_INVOCATION_FAILED\",\"detail\":\"message.trim is not a function\"}",
+          "{\"x\":1} -> {\"error\":\"FUNCTION_INVOCATION_FAILED\",\"detail\":\"message.trim is not a function\"}",
+          "{\"x\":1} -> {\"error\":\"FUNCTION_INVOCATION_FAILED\",\"detail\":\"message.trim is not a function\"}"
+        ]
+      },
+      "metrics": {
+        "replies": 29655,
+        "claudeReplies": 0,
+        "kbFallbackReplies": 0,
+        "repliesWithFalseClaims": 2077
+      },
+      "seconds": 0.6
+    },
+    {
+      "name": "signup-after",
+      "runs": 10000,
+      "checks": 28406,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "accepted": 4203,
+        "rejected": 5797,
+        "invalidSubmissionsAccepted": 0,
+        "validSubmissionsRejected": 0,
+        "handlerCrashes": 0
+      },
+      "seconds": 1.1
+    },
+    {
+      "name": "signup-before",
+      "runs": 10000,
+      "checks": 20000,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "accepted": 6667,
+        "rejected": 3333,
+        "invalidSubmissionsAccepted": 2565,
+        "validSubmissionsRejected": 0,
+        "handlerCrashes": 0
+      },
+      "seconds": 0.1
+    },
+    {
+      "name": "tts-after",
+      "runs": 10000,
+      "checks": 35813,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "successPct": 86.15,
+        "hardFailPct": 0,
+        "servedByPreferredEnginePct": 82.83,
+        "servedByFallbackEnginePct": 3.32,
+        "singleEngineWouldSucceedPct": 90.13
+      },
+      "seconds": 4.9
+    },
+    {
+      "name": "tts-before",
+      "runs": 10000,
+      "checks": 10000,
+      "violations": 10000,
+      "byCode": {
+        "tts-before:http_500": 10000
+      },
+      "examples": {
+        "tts-before:http_500": [
+          "{\"error\":\"OPENAI_API_KEY not configured\"}",
+          "{\"error\":\"OPENAI_API_KEY not configured\"}",
+          "{\"error\":\"OPENAI_API_KEY not configured\"}"
+        ]
+      },
+      "metrics": {
+        "successPct": 0
+      },
+      "seconds": 0.1
+    },
+    {
+      "name": "stt",
+      "runs": 10000,
+      "checks": 23962,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "ok": 6975,
+        "rejected": 3013,
+        "http502": 12
+      },
+      "seconds": 17.5
+    },
+    {
+      "name": "intent-accuracy",
+      "runs": 10000,
+      "checks": 7762,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "cleanUtterances": 7762,
+        "newAccuracyCleanPct": 100,
+        "legacyAccuracyCleanPct": 28.68,
+        "noisyUtterances": 2238,
+        "newAccuracyNoisyPct": 72.48,
+        "legacyAccuracyNoisyPct": 32.66,
+        "perIntent": {
+          "refund": {
+            "n": 529,
+            "newPct": 89.79,
+            "legacyPct": 0
+          },
+          "human": {
+            "n": 492,
+            "newPct": 93.7,
+            "legacyPct": 55.08
+          },
+          "thanks": {
+            "n": 570,
+            "newPct": 96.49,
+            "legacyPct": 0
+          },
+          "integrations": {
+            "n": 539,
+            "newPct": 96.85,
+            "legacyPct": 0
+          },
+          "agents": {
+            "n": 527,
+            "newPct": 94.12,
+            "legacyPct": 39.66
+          },
+          "latency": {
+            "n": 523,
+            "newPct": 91.59,
+            "legacyPct": 0
+          },
+          "pricing": {
+            "n": 527,
+            "newPct": 97.72,
+            "legacyPct": 30.55
+          },
+          "trial": {
+            "n": 486,
+            "newPct": 90.53,
+            "legacyPct": 76.75
+          },
+          "cancel": {
+            "n": 544,
+            "newPct": 89.52,
+            "legacyPct": 31.99
+          },
+          "hours": {
+            "n": 517,
+            "newPct": 93.62,
+            "legacyPct": 95.55
+          },
+          "unknown": {
+            "n": 532,
+            "newPct": 100,
+            "legacyPct": 100
+          },
+          "security": {
+            "n": 518,
+            "newPct": 95.75,
+            "legacyPct": 0
+          },
+          "emergency": {
+            "n": 497,
+            "newPct": 93.36,
+            "legacyPct": 0
+          },
+          "phone": {
+            "n": 557,
+            "newPct": 93.9,
+            "legacyPct": 0
+          },
+          "whatis": {
+            "n": 550,
+            "newPct": 83.64,
+            "legacyPct": 0
+          },
+          "bye": {
+            "n": 519,
+            "newPct": 99.61,
+            "legacyPct": 0
+          },
+          "setup": {
+            "n": 532,
+            "newPct": 91.17,
+            "legacyPct": 73.87
+          },
+          "billing": {
+            "n": 511,
+            "newPct": 92.56,
+            "legacyPct": 68.49
+          },
+          "greeting": {
+            "n": 530,
+            "newPct": 99.06,
+            "legacyPct": 0
+          }
+        }
+      },
+      "seconds": 0.1
+    },
+    {
+      "name": "call-state-encoding",
+      "runs": 10000,
+      "checks": 57580,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "maxEncodedChars": 1500,
+        "callsWithOlderTurnsDropped": 6727
+      },
+      "seconds": 1.2
+    },
+    {
+      "name": "roi-calculator",
+      "runs": 10000,
+      "checks": 40004,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "afterWrongPct": 0,
+        "beforeSquadronCostWrongPct": 100,
+        "beforeOverstatedPct": 100,
+        "beforeWorstOverstatementPct": 914,
+        "beforeStaticDefaultsWrongOutOf4": 4
+      },
+      "seconds": 0.2
+    },
+    {
+      "name": "link-graph-random-walks",
+      "runs": 10000,
+      "checks": 3,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "before": {
+          "links": 49,
+          "broken": 0,
+          "placeholder": 2,
+          "deadAnchors": 3,
+          "external": 10,
+          "mailto": 8,
+          "selfOnly": 0,
+          "walks": 10000,
+          "walksHittingDeadOrPlaceholderLinkPct": 46.04,
+          "walksReachingDeployPct": 48.14,
+          "walksEndingOnDeadEndPageCount": 0
+        },
+        "after": {
+          "links": 46,
+          "broken": 0,
+          "placeholder": 0,
+          "deadAnchors": 0,
+          "external": 10,
+          "mailto": 8,
+          "selfOnly": 0,
+          "walks": 10000,
+          "walksHittingDeadOrPlaceholderLinkPct": 0,
+          "walksReachingDeployPct": 47.94,
+          "walksEndingOnDeadEndPageCount": 0
+        }
+      },
+      "seconds": 0.1
+    },
+    {
+      "name": "gateway-credential-missing",
+      "runs": 2000,
+      "checks": 6000,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "chatAnswered": 2000
+      },
+      "seconds": 2.3
+    }
+  ]
+}

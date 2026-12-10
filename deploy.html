@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Deploy Your Squad — Squadron</title>
-<meta name="description" content="Get your AI support agents live in 5 minutes. No credit card required.">
+<meta name="description" content="Request AI voice and chat support agents for your business. Plans from $99 per 30 days, prepaid by card or bank wire.">
 <style>
   :root { --navy: #0a0e1a; --navy2: #111827; --gold: #DEFF00; --gold2: #FFD700; --white: #fff; --mid: #8b9ab0; --card: #141c2e; --border: #1e2d45; --success: #22c55e; --radius: 12px; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -62,7 +62,9 @@
   .next-step-num { color:var(--gold); font-weight:800; font-size:12px; margin-bottom:8px; }
   .next-step-title { font-weight:700; font-size:15px; margin-bottom:4px; }
   .next-step-desc { color:var(--mid); font-size:13px; }
-  @media(max-width:540px) { nav { padding:16px 20px; } .form-card { padding:24px 20px; } .form-row { grid-template-columns:1fr; } .next-steps { grid-template-columns:1fr; } }
+  @media(max-width:540px) { .plan-toggle { flex-direction:column; } nav { padding:16px 20px; } .form-card { padding:24px 20px; } .form-row { grid-template-columns:1fr; } .next-steps { grid-template-columns:1fr; } }
+#acceptBox{background:#F4F7FD;border-radius:12px;padding:2px 18px 18px;margin-top:6px}
+#acceptBox label{font-size:15px !important}
 </style>
 <script src="/accept.js"></script>
 </head>
@@ -79,13 +81,13 @@
   </div>
 </div>
 <div class="deploy-hero">
-  <div class="deploy-badge">Agents live in under 5 minutes</div>
+  <div class="deploy-badge">Prepaid plans from $99 per 30 days</div>
   <h1>Launch Your<br><span>AI Support Squad</span></h1>
-  <p>Set up your voice and chat agents in minutes. No engineers needed. Your first 250 minutes are free.</p>
+  <p>Set up your voice and chat agents in minutes. No engineers needed. Plans are prepaid for 30 days and nothing renews automatically.</p>
 </div>
 <div id="formCard" class="form-card">
   <div class="plan-toggle">
-    <div class="plan-opt selected" onclick="selectPlan('scout',this)"><div class="plan-name">Scout</div><div class="plan-price">$99<span style="font-size:14px;font-weight:400;color:var(--mid)">/mo</span></div><div class="plan-detail">250 voice min · 3 agents</div><div class="plan-free-badge">FREE TRIAL</div></div>
+    <div class="plan-opt selected" onclick="selectPlan('scout',this)"><div class="plan-name">Scout</div><div class="plan-price">$99<span style="font-size:14px;font-weight:400;color:var(--mid)">/mo</span></div><div class="plan-detail">250 voice min · 3 agents</div></div>
     <div class="plan-opt" onclick="selectPlan('commander',this)"><div class="plan-name">Commander</div><div class="plan-price">$299<span style="font-size:14px;font-weight:400;color:var(--mid)">/mo</span></div><div class="plan-detail">1,000 min · API access</div></div>
     <div class="plan-opt" onclick="selectPlan('hq',this)"><div class="plan-name">HQ</div><div class="plan-price">$799<span style="font-size:14px;font-weight:400;color:var(--mid)">/mo</span></div><div class="plan-detail">Unlimited · White-label</div></div>
   </div>
@@ -101,23 +103,25 @@
       <div class="form-group"><label>Primary use case</label><select id="useCase"><option value="support" selected>Customer support</option><option value="sales">Sales & outreach</option><option value="scheduling">Scheduling</option><option value="other">Other</option></select></div>
     </div>
     <div id="acceptBox"></div>
-    <button type="submit" class="submit-btn" id="submitBtn">Deploy Free → No credit card needed</button>
+    <button type="submit" class="submit-btn" id="submitBtn">Request my squad →</button>
+    <p id="formNote" style="text-align:center;color:var(--mid);font-size:13px;margin-top:12px;">Submitting this form does not charge you. We email an invoice for your first 30-day period.</p>
+    <p id="formError" role="alert" style="display:none;text-align:center;color:#ff7b7b;font-size:14px;margin-top:12px;"></p>
   </form>
   <div class="proof-strip">
-    <div class="proof-item">⚡ Live in 5 minutes</div>
+    <div class="proof-item">📞 Voice, chat and SMS agents</div>
     <div class="proof-item">🔒 Encrypted in transit</div>
-    <div class="proof-item">💳 No card required</div>
-    <div class="proof-item">🔄 Cancel anytime</div>
+    <div class="proof-item">💳 Pay by card or bank wire</div>
+    <div class="proof-item">🔄 Nothing auto-renews</div>
   </div>
 </div>
 <div id="successCard" class="form-card success-state">
   <div class="success-icon">🚀</div>
-  <h2>Your squad is <span>deploying</span></h2>
-  <p id="successMsg">Check your inbox — we've sent your dashboard credentials and your dedicated phone number.</p>
-  <div class="success-code"><pre id="snippetCode">&lt;script src="https://squadron.tel/widget.js" data-key="sq_live_YOUR_KEY" data-agent="alex" data-color="#DEFF00"&gt;&lt;/script&gt;</pre><button class="copy-btn" onclick="copySnippet()">Copy snippet</button></div>
+  <h2>Request <span>received</span></h2>
+  <p id="successMsg">We will email you with next steps.</p>
+  
   <div class="next-steps">
-    <a href="mailto:info@squadron.tel?subject=Dashboard%20access" class="next-step-card"><div class="next-step-num">STEP 2</div><div class="next-step-title">Open your dashboard</div><div class="next-step-desc">Upload your knowledge base and configure your agents</div></a>
-    <a href="mailto:info@squadron.tel?subject=Setup%20docs" class="next-step-card"><div class="next-step-num">STEP 3</div><div class="next-step-title">Read the docs</div><div class="next-step-desc">Twilio setup, webhook config, API reference</div></a>
+    <a href="mailto:info@squadron.tel?subject=My%20knowledge%20base" class="next-step-card"><div class="next-step-num">NEXT</div><div class="next-step-title">Send your content</div><div class="next-step-desc">FAQs, PDFs or help-center links for your agents to learn from</div></a>
+    <a href="mailto:info@squadron.tel?subject=Phone%20setup" class="next-step-card"><div class="next-step-num">THEN</div><div class="next-step-title">Plan your phone line</div><div class="next-step-desc">Get a new number or forward the one you already have</div></a>
   </div>
 </div>
 <div style="height:80px;"></div>
@@ -129,11 +133,24 @@ async function handleDeploy(e) {
   e.preventDefault();
   if (!SQA.ok('d', { cert: true })) return;
   const btn = document.getElementById('submitBtn');
-  btn.textContent = 'Deploying your squad…'; btn.classList.add('loading'); btn.disabled = true;
-  const data = { ...SQA.flags('d'), firstName: document.getElementById('firstName').value, lastName: document.getElementById('lastName').value, email: document.getElementById('workEmail').value, company: document.getElementById('company').value, callVolume: document.getElementById('callVolume').value, useCase: document.getElementById('useCase').value, plan: selectedPlan, ts: new Date().toISOString() };
-  fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).catch(() => {});
-  await new Promise(r => setTimeout(r, 1800));
-  document.getElementById('successMsg').textContent = `We've sent your dashboard link and phone number to ${data.email}.`;
+  const errEl = document.getElementById('formError');
+  errEl.style.display = 'none';
+  const idle = 'Request my squad →';
+  btn.textContent = 'Sending…'; btn.classList.add('loading'); btn.disabled = true;
+  const val = id => document.getElementById(id).value;
+  const data = { ...SQA.flags('d'), firstName: val('firstName'), lastName: val('lastName'), email: val('workEmail'), company: val('company'), callVolume: val('callVolume'), useCase: val('useCase'), plan: selectedPlan, ts: new Date().toISOString() };
+  let result = null, failure = '';
+  try {
+    const r = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) result = j; else failure = (j && j.error) || 'Something went wrong. Please try again, or email info@squadron.tel.';
+  } catch (_) { failure = 'We could not reach the server. Check your connection and try again, or email info@squadron.tel.'; }
+  if (!result) {
+    errEl.textContent = failure; errEl.style.display = 'block';
+    btn.textContent = idle; btn.classList.remove('loading'); btn.disabled = !SQA.ok('d', { cert: true });
+    return;
+  }
+  document.getElementById('successMsg').textContent = result.message || ('We will email ' + data.email + ' with next steps.');
   document.getElementById('formCard').style.display = 'none';
   document.getElementById('successCard').style.display = 'block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
