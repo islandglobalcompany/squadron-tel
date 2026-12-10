@@ -1,4 +1,5 @@
 // /api/chat.js — Squadron live chat API
+import { findTenant, allTenantOrigins, answer } from './_tenants.js';
 const AGENT = { name: 'Alex', title: 'Squadron AI Support' };
 const KB = [
   { match: /price|cost|plan|how much|billing|invoice|pay|subscription/, reply: `Our plans start at **$99/month** (Scout — 250 voice minutes, 3 agents). Commander is **$299/month** with 1,000 minutes and API access. Command HQ is **$799/month** — unlimited everything. Need help picking the right plan?` },
@@ -19,11 +20,62 @@ const FALLBACK_REPLIES = [
   `Happy to help with that! To point you in the right direction, are you asking about setup, pricing, or something else?`
 ];
 let fallbackIdx = 0;
+// ---- Customer (tenant) chat: /widget.js talks to this with a publishable data-key. ----
+// Answers come only from the customer's own knowledge base (api/_tenants.js). If nothing
+// matches, the visitor is handed to a person; nothing is ever invented.
+const MAX_MESSAGE = 500;
+
+function cleanSession(id) {
+  return typeof id === 'string' && /^[a-z0-9]{6,64}$/i.test(id) ? id : Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+}
+
+function handleTenant(req, res, tenant) {
+  res.setHeader('Cache-Control', 'no-store');
+  const origin = req.headers && req.headers.origin;
+  if (origin) {
+    if (!tenant.origins.includes(origin)) return res.status(403).json({ error: 'This key is not allowed on this site.' });
+    res.setHeader('Access-Control-Allow-Origin', origin);
+  }
+  if (req.method === 'GET') {
+    return res.status(200).json({ name: tenant.name, agent: tenant.agent, greeting: tenant.greeting, suggestions: tenant.suggestions, handoff: tenant.handoff });
+  }
+  const { message, sessionId } = req.body || {};
+  if (typeof message !== 'string' || !message.trim()) return res.status(400).json({ error: 'message required' });
+  if (message.length > MAX_MESSAGE) return res.status(400).json({ error: `Please keep messages under ${MAX_MESSAGE} characters.` });
+  const sid = cleanSession(sessionId);
+  const hit = answer(tenant, message);
+  if (!hit) {
+    // Kept short so the team can see what visitors ask that the knowledge base misses.
+    console.log('[UNANSWERED]', JSON.stringify({ tenant: tenant.id, q: message.trim().slice(0, 200) }));
+    return res.status(200).json({ reply: tenant.fallback, sessionId: sid, agent: tenant.agent, answered: false });
+  }
+  return res.status(200).json({ reply: hit.reply, sessionId: sid, agent: tenant.agent, answered: true, topic: hit.id });
+}
+
 export default function handler(req, res) {
+  const reqOrigin = req.headers && req.headers.origin;
+  if (req.method === 'OPTIONS') {
+    // A preflight carries no key, so allow any origin a tenant uses and fall back to the open default.
+    res.setHeader('Access-Control-Allow-Origin', reqOrigin && allTenantOrigins().has(reqOrigin) ? reqOrigin : '*');
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    return res.status(200).end();
+  }
+  const key = req.method === 'GET' ? (req.query && req.query.key) : req.body && req.body.key;
+  if (key !== undefined && key !== null && key !== '') {
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    const tenant = findTenant(key);
+    if (!tenant) return res.status(401).json({ error: 'Unknown key.' });
+    if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+    return handleTenant(req, res, tenant);
+  }
+  // ---- Squadron's own site chat (unchanged) ----
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const { message, sessionId } = req.body || {};
   if (!message) return res.status(400).json({ error: 'message required' });
