@@ -189,6 +189,7 @@ async function loadTree(root) {
   const sg = await imp('api/signup.js');
   T.resetSignup = sg.resetSignupState || (() => {});
   T.rate = await imp('lib/rate.js');
+  T.resetBlocked = (await imp('lib/gateway.js')).resetBlocked || (() => {});
   return T;
 }
 
@@ -202,11 +203,11 @@ async function runTree(label, root, { browser, runs, config, reuse }) {
 
   // ---- email/name validity from Chrome, for every string the personas can type
   let table;
-  const pool = { emails: new Set(), names: new Set() };
+  // Every email string a persona can type (the whole space, not a sample), so Chrome decides each one.
+  const pool = { emails: new Set(), names: new Set([' ', '']) };
   if (reuse) table = reuse.table; else {
-    const r = makeRng(SEED ^ 0x51);
-    for (let i = 0; i < 6000; i++) { const g = genInputs(r, i); pool.emails.add(g.email); pool.names.add(g.first); pool.names.add(g.last); pool.names.add(g.company); }
-    pool.names.add(' ');
+    for (const f of FIRST) for (const l of [...LAST, 'x']) for (const d of DOMAINS) for (const [, , make] of EMAIL_CATS) pool.emails.add(make(null, f, l, d));
+    for (const n of [...FIRST, ...LAST]) pool.names.add(n);
   }
   if (!reuse) {
     const vp = await newPage(browser, 'desktop');
@@ -240,6 +241,8 @@ async function runTree(label, root, { browser, runs, config, reuse }) {
   };
   if (config === 'sink' || config === 'flaky') process.env.SIGNUP_WEBHOOK_URL = SINK_URL; else delete process.env.SIGNUP_WEBHOOK_URL;
   delete process.env.RESEND_API_KEY;
+  // Claude on, inventing promises: must run before the simulation, which switches Claude off (credit-blocked) like production.
+  const guard = reuse ? reuse.guard : await hallucinationGuard(T, ledger, gwEnv.gw);
   gwEnv.gw.claude = { kind: 'credit' };
   T.resetSignup(); T.rate.resetRate();
 
@@ -366,6 +369,7 @@ async function runTree(label, root, { browser, runs, config, reuse }) {
     // ------ fill the form: Chrome's own validation first, then the real server
     let first = inp.first, last = inp.last, email = inp.email, company = inp.company;
     const nm = (s) => table.name[s] || { valid: !!String(s).length, missing: !String(s).length, value: s };
+    if (!table.email[email]) bump(S, 'tableMisses');
     const em = table.email[email] || { valid: true, value: email.trim() };
     let abandoned = null;
     if (D.required && D.required.lastName && !String(last).trim()) {
@@ -439,7 +443,6 @@ async function runTree(label, root, { browser, runs, config, reuse }) {
 
   // ---- Alex sweep: random visitor questions through the real chat and phone handlers, judged by the ledger
   const sweep = reuse ? reuse.sweep : await alexSweep(T, ledger, Math.min(runs, 100000), gwEnv.gw);
-  const guard = reuse ? reuse.guard : await hallucinationGuard(T, ledger, gwEnv.gw);
   const signupMsgs = reuse ? reuse.signupMsgs : await signupMessages(T, ledger, M);
   say(`[${label}] done in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
   return { label, root, config, runs, model: M, table, ledger: { surfaces: ledger.surfaces, ev: ledger.ev, claimed: Object.fromEntries(Object.entries(ledger.claimed).map(([k, v]) => [k, v.length])), disclosed: Object.fromEntries(Object.entries(ledger.disclosed).map(([k, v]) => [k, v.length])) }, S, sweep, guard, signupMsgs, sample };
@@ -524,12 +527,14 @@ const HALLUCINATIONS = [
   'Calls transfer seamlessly to a live human agent, 24/7.',
 ];
 async function hallucinationGuard(T, ledger, gw) {
-  const r = { tried: 0, leakedChat: 0, leakedPhone: 0 };
+  const r = { tried: 0, leakedChat: 0, leakedPhone: 0, reachedClaude: 0 };
+  T.resetBlocked(); T.rate.resetRate();
   for (const text of HALLUCINATIONS) {
     for (let k = 0; k < 20; k++) {
       gw.claude = { kind: 'ok', text };
       r.tried++;
       const c = await callHandler(T.chat, { method: 'POST', url: '/api/chat', headers: { 'x-forwarded-for': `198.18.${k}.${HALLUCINATIONS.indexOf(text)}` }, body: { message: 'tell me about squadron' } });
+      if (c.json && c.json.engine && !['kb', 'static'].includes(c.json.engine)) r.reachedClaude++;
       if (brokenPromises(judge((c.json && c.json.reply) || ''), ledger.ev).length) r.leakedChat++;
       gw.claude = { kind: 'ok', text };
       const g = await callHandler(T.gather, { method: 'POST', url: '/api/gather?n=0', headers: { 'x-forwarded-for': `198.18.${k}.${HALLUCINATIONS.indexOf(text)}` }, body: { CallSid: `CAh${k}${HALLUCINATIONS.indexOf(text)}`, SpeechResult: 'tell me about squadron', Confidence: '0.9' }, query: { n: '0' } });
@@ -537,6 +542,7 @@ async function hallucinationGuard(T, ledger, gw) {
     }
   }
   gw.claude = { kind: 'credit' };
+  T.resetBlocked();
   return r;
 }
 
@@ -566,7 +572,7 @@ async function chromeSample(root, browser, M, table, n) {
   const tree = await serveTree(root);
   const rng = makeRng(SEED ^ 0xc4);
   const profs = ['desktop', 'iphone', 'pixel', 'small'];
-  let agree = 0, total = 0, shownOk = 0, shownTotal = 0;
+  let agree = 0, total = 0, shownOk = 0, shownTotal = 0, sampleMiss = 0;
   const mism = [];
   const classes = {};
   const D = M.deploy || {};
@@ -575,6 +581,7 @@ async function chromeSample(root, browser, M, table, n) {
     const prof = profs[i % profs.length];
     const plan = rng.pick(['scout', 'commander', 'hq']);
     const nm = (s) => table.name[s] || { missing: !String(s).length, valid: !!String(s).length };
+    if (!table.email[g.email]) sampleMiss++;
     const em = table.email[g.email] || { valid: true };
     let predicted = 'request';
     if (D.required && D.required.firstName && nm(g.first).missing) predicted = 'block:firstName';
@@ -610,7 +617,7 @@ async function chromeSample(root, browser, M, table, n) {
   }
   await tree.close();
   function bump(o, k) { o[k] = (o[k] || 0) + 1; }
-  return { journeys: total, clientOutcomeAgreement: pct(agree, total), screenMatchesServer: pct(shownOk, shownTotal), classes, mismatches: mism };
+  return { journeys: total, tableMisses: sampleMiss, clientOutcomeAgreement: pct(agree, total), screenMatchesServer: pct(shownOk, shownTotal), classes, mismatches: mism };
 }
 
 // ------------------------------------------------------------------ report
@@ -660,7 +667,7 @@ function report(results) {
   md += `| Alex asked about a feature it lacks: did not say either way | ${B1 ? `${pct(B1.sweep.chat.silentOnNeed, B1.sweep.chat.needAsks)}%` : 'n/a'} | ${pct(A1.sweep.chat.silentOnNeed, A1.sweep.chat.needAsks)}% |\n`;
   md += `| phone replies (${fmt(A1.sweep.phone.n)} calls, real handler) | ${B1 ? `${fmt(B1.sweep.phone.brokenReplies)} broken` : 'n/a'} | ${fmt(A1.sweep.phone.brokenReplies)} broken |\n`;
   md += `| phone greeting | ${B1 ? B1.sweep.phone.greetingBroken : 'n/a'} broken | ${A1.sweep.phone.greetingBroken} broken |\n`;
-  md += `| invented replies (Claude on, ${A1.guard.tried} scripted false promises) that reached the visitor, chat / phone | ${B1 ? `${B1.guard.leakedChat} / ${B1.guard.leakedPhone}` : 'n/a'} | ${A1.guard.leakedChat} / ${A1.guard.leakedPhone} |\n\n`;
+  md += `| invented replies (Claude on, ${A1.guard.tried} scripted false promises; Claude reached ${A1.guard.reachedClaude} times) that reached the visitor, chat / phone | ${B1 ? `${B1.guard.leakedChat} / ${B1.guard.leakedPhone}` : 'n/a'} | ${A1.guard.leakedChat} / ${A1.guard.leakedPhone} |\n\n`;
   md += `Examples still flagged AFTER:\n${[...A1.ledger.surfaces['index.html'].examples, ...A1.ledger.surfaces['deploy.html'].examples, ...A1.sweep.chat.examples, ...A1.sweep.phone.examples].map((e) => `- ${e}`).join('\n') || '- none on the homepage, deploy page, Alex or the phone line'}\n\n`;
   md += `Legal pages (not part of a visitor journey, shown for completeness): ${A1.ledger.surfaces['terms+privacy (legal boilerplate)'].examples.slice(0, 5).map((e) => `\n- ${e}`).join('')}\n\n`;
   md += `## What visitors learned about the thing they came for (after reading the page and, if they asked, Alex)\n\n| need | BEFORE promised falsely / said no / silent | AFTER promised falsely / said no / silent |\n|---|---|---|\n`;
@@ -688,6 +695,7 @@ function report(results) {
   md += `Valid entries rejected by the server (false rejects): BEFORE ${B1 ? fmt(B1.S.signups.falseReject) : 'n/a'}, AFTER ${fmt(A1.S.signups.falseReject)}. Duplicate submissions absorbed: AFTER ${fmt(A1.S.signups.duplicate)}.\n\n`;
   md += `## Real-browser cross-check\n\n`;
   for (const R of [B1, A1].filter(Boolean)) md += `- ${R.label}: ${R.sample ? `${R.sample.journeys} journeys driven through the real page; Chrome and the simulation agreed on whether a request was sent in ${R.sample.clientOutcomeAgreement}% of them; the success or error screen matched the server's answer in ${R.sample.screenMatchesServer}%${R.sample.mismatches.length ? `; first mismatches: ${JSON.stringify(R.sample.mismatches.slice(0, 3))}` : ''}` : 'not run'}.\n`;
+  md += `\nEmail strings typed by simulated visitors that Chrome had not classified: BEFORE ${B1 ? fmt(B1.S.tableMisses || 0) : 'n/a'}, AFTER ${fmt(A1.S.tableMisses || 0)} (must be 0).\n`;
   md += `\n## Assumptions (human behaviour, not measured)\n\n| assumption | value |\n|---|---|\n` + Object.entries(A).map(([k, v]) => `| ${k} | ${typeof v === 'object' ? JSON.stringify(v) : v} |`).join('\n') + `\n\nPersonas and device mix: ${Object.entries(PERSONAS).map(([n, p]) => `${n} ${Math.round(p.w * 1000) / 10}%`).join(', ')}; devices ${DEVICES.map(([d, w]) => `${d} ${w * 100}%`).join(', ')}.\n`;
   return md;
 }
@@ -701,8 +709,7 @@ const live = {};
 try {
   if (BEFORE) { say(`BEFORE tree: ${BEFORE}`); results.before = await runTree('before', BEFORE, { browser, runs: RUNS, config: 'live' }); }
   live.live = results.after = await runTree('after', AFTER, { browser, runs: RUNS, config: 'live' });
-  const savedChrome = process.env.OB_CHROME;
-  for (const cfg of ['sink', 'flaky']) { live[cfg] = await runTree('after-' + cfg, AFTER, { browser, runs: RUNS, config: cfg }); }
+  for (const cfg of ['sink', 'flaky']) { live[cfg] = await runTree('after-' + cfg, AFTER, { browser, runs: RUNS, config: cfg, reuse: results.after }); }
   results.afterByConfig = live;
 } finally { console.log = realLog; q.restore(); await browser.close(); }
 

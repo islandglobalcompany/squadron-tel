@@ -60,6 +60,24 @@ export function segments(text) {
   return out;
 }
 
+// ---- negation: is THIS mention negated? (a whole-segment test let "a 14-day free trial and no card"
+// pass as a denial). A mention is negated when a negation word sits within five words before it,
+// when "isn't / not" follows within five words ("SMS isn't offered"), or when the segment opened a
+// negative list before it ("Not offered: X, Y, or Z", "There is no A, B or C", "doesn't offer X, Y").
+const NEG_BEFORE = /\b(no|not|never|without|cannot|nor|none|non|nothing|neither)\b|n['\u2019]t\b|\bnon[- ]/i;
+const NEG_AFTER = /\bnot\b|n['\u2019]t\b|\bnever\b/i;
+const NEG_LEADIN = /\b(not (offered|included|available|provided|supported)|(does|do|did|will|can) not (offer|have|include|provide|promise|guarantee|support)|(doesn|don|didn|won|can)['\u2019]t (offer|have|include|provide|promise|guarantee|support|share)|there (is|are) no|we (have|has) no|none of|haven['\u2019]t|hasn['\u2019]t|isn['\u2019]t offered|no [a-z-]+(, no [a-z -]+)+)\b/i;
+const rxCache = new Map();
+const globalRx = (cap) => { let r = rxCache.get(cap); if (!r) { r = new RegExp(CAPS[cap].source, 'gi'); rxCache.set(cap, r); } r.lastIndex = 0; return r; };
+function negated(seg, idx, len) {
+  const before = seg.slice(0, idx), after = seg.slice(idx + len);
+  const lead = before.search(NEG_LEADIN);
+  if (lead >= 0) return true;
+  if (NEG_BEFORE.test(before.split(/\s+/).slice(-6).join(' '))) return true;
+  if (NEG_AFTER.test(after.split(/\s+/).slice(0, 5).join(' '))) return true;
+  return false;
+}
+
 // Judge text. Returns { promises: [{cap, seg}], disclosures: [{cap, seg}] }.
 // Questions ("Do you integrate with Salesforce?") are not statements and are skipped.
 export function judge(text, { lines = null } = {}) {
@@ -67,9 +85,12 @@ export function judge(text, { lines = null } = {}) {
   const promises = [], disclosures = [];
   for (const seg of segs) {
     if (/\?\s*$/.test(seg) || /^(is there|are there|do you|does it|can you|how do|what|which|why|when|where)\b/i.test(seg)) continue;
-    for (const [cap, re] of Object.entries(CAPS)) {
-      if (!re.test(seg)) continue;
-      (NEGATION.test(seg) ? disclosures : promises).push({ cap, seg: seg.slice(0, 200) });
+    for (const cap of Object.keys(CAPS)) {
+      const rx = globalRx(cap);
+      let m, any = false, neg = false;
+      while ((m = rx.exec(seg))) { any = true; if (negated(seg, m.index, m[0].length)) neg = true; else { neg = false; break; } if (m[0].length === 0) rx.lastIndex++; }
+      if (!any) continue;
+      (neg ? disclosures : promises).push({ cap, seg: seg.slice(0, 200) });
     }
   }
   return { promises, disclosures };

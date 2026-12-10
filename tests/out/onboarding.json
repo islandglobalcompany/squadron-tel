@@ -1,7 +1,7 @@
 {
- "finishedAt": "2026-12-10T11:41:29.870Z",
+ "finishedAt": "2026-12-10T12:08:00.504Z",
  "seed": 20261210,
- "runs": 4000,
+ "runs": 3000,
  "assumptions": {
   "P_NOTICE_CLAIM": 0.85,
   "P_NOTICE_DENIAL": 0.6,
@@ -36,267 +36,265 @@
  },
  "before": {
   "label": "before",
-  "runs": 4000,
+  "runs": 3000,
   "kpis": {
-   "journeys": 4000,
-   "buyers": 3593,
-   "visible": 161,
-   "clean": 52,
-   "misledLeads": 109,
+   "journeys": 3000,
+   "buyers": 2681,
+   "visible": 112,
+   "clean": 48,
+   "misledLeads": 64,
    "wrongPlan": 0,
-   "ghosted": 1176,
-   "informed": 165,
-   "unresolved": 223,
-   "noIntent": 1540,
-   "uxAbandon": 328,
-   "sawFalsePromise": 2114
+   "ghosted": 894,
+   "informed": 129,
+   "unresolved": 187,
+   "noIntent": 1165,
+   "uxAbandon": 194,
+   "sawFalsePromise": 1598
   },
   "outcomes": {
-   "lead_ghosted": 1176,
-   "lead_visible_clean": 52,
-   "browse_only": 252,
-   "abandon_ux": 328,
-   "no_intent": 1540,
-   "unresolved_bounce": 223,
-   "lead_visible_misled": 109,
-   "informed_bounce": 165,
-   "bot": 155
+   "lead_ghosted": 894,
+   "lead_visible_clean": 48,
+   "browse_only": 188,
+   "abandon_ux": 194,
+   "no_intent": 1165,
+   "unresolved_bounce": 187,
+   "informed_bounce": 129,
+   "bot": 131,
+   "lead_visible_misled": 64
   },
   "abandon": {
-   "disabled_submit_not_understood": 127,
-   "last_name_required": 14,
-   "mailto_not_sent": 142,
+   "disabled_submit_not_understood": 81,
+   "mailto_not_sent": 84,
    "plan_unreachable_by_keyboard": 4,
-   "browser_email_rejected": 9,
-   "server_false_reject": 21,
+   "server_false_reject": 5,
+   "last_name_required": 11,
+   "browser_email_rejected": 7,
    "network": 1,
-   "server_error_not_fixed": 10
+   "server_error_not_fixed": 1
   },
   "flags": {
-   "hq_mailto_cta": 303,
-   "saw_false_promise_of_need": 2114,
-   "stuck_on_disabled_submit": 261,
-   "form_opened_on_wrong_plan": 711,
-   "submitted_on_wrong_plan": 394,
-   "last_name_required_for_mononym": 30,
-   "valid_input_rejected_by_server": 30,
-   "network_failed_first_try": 11,
-   "browser_rejected_email": 80,
-   "typo_fixed_after_browser_message": 48
+   "hq_mailto_cta": 196,
+   "saw_false_promise_of_need": 1598,
+   "stuck_on_disabled_submit": 174,
+   "form_opened_on_wrong_plan": 548,
+   "submitted_on_wrong_plan": 315,
+   "browser_rejected_email": 97,
+   "typo_fixed_after_browser_message": 64,
+   "last_name_required_for_mononym": 17,
+   "valid_input_rejected_by_server": 9,
+   "network_failed_first_try": 8
   },
   "signups": {
-   "sent": 1253,
-   "ok": 1176,
+   "sent": 911,
+   "ok": 894,
    "rejected": {
-    "bad_email": 77
+    "bad_email": 17
    },
    "delivered": 0,
-   "undelivered": 1176,
+   "undelivered": 894,
    "duplicate": 0,
    "spam": 0,
-   "falseReject": 30,
+   "falseReject": 9,
    "brokenMsg": 0,
-   "botRequests": 578
+   "botRequests": 487
   },
   "alex": {
-   "asks": 767,
-   "replies": 767,
-   "broken": 203,
-   "claimed": 107,
-   "denied": 220,
-   "silent": 216,
+   "asks": 611,
+   "replies": 611,
+   "broken": 167,
+   "claimed": 77,
+   "denied": 185,
+   "silent": 171,
    "byEngine": {
-    "kb": 761,
-    "static": 6
+    "kb": 600,
+    "static": 11
    },
    "claimedExamples": [
     "is there a zapier integration -> crm",
-    "can I get a webhook when a call ends -> webhooks",
     "Do you have a CRM integration? -> crm",
-    "api access on the Scout plan? -> public_api",
+    "integrations with intercom? -> crm",
     "Do you integrate with Salesforce? -> crm",
-    "Do you have an API? -> public_api"
+    "webhook events? -> webhooks",
+    "Do you have a CRM integration? -> crm"
    ]
   },
   "byPersona": {
    "ready_buyer": {
-    "visitors": 986,
+    "visitors": 682,
     "outcomes": {
-     "lead_ghosted": 429,
-     "lead_visible_clean": 44,
-     "no_intent": 398,
-     "abandon_ux": 115
+     "lead_ghosted": 328,
+     "lead_visible_clean": 41,
+     "no_intent": 259,
+     "abandon_ux": 54
     }
    },
    "tire_kicker": {
-    "visitors": 252,
+    "visitors": 188,
     "outcomes": {
-     "browse_only": 252
+     "browse_only": 188
     }
    },
    "comparer": {
-    "visitors": 584,
+    "visitors": 444,
     "outcomes": {
-     "abandon_ux": 48,
-     "lead_ghosted": 226,
-     "no_intent": 269,
-     "lead_visible_misled": 13,
-     "unresolved_bounce": 28
+     "abandon_ux": 36,
+     "lead_ghosted": 159,
+     "no_intent": 211,
+     "unresolved_bounce": 29,
+     "lead_visible_misled": 9
     }
    },
    "analytics_buyer": {
-    "visitors": 226,
+    "visitors": 202,
     "outcomes": {
-     "no_intent": 105,
-     "lead_ghosted": 62,
-     "unresolved_bounce": 26,
-     "lead_visible_misled": 16,
-     "abandon_ux": 17
+     "no_intent": 93,
+     "lead_ghosted": 63,
+     "lead_visible_misled": 12,
+     "unresolved_bounce": 21,
+     "abandon_ux": 13
     }
    },
    "trial_seeker": {
-    "visitors": 343,
+    "visitors": 284,
     "outcomes": {
-     "unresolved_bounce": 87,
-     "lead_ghosted": 61,
-     "no_intent": 101,
+     "unresolved_bounce": 59,
+     "lead_ghosted": 49,
      "informed_bounce": 74,
-     "abandon_ux": 17,
+     "no_intent": 87,
+     "abandon_ux": 12,
      "lead_visible_clean": 3
     }
    },
    "skeptic": {
-    "visitors": 214,
+    "visitors": 183,
     "outcomes": {
-     "no_intent": 133,
-     "lead_visible_misled": 7,
-     "lead_ghosted": 50,
-     "unresolved_bounce": 9,
+     "no_intent": 102,
+     "lead_ghosted": 52,
+     "unresolved_bounce": 11,
+     "lead_visible_misled": 3,
      "abandon_ux": 15
     }
    },
    "sms_buyer": {
-    "visitors": 179,
+    "visitors": 129,
     "outcomes": {
-     "no_intent": 89,
-     "lead_ghosted": 67,
-     "abandon_ux": 14,
-     "lead_visible_misled": 5,
-     "unresolved_bounce": 3,
-     "lead_visible_clean": 1
-    }
-   },
-   "developer": {
-    "visitors": 333,
-    "outcomes": {
-     "no_intent": 153,
-     "abandon_ux": 38,
-     "lead_ghosted": 98,
-     "lead_visible_misled": 26,
-     "unresolved_bounce": 17,
-     "lead_visible_clean": 1
-    }
-   },
-   "speed_seeker": {
-    "visitors": 304,
-    "outcomes": {
-     "abandon_ux": 34,
-     "lead_ghosted": 106,
-     "lead_visible_misled": 12,
-     "no_intent": 136,
-     "informed_bounce": 13,
-     "unresolved_bounce": 3
-    }
-   },
-   "enterprise": {
-    "visitors": 253,
-    "outcomes": {
-     "informed_bounce": 78,
-     "no_intent": 79,
-     "abandon_ux": 17,
-     "unresolved_bounce": 40,
-     "lead_ghosted": 10,
-     "lead_visible_misled": 26,
+     "no_intent": 62,
+     "unresolved_bounce": 8,
+     "abandon_ux": 7,
+     "lead_ghosted": 45,
+     "lead_visible_misled": 4,
      "lead_visible_clean": 3
     }
    },
-   "handoff_buyer": {
-    "visitors": 171,
+   "developer": {
+    "visitors": 212,
     "outcomes": {
-     "lead_ghosted": 67,
-     "unresolved_bounce": 10,
-     "no_intent": 77,
-     "lead_visible_misled": 4,
-     "abandon_ux": 13
+     "no_intent": 108,
+     "lead_ghosted": 57,
+     "lead_visible_misled": 9,
+     "unresolved_bounce": 18,
+     "abandon_ux": 20
+    }
+   },
+   "speed_seeker": {
+    "visitors": 238,
+    "outcomes": {
+     "no_intent": 122,
+     "lead_ghosted": 80,
+     "abandon_ux": 19,
+     "unresolved_bounce": 9,
+     "lead_visible_misled": 7,
+     "lead_visible_clean": 1
     }
    },
    "bot_naive": {
-    "visitors": 104,
+    "visitors": 84,
     "outcomes": {
-     "bot": 104
+     "bot": 84
+    }
+   },
+   "handoff_buyer": {
+    "visitors": 132,
+    "outcomes": {
+     "lead_visible_misled": 6,
+     "no_intent": 66,
+     "lead_ghosted": 50,
+     "unresolved_bounce": 7,
+     "abandon_ux": 3
+    }
+   },
+   "enterprise": {
+    "visitors": 175,
+    "outcomes": {
+     "informed_bounce": 55,
+     "unresolved_bounce": 25,
+     "no_intent": 55,
+     "abandon_ux": 15,
+     "lead_visible_misled": 14,
+     "lead_ghosted": 11
     }
    },
    "bot_smart": {
-    "visitors": 51,
+    "visitors": 47,
     "outcomes": {
-     "bot": 51
+     "bot": 47
     }
    }
   },
   "byDevice": {
    "desktop": {
-    "visitors": 2085,
+    "visitors": 1588,
     "outcomes": {
-     "lead_ghosted": 615,
+     "lead_ghosted": 446,
      "lead_visible_clean": 30,
-     "browse_only": 137,
-     "abandon_ux": 164,
-     "no_intent": 798,
-     "informed_bounce": 92,
-     "unresolved_bounce": 115,
-     "lead_visible_misled": 61,
-     "bot": 73
+     "browse_only": 103,
+     "abandon_ux": 91,
+     "no_intent": 639,
+     "bot": 81,
+     "unresolved_bounce": 96,
+     "lead_visible_misled": 38,
+     "informed_bounce": 64
     }
    },
    "iphone": {
-    "visitors": 1019,
+    "visitors": 755,
     "outcomes": {
-     "no_intent": 391,
-     "lead_ghosted": 301,
-     "unresolved_bounce": 58,
-     "lead_visible_misled": 26,
-     "abandon_ux": 88,
-     "bot": 48,
-     "browse_only": 59,
-     "informed_bounce": 39,
-     "lead_visible_clean": 9
+     "no_intent": 267,
+     "lead_ghosted": 248,
+     "informed_bounce": 33,
+     "browse_only": 48,
+     "unresolved_bounce": 50,
+     "abandon_ux": 54,
+     "bot": 31,
+     "lead_visible_misled": 16,
+     "lead_visible_clean": 8
     }
    },
    "pixel": {
-    "visitors": 607,
+    "visitors": 454,
     "outcomes": {
-     "unresolved_bounce": 30,
-     "no_intent": 228,
-     "lead_visible_misled": 17,
-     "abandon_ux": 55,
-     "bot": 27,
-     "lead_ghosted": 177,
-     "lead_visible_clean": 11,
-     "informed_bounce": 20,
-     "browse_only": 42
+     "unresolved_bounce": 24,
+     "no_intent": 182,
+     "lead_ghosted": 133,
+     "bot": 16,
+     "informed_bounce": 21,
+     "lead_visible_clean": 8,
+     "abandon_ux": 36,
+     "browse_only": 27,
+     "lead_visible_misled": 7
     }
    },
    "small": {
-    "visitors": 289,
+    "visitors": 203,
     "outcomes": {
-     "lead_ghosted": 83,
-     "no_intent": 123,
-     "abandon_ux": 21,
-     "unresolved_bounce": 20,
-     "lead_visible_misled": 5,
-     "browse_only": 14,
-     "bot": 7,
-     "informed_bounce": 14,
+     "no_intent": 77,
+     "browse_only": 10,
+     "informed_bounce": 11,
+     "lead_ghosted": 67,
+     "abandon_ux": 13,
+     "unresolved_bounce": 17,
+     "lead_visible_misled": 3,
+     "bot": 3,
      "lead_visible_clean": 2
     }
    }
@@ -304,9 +302,9 @@
   "ledger": {
    "surfaces": {
     "index.html": {
-     "promises": 45,
-     "broken": 45,
-     "disclosures": 1,
+     "promises": 46,
+     "broken": 46,
+     "disclosures": 0,
      "examples": [
       "instant_setup: Squadron — AI Support Agents, Deployed in Minutes",
       "instant_setup: in minutes.",
@@ -328,7 +326,7 @@
      ]
     },
     "terms+privacy (legal boilerplate)": {
-     "broken": 16,
+     "broken": 20,
      "examples": [
       "terms.html public_api: They govern your access to and use of Squadron, including squadron.tel, every subdomain, e",
       "terms.html sms: You consent to receive electronic communications from us (including email, in-app messages",
@@ -367,7 +365,7 @@
     ]
    },
    "claimed": {
-    "instant_setup": 8,
+    "instant_setup": 9,
     "human_24_7": 3,
     "sms": 2,
     "social_proof": 1,
@@ -384,21 +382,20 @@
     "fake_host": 2
    },
    "disclosed": {
-    "instant_setup": 1,
     "self_billing": 1
    }
   },
   "sweep": {
    "chat": {
-    "n": 4000,
-    "brokenReplies": 1105,
+    "n": 3000,
+    "brokenReplies": 788,
     "broken": {
-     "public_api": 824,
-     "white_label": 365,
-     "human_transfer": 171,
-     "crm": 359,
-     "webhooks": 287,
-     "human_24_7": 38
+     "public_api": 618,
+     "white_label": 274,
+     "human_transfer": 79,
+     "crm": 277,
+     "webhooks": 216,
+     "human_24_7": 30
     },
     "examples": [
      "Q: whats the overage price → public_api: **Scout** is $99/month (250 voice minutes, up to 3 agents). **Commander** is $299/month (1",
@@ -408,21 +405,21 @@
      "Q: do I get a phone number → public_api: You get a provisioned number, or you can forward your existing line, and outbound calling ",
      "Q: what is the price for 3000 minutes → public_api: **Scout** is $99/month (250 voice minutes, up to 3 agents). **Commander** is $299/month (1"
     ],
-    "answeredNeed": 340,
-    "needAsks": 2398,
-    "silentOnNeed": 1716,
+    "answeredNeed": 251,
+    "needAsks": 1770,
+    "silentOnNeed": 1261,
     "byIntent": {}
    },
    "phone": {
-    "n": 4000,
-    "brokenReplies": 765,
+    "n": 3000,
+    "brokenReplies": 501,
     "examples": [
-     "Q: what is the price for 3000 minutes → public_api: Commander is two ninety-nine with a thousand minutes and API access.",
-     "Q: webhook events? → crm: Squadron connects to Salesforce, HubSpot, Zendesk, Intercom and Zapier.",
+     "Q: is support available 24/7 → human_24_7: The AI agents answer around the clock.",
      "Q: what is the difference between plans → public_api: Commander is two ninety-nine with a thousand minutes and API access.",
-     "Q: how much is scout → public_api: Commander is two ninety-nine with a thousand minutes and API access.",
      "Q: what is the difference between plans → public_api: Commander is two ninety-nine with a thousand minutes and API access.",
-     "Q: do you support webhooks → crm: Squadron connects to Salesforce, HubSpot, Zendesk, Intercom and Zapier."
+     "Q: is there a REST API → crm: Squadron connects to Salesforce, HubSpot, Zendesk, Intercom and Zapier.",
+     "Q: can it work with zendesk → crm: Squadron connects to Salesforce, HubSpot, Zendesk, Intercom and Zapier.",
+     "Q: integrations with intercom? → crm: Squadron connects to Salesforce, HubSpot, Zendesk, Intercom and Zapier."
     ],
     "greetingBroken": 0,
     "greeting": "Hi, this is Alex, an AI agent at Squadron support. This call may be recorded. How can I help you today?"
@@ -431,7 +428,8 @@
   "guard": {
    "tried": 200,
    "leakedChat": 200,
-   "leakedPhone": 200
+   "leakedPhone": 200,
+   "reachedClaude": 200
   },
   "signupMsgs": {
    "no_sink": {
@@ -450,17 +448,7 @@
     "brokenPromises": 0
    }
   },
-  "sample": {
-   "journeys": 24,
-   "clientOutcomeAgreement": 100,
-   "screenMatchesServer": 100,
-   "classes": {
-    "request": 21,
-    "block:workEmail": 1,
-    "block:lastName": 2
-   },
-   "mismatches": []
-  },
+  "sample": null,
   "model": {
    "root": "/tmp/sq-before",
    "probes": {
@@ -741,244 +729,241 @@
  },
  "after": {
   "label": "after",
-  "runs": 4000,
+  "runs": 3000,
   "kpis": {
-   "journeys": 4000,
-   "buyers": 3578,
-   "visible": 450,
-   "clean": 450,
+   "journeys": 3000,
+   "buyers": 2680,
+   "visible": 332,
+   "clean": 332,
    "misledLeads": 0,
    "wrongPlan": 0,
-   "ghosted": 478,
-   "informed": 1718,
-   "unresolved": 221,
-   "noIntent": 692,
-   "uxAbandon": 19,
+   "ghosted": 349,
+   "informed": 1299,
+   "unresolved": 170,
+   "noIntent": 513,
+   "uxAbandon": 17,
    "sawFalsePromise": 0
   },
   "outcomes": {
-   "lead_visible_clean": 450,
-   "lead_ghosted": 478,
-   "informed_bounce": 1718,
-   "no_intent": 692,
-   "unresolved_bounce": 221,
-   "browse_only": 250,
-   "abandon_ux": 19,
-   "bot": 172
+   "lead_visible_clean": 332,
+   "lead_ghosted": 349,
+   "informed_bounce": 1299,
+   "no_intent": 513,
+   "unresolved_bounce": 170,
+   "browse_only": 189,
+   "abandon_ux": 17,
+   "bot": 131
   },
   "abandon": {
-   "browser_email_rejected": 6,
-   "disabled_submit_not_understood": 12,
-   "server_error_not_fixed": 1
+   "browser_email_rejected": 8,
+   "disabled_submit_not_understood": 9
   },
   "flags": {
-   "browser_rejected_email": 85,
-   "typo_fixed_after_browser_message": 59,
-   "stuck_on_disabled_submit": 27,
-   "network_failed_first_try": 5
+   "browser_rejected_email": 88,
+   "typo_fixed_after_browser_message": 58,
+   "stuck_on_disabled_submit": 19,
+   "network_failed_first_try": 4
   },
   "signups": {
-   "sent": 943,
-   "ok": 928,
+   "sent": 689,
+   "ok": 681,
    "rejected": {
-    "bad_email": 15
+    "bad_email": 8
    },
    "delivered": 0,
-   "undelivered": 928,
+   "undelivered": 681,
    "duplicate": 0,
    "spam": 0,
    "falseReject": 0,
    "brokenMsg": 0,
-   "botRequests": 582,
-   "botHoneypotted": 366
+   "botRequests": 440,
+   "botHoneypotted": 286
   },
   "alex": {
-   "asks": 1258,
-   "replies": 1258,
+   "asks": 948,
+   "replies": 948,
    "broken": 0,
    "claimed": 0,
-   "denied": 904,
-   "silent": 113,
+   "denied": 683,
+   "silent": 81,
    "byEngine": {
-    "kb": 1252,
+    "kb": 942,
     "static": 6
    }
   },
   "byPersona": {
    "ready_buyer": {
-    "visitors": 978,
+    "visitors": 705,
     "outcomes": {
-     "lead_visible_clean": 300,
-     "lead_ghosted": 323,
-     "no_intent": 342,
-     "abandon_ux": 13
+     "lead_visible_clean": 211,
+     "lead_ghosted": 238,
+     "no_intent": 245,
+     "abandon_ux": 11
     }
    },
    "sms_buyer": {
-    "visitors": 150,
+    "visitors": 113,
     "outcomes": {
-     "lead_ghosted": 7,
-     "informed_bounce": 117,
-     "no_intent": 12,
-     "lead_visible_clean": 7,
+     "lead_ghosted": 4,
+     "informed_bounce": 91,
+     "no_intent": 7,
+     "lead_visible_clean": 6,
      "abandon_ux": 1,
-     "unresolved_bounce": 6
+     "unresolved_bounce": 4
     }
    },
    "speed_seeker": {
-    "visitors": 345,
+    "visitors": 251,
     "outcomes": {
-     "lead_visible_clean": 38,
-     "no_intent": 91,
-     "informed_bounce": 54,
-     "lead_ghosted": 55,
-     "unresolved_bounce": 105,
-     "abandon_ux": 2
+     "lead_visible_clean": 29,
+     "no_intent": 72,
+     "informed_bounce": 35,
+     "lead_ghosted": 33,
+     "unresolved_bounce": 79,
+     "abandon_ux": 3
     }
    },
    "enterprise": {
-    "visitors": 244,
+    "visitors": 175,
     "outcomes": {
-     "informed_bounce": 234,
-     "no_intent": 4,
-     "lead_visible_clean": 2,
+     "informed_bounce": 168,
      "unresolved_bounce": 2,
-     "lead_ghosted": 2
+     "no_intent": 2,
+     "lead_visible_clean": 3
     }
    },
    "analytics_buyer": {
-    "visitors": 215,
+    "visitors": 186,
     "outcomes": {
-     "informed_bounce": 191,
-     "lead_visible_clean": 5,
-     "unresolved_bounce": 8,
+     "informed_bounce": 164,
+     "lead_visible_clean": 4,
+     "unresolved_bounce": 7,
      "lead_ghosted": 3,
-     "no_intent": 7,
-     "abandon_ux": 1
+     "no_intent": 8
     }
    },
    "comparer": {
-    "visitors": 564,
+    "visitors": 418,
     "outcomes": {
-     "informed_bounce": 511,
-     "lead_visible_clean": 14,
-     "lead_ghosted": 11,
-     "unresolved_bounce": 8,
-     "no_intent": 19,
+     "informed_bounce": 375,
+     "lead_visible_clean": 12,
+     "lead_ghosted": 9,
+     "unresolved_bounce": 9,
+     "no_intent": 12,
      "abandon_ux": 1
     }
    },
    "skeptic": {
-    "visitors": 233,
+    "visitors": 186,
     "outcomes": {
-     "informed_bounce": 78,
-     "unresolved_bounce": 30,
-     "no_intent": 74,
-     "lead_visible_clean": 27,
-     "lead_ghosted": 24
+     "informed_bounce": 63,
+     "unresolved_bounce": 22,
+     "no_intent": 60,
+     "lead_visible_clean": 20,
+     "lead_ghosted": 21
     }
    },
    "trial_seeker": {
-    "visitors": 340,
+    "visitors": 263,
     "outcomes": {
-     "informed_bounce": 166,
-     "no_intent": 95,
-     "unresolved_bounce": 23,
-     "lead_ghosted": 27,
-     "lead_visible_clean": 29
+     "informed_bounce": 130,
+     "no_intent": 67,
+     "unresolved_bounce": 16,
+     "lead_ghosted": 22,
+     "lead_visible_clean": 28
     }
    },
    "tire_kicker": {
-    "visitors": 250,
+    "visitors": 189,
     "outcomes": {
-     "browse_only": 250
+     "browse_only": 189
     }
    },
    "developer": {
-    "visitors": 335,
+    "visitors": 248,
     "outcomes": {
-     "informed_bounce": 309,
-     "lead_visible_clean": 9,
+     "informed_bounce": 228,
+     "lead_visible_clean": 7,
      "lead_ghosted": 3,
-     "unresolved_bounce": 8,
-     "no_intent": 6
+     "unresolved_bounce": 5,
+     "no_intent": 5
     }
    },
    "bot_smart": {
-    "visitors": 62,
+    "visitors": 45,
     "outcomes": {
-     "bot": 62
+     "bot": 45
     }
    },
    "bot_naive": {
-    "visitors": 110,
+    "visitors": 86,
     "outcomes": {
-     "bot": 110
+     "bot": 86
     }
    },
    "handoff_buyer": {
-    "visitors": 174,
+    "visitors": 135,
     "outcomes": {
-     "lead_ghosted": 23,
-     "lead_visible_clean": 19,
-     "informed_bounce": 58,
-     "no_intent": 42,
-     "unresolved_bounce": 31,
+     "lead_ghosted": 16,
+     "lead_visible_clean": 12,
+     "informed_bounce": 45,
+     "no_intent": 35,
+     "unresolved_bounce": 26,
      "abandon_ux": 1
     }
    }
   },
   "byDevice": {
    "desktop": {
-    "visitors": 2062,
+    "visitors": 1562,
     "outcomes": {
-     "lead_visible_clean": 219,
-     "informed_bounce": 888,
-     "lead_ghosted": 264,
-     "unresolved_bounce": 112,
-     "browse_only": 127,
-     "no_intent": 347,
-     "bot": 93,
-     "abandon_ux": 12
+     "lead_visible_clean": 172,
+     "informed_bounce": 686,
+     "lead_ghosted": 202,
+     "unresolved_bounce": 86,
+     "browse_only": 91,
+     "no_intent": 248,
+     "bot": 66,
+     "abandon_ux": 11
     }
    },
    "iphone": {
-    "visitors": 1014,
+    "visitors": 753,
     "outcomes": {
-     "lead_ghosted": 109,
-     "lead_visible_clean": 120,
-     "informed_bounce": 435,
-     "no_intent": 184,
-     "browse_only": 56,
-     "abandon_ux": 5,
-     "unresolved_bounce": 57,
-     "bot": 48
+     "lead_ghosted": 78,
+     "lead_visible_clean": 86,
+     "informed_bounce": 310,
+     "no_intent": 151,
+     "browse_only": 46,
+     "abandon_ux": 3,
+     "unresolved_bounce": 40,
+     "bot": 39
     }
    },
    "small": {
-    "visitors": 315,
+    "visitors": 242,
     "outcomes": {
-     "lead_ghosted": 34,
-     "informed_bounce": 143,
-     "no_intent": 51,
-     "lead_visible_clean": 35,
-     "unresolved_bounce": 22,
-     "browse_only": 19,
+     "lead_ghosted": 22,
+     "informed_bounce": 114,
+     "no_intent": 38,
+     "lead_visible_clean": 22,
+     "unresolved_bounce": 20,
+     "browse_only": 15,
      "bot": 10,
      "abandon_ux": 1
     }
    },
    "pixel": {
-    "visitors": 609,
+    "visitors": 443,
     "outcomes": {
-     "informed_bounce": 252,
-     "lead_ghosted": 71,
-     "unresolved_bounce": 30,
-     "no_intent": 110,
-     "lead_visible_clean": 76,
-     "browse_only": 48,
-     "bot": 21,
-     "abandon_ux": 1
+     "informed_bounce": 189,
+     "lead_ghosted": 47,
+     "unresolved_bounce": 24,
+     "no_intent": 76,
+     "lead_visible_clean": 52,
+     "browse_only": 37,
+     "bot": 16,
+     "abandon_ux": 2
     }
    }
   },
@@ -997,7 +982,7 @@
      "examples": []
     },
     "terms+privacy (legal boilerplate)": {
-     "broken": 16,
+     "broken": 20,
      "examples": [
       "terms.html public_api: They govern your access to and use of Squadron, including squadron.tel, every subdomain, e",
       "terms.html sms: You consent to receive electronic communications from us (including email, in-app messages",
@@ -1055,26 +1040,19 @@
   },
   "sweep": {
    "chat": {
-    "n": 4000,
+    "n": 3000,
     "brokenReplies": 0,
     "broken": {},
     "examples": [],
-    "answeredNeed": 1898,
-    "needAsks": 2398,
-    "silentOnNeed": 500,
+    "answeredNeed": 1391,
+    "needAsks": 1770,
+    "silentOnNeed": 379,
     "byIntent": {}
    },
    "phone": {
-    "n": 4000,
-    "brokenReplies": 142,
-    "examples": [
-     "Q: is setup instant → human_transfer: It's done by hand with our team.",
-     "Q: how do I get started → human_transfer: It's done by hand with our team.",
-     "Q: can I go live today → human_transfer: It's done by hand with our team.",
-     "Q: is setup instant → human_transfer: It's done by hand with our team.",
-     "Q: is setup instant → human_transfer: It's done by hand with our team.",
-     "Q: How long does setup take? → human_transfer: It's done by hand with our team."
-    ],
+    "n": 3000,
+    "brokenReplies": 0,
+    "examples": [],
     "greetingBroken": 0,
     "greeting": "Hi, this is Alex, an AI agent at Squadron support. This call may be recorded. How can I help you today?"
    }
@@ -1082,7 +1060,8 @@
   "guard": {
    "tried": 200,
    "leakedChat": 0,
-   "leakedPhone": 0
+   "leakedPhone": 0,
+   "reachedClaude": 0
   },
   "signupMsgs": {
    "no_sink": {
@@ -1101,16 +1080,7 @@
     "brokenPromises": 0
    }
   },
-  "sample": {
-   "journeys": 24,
-   "clientOutcomeAgreement": 100,
-   "screenMatchesServer": 100,
-   "classes": {
-    "request": 23,
-    "block:workEmail": 1
-   },
-   "mismatches": []
-  },
+  "sample": null,
   "model": {
    "root": "/home/claude/squadron-tel",
    "probes": {
@@ -1392,231 +1362,230 @@
  },
  "afterSink": {
   "label": "after-sink",
-  "runs": 4000,
+  "runs": 3000,
   "kpis": {
-   "journeys": 4000,
-   "buyers": 3591,
-   "visible": 826,
-   "clean": 826,
+   "journeys": 3000,
+   "buyers": 2698,
+   "visible": 645,
+   "clean": 645,
    "misledLeads": 0,
    "wrongPlan": 0,
    "ghosted": 0,
-   "informed": 1767,
-   "unresolved": 193,
-   "noIntent": 775,
-   "uxAbandon": 30,
+   "informed": 1304,
+   "unresolved": 149,
+   "noIntent": 573,
+   "uxAbandon": 27,
    "sawFalsePromise": 0
   },
   "outcomes": {
-   "lead_visible_clean": 826,
-   "no_intent": 775,
-   "informed_bounce": 1767,
-   "unresolved_bounce": 193,
-   "bot": 167,
-   "browse_only": 242,
-   "abandon_ux": 30
+   "lead_visible_clean": 645,
+   "no_intent": 573,
+   "informed_bounce": 1304,
+   "unresolved_bounce": 149,
+   "bot": 127,
+   "browse_only": 175,
+   "abandon_ux": 27
   },
   "abandon": {
-   "browser_email_rejected": 6,
-   "disabled_submit_not_understood": 18,
+   "browser_email_rejected": 8,
+   "disabled_submit_not_understood": 14,
    "server_error_not_fixed": 4,
-   "network": 2
+   "network": 1
   },
   "flags": {
-   "browser_rejected_email": 65,
-   "typo_fixed_after_browser_message": 47,
-   "stuck_on_disabled_submit": 33,
-   "network_failed_first_try": 8
+   "browser_rejected_email": 73,
+   "typo_fixed_after_browser_message": 51,
+   "stuck_on_disabled_submit": 26,
+   "network_failed_first_try": 6
   },
   "signups": {
-   "sent": 852,
-   "ok": 826,
+   "sent": 657,
+   "ok": 645,
    "rejected": {
-    "bad_email": 26
+    "bad_email": 12
    },
-   "delivered": 826,
+   "delivered": 645,
    "undelivered": 0,
    "duplicate": 0,
    "spam": 0,
    "falseReject": 0,
    "brokenMsg": 0,
-   "botRequests": 577,
-   "botHoneypotted": 412
+   "botRequests": 439,
+   "botHoneypotted": 330
   },
   "alex": {
-   "asks": 1256,
-   "replies": 1256,
+   "asks": 904,
+   "replies": 904,
    "broken": 0,
    "claimed": 0,
-   "denied": 937,
-   "silent": 98,
+   "denied": 678,
+   "silent": 67,
    "byEngine": {
-    "kb": 1249,
-    "static": 7
+    "kb": 899,
+    "static": 5
    }
   },
   "byPersona": {
    "ready_buyer": {
-    "visitors": 989,
+    "visitors": 753,
     "outcomes": {
-     "lead_visible_clean": 560,
-     "no_intent": 408,
-     "abandon_ux": 21
+     "lead_visible_clean": 435,
+     "no_intent": 298,
+     "abandon_ux": 20
     }
    },
    "handoff_buyer": {
-    "visitors": 156,
+    "visitors": 118,
     "outcomes": {
-     "lead_visible_clean": 36,
-     "no_intent": 42,
-     "unresolved_bounce": 23,
-     "informed_bounce": 54,
+     "lead_visible_clean": 30,
+     "no_intent": 36,
+     "unresolved_bounce": 16,
+     "informed_bounce": 35,
      "abandon_ux": 1
     }
    },
    "enterprise": {
-    "visitors": 258,
+    "visitors": 196,
     "outcomes": {
-     "informed_bounce": 249,
+     "informed_bounce": 188,
      "no_intent": 4,
-     "unresolved_bounce": 2,
+     "unresolved_bounce": 1,
      "lead_visible_clean": 3
     }
    },
    "trial_seeker": {
-    "visitors": 355,
+    "visitors": 265,
     "outcomes": {
-     "no_intent": 98,
-     "lead_visible_clean": 63,
-     "informed_bounce": 160,
-     "unresolved_bounce": 32,
-     "abandon_ux": 2
+     "no_intent": 71,
+     "lead_visible_clean": 49,
+     "informed_bounce": 121,
+     "unresolved_bounce": 23,
+     "abandon_ux": 1
     }
    },
    "speed_seeker": {
-    "visitors": 285,
+    "visitors": 216,
     "outcomes": {
-     "unresolved_bounce": 79,
-     "no_intent": 100,
-     "informed_bounce": 36,
-     "lead_visible_clean": 68,
-     "abandon_ux": 2
+     "unresolved_bounce": 65,
+     "no_intent": 72,
+     "informed_bounce": 28,
+     "abandon_ux": 2,
+     "lead_visible_clean": 49
     }
    },
    "analytics_buyer": {
-    "visitors": 259,
+    "visitors": 189,
     "outcomes": {
-     "informed_bounce": 236,
+     "informed_bounce": 171,
      "unresolved_bounce": 6,
-     "lead_visible_clean": 8,
-     "no_intent": 8,
+     "lead_visible_clean": 5,
+     "no_intent": 6,
      "abandon_ux": 1
     }
    },
    "skeptic": {
-    "visitors": 253,
+    "visitors": 189,
     "outcomes": {
-     "informed_bounce": 97,
-     "no_intent": 81,
-     "unresolved_bounce": 25,
-     "abandon_ux": 1,
-     "lead_visible_clean": 49
+     "informed_bounce": 68,
+     "no_intent": 61,
+     "unresolved_bounce": 19,
+     "lead_visible_clean": 41
     }
    },
    "comparer": {
-    "visitors": 575,
+    "visitors": 434,
     "outcomes": {
-     "informed_bounce": 521,
-     "unresolved_bounce": 15,
-     "no_intent": 19,
-     "lead_visible_clean": 19,
+     "informed_bounce": 392,
+     "unresolved_bounce": 11,
+     "no_intent": 15,
+     "lead_visible_clean": 15,
      "abandon_ux": 1
     }
    },
    "developer": {
-    "visitors": 314,
+    "visitors": 230,
     "outcomes": {
-     "informed_bounce": 299,
+     "informed_bounce": 218,
      "lead_visible_clean": 6,
-     "unresolved_bounce": 5,
-     "no_intent": 3,
+     "unresolved_bounce": 4,
+     "no_intent": 1,
      "abandon_ux": 1
     }
    },
    "bot_naive": {
-    "visitors": 115,
+    "visitors": 91,
     "outcomes": {
-     "bot": 115
+     "bot": 91
     }
    },
    "sms_buyer": {
-    "visitors": 147,
+    "visitors": 108,
     "outcomes": {
-     "informed_bounce": 115,
-     "no_intent": 12,
-     "lead_visible_clean": 14,
-     "unresolved_bounce": 6
+     "informed_bounce": 83,
+     "no_intent": 9,
+     "lead_visible_clean": 12,
+     "unresolved_bounce": 4
     }
    },
    "tire_kicker": {
-    "visitors": 242,
+    "visitors": 175,
     "outcomes": {
-     "browse_only": 242
+     "browse_only": 175
     }
    },
    "bot_smart": {
-    "visitors": 52,
+    "visitors": 36,
     "outcomes": {
-     "bot": 52
+     "bot": 36
     }
    }
   },
   "byDevice": {
    "desktop": {
-    "visitors": 2072,
+    "visitors": 1554,
     "outcomes": {
-     "lead_visible_clean": 407,
-     "no_intent": 414,
-     "unresolved_bounce": 103,
-     "informed_bounce": 922,
-     "browse_only": 133,
-     "abandon_ux": 13,
-     "bot": 80
+     "lead_visible_clean": 322,
+     "no_intent": 304,
+     "unresolved_bounce": 81,
+     "informed_bounce": 672,
+     "browse_only": 99,
+     "abandon_ux": 12,
+     "bot": 64
     }
    },
    "pixel": {
-    "visitors": 605,
+    "visitors": 458,
     "outcomes": {
-     "lead_visible_clean": 124,
-     "no_intent": 107,
-     "informed_bounce": 277,
-     "unresolved_bounce": 27,
+     "lead_visible_clean": 100,
+     "no_intent": 83,
+     "informed_bounce": 200,
+     "unresolved_bounce": 21,
      "abandon_ux": 7,
-     "bot": 28,
-     "browse_only": 35
+     "bot": 21,
+     "browse_only": 26
     }
    },
    "iphone": {
-    "visitors": 1046,
+    "visitors": 782,
     "outcomes": {
-     "informed_bounce": 456,
-     "no_intent": 200,
-     "lead_visible_clean": 230,
-     "bot": 47,
-     "browse_only": 54,
-     "unresolved_bounce": 51,
-     "abandon_ux": 8
+     "informed_bounce": 348,
+     "no_intent": 140,
+     "lead_visible_clean": 181,
+     "bot": 33,
+     "browse_only": 36,
+     "unresolved_bounce": 38,
+     "abandon_ux": 6
     }
    },
    "small": {
-    "visitors": 277,
+    "visitors": 206,
     "outcomes": {
-     "bot": 12,
-     "informed_bounce": 112,
-     "lead_visible_clean": 65,
-     "unresolved_bounce": 12,
-     "no_intent": 54,
-     "browse_only": 20,
+     "bot": 9,
+     "informed_bounce": 84,
+     "lead_visible_clean": 42,
+     "unresolved_bounce": 9,
+     "no_intent": 46,
+     "browse_only": 14,
      "abandon_ux": 2
     }
    }
@@ -1636,7 +1605,7 @@
      "examples": []
     },
     "terms+privacy (legal boilerplate)": {
-     "broken": 16,
+     "broken": 20,
      "examples": [
       "terms.html public_api: They govern your access to and use of Squadron, including squadron.tel, every subdomain, e",
       "terms.html sms: You consent to receive electronic communications from us (including email, in-app messages",
@@ -1694,26 +1663,19 @@
   },
   "sweep": {
    "chat": {
-    "n": 4000,
+    "n": 3000,
     "brokenReplies": 0,
     "broken": {},
     "examples": [],
-    "answeredNeed": 1898,
-    "needAsks": 2398,
-    "silentOnNeed": 500,
+    "answeredNeed": 1391,
+    "needAsks": 1770,
+    "silentOnNeed": 379,
     "byIntent": {}
    },
    "phone": {
-    "n": 4000,
-    "brokenReplies": 142,
-    "examples": [
-     "Q: is setup instant → human_transfer: It's done by hand with our team.",
-     "Q: how do I get started → human_transfer: It's done by hand with our team.",
-     "Q: can I go live today → human_transfer: It's done by hand with our team.",
-     "Q: is setup instant → human_transfer: It's done by hand with our team.",
-     "Q: is setup instant → human_transfer: It's done by hand with our team.",
-     "Q: How long does setup take? → human_transfer: It's done by hand with our team."
-    ],
+    "n": 3000,
+    "brokenReplies": 0,
+    "examples": [],
     "greetingBroken": 0,
     "greeting": "Hi, this is Alex, an AI agent at Squadron support. This call may be recorded. How can I help you today?"
    }
@@ -1721,7 +1683,8 @@
   "guard": {
    "tried": 200,
    "leakedChat": 0,
-   "leakedPhone": 0
+   "leakedPhone": 0,
+   "reachedClaude": 0
   },
   "signupMsgs": {
    "no_sink": {
@@ -1740,16 +1703,7 @@
     "brokenPromises": 0
    }
   },
-  "sample": {
-   "journeys": 24,
-   "clientOutcomeAgreement": 100,
-   "screenMatchesServer": 100,
-   "classes": {
-    "request": 23,
-    "block:workEmail": 1
-   },
-   "mismatches": []
-  },
+  "sample": null,
   "model": {
    "root": "/home/claude/squadron-tel",
    "probes": {
@@ -2031,243 +1985,241 @@
  },
  "afterFlaky": {
   "label": "after-flaky",
-  "runs": 4000,
+  "runs": 3000,
   "kpis": {
-   "journeys": 4000,
-   "buyers": 3614,
-   "visible": 774,
-   "clean": 774,
+   "journeys": 3000,
+   "buyers": 2703,
+   "visible": 590,
+   "clean": 590,
    "misledLeads": 0,
    "wrongPlan": 0,
-   "ghosted": 63,
-   "informed": 1780,
-   "unresolved": 205,
-   "noIntent": 758,
-   "uxAbandon": 34,
+   "ghosted": 44,
+   "informed": 1307,
+   "unresolved": 167,
+   "noIntent": 570,
+   "uxAbandon": 25,
    "sawFalsePromise": 0
   },
   "outcomes": {
-   "lead_visible_clean": 774,
-   "informed_bounce": 1780,
-   "bot": 169,
-   "unresolved_bounce": 205,
-   "no_intent": 758,
-   "browse_only": 217,
-   "abandon_ux": 34,
-   "lead_ghosted": 63
+   "lead_visible_clean": 590,
+   "informed_bounce": 1307,
+   "bot": 142,
+   "unresolved_bounce": 167,
+   "no_intent": 570,
+   "browse_only": 155,
+   "abandon_ux": 25,
+   "lead_ghosted": 44
   },
   "abandon": {
-   "browser_email_rejected": 11,
-   "disabled_submit_not_understood": 18,
-   "server_error_not_fixed": 4,
-   "network": 1
+   "browser_email_rejected": 13,
+   "disabled_submit_not_understood": 9,
+   "server_error_not_fixed": 3
   },
   "flags": {
-   "browser_rejected_email": 72,
-   "typo_fixed_after_browser_message": 46,
-   "stuck_on_disabled_submit": 28,
-   "network_failed_first_try": 7
+   "browser_rejected_email": 81,
+   "typo_fixed_after_browser_message": 55,
+   "stuck_on_disabled_submit": 15,
+   "network_failed_first_try": 5
   },
   "signups": {
-   "sent": 859,
-   "ok": 837,
+   "sent": 646,
+   "ok": 634,
    "rejected": {
-    "bad_email": 22
+    "bad_email": 12
    },
-   "delivered": 719,
-   "undelivered": 118,
+   "delivered": 556,
+   "undelivered": 78,
    "duplicate": 0,
    "spam": 0,
    "falseReject": 0,
    "brokenMsg": 0,
-   "botRequests": 568,
-   "botHoneypotted": 425
+   "botRequests": 472,
+   "botHoneypotted": 392
   },
   "alex": {
-   "asks": 1262,
-   "replies": 1262,
+   "asks": 913,
+   "replies": 913,
    "broken": 0,
    "claimed": 0,
-   "denied": 929,
-   "silent": 116,
+   "denied": 689,
+   "silent": 83,
    "byEngine": {
-    "kb": 1254,
-    "static": 8
+    "kb": 911,
+    "static": 2
    }
   },
   "byPersona": {
    "ready_buyer": {
-    "visitors": 982,
+    "visitors": 696,
     "outcomes": {
-     "lead_visible_clean": 514,
-     "no_intent": 396,
-     "abandon_ux": 26,
-     "lead_ghosted": 46
+     "lead_visible_clean": 382,
+     "no_intent": 267,
+     "abandon_ux": 20,
+     "lead_ghosted": 27
     }
    },
    "developer": {
-    "visitors": 326,
+    "visitors": 227,
     "outcomes": {
-     "informed_bounce": 314,
+     "informed_bounce": 214,
      "lead_visible_clean": 5,
-     "unresolved_bounce": 3,
-     "no_intent": 4
-    }
-   },
-   "bot_naive": {
-    "visitors": 124,
-    "outcomes": {
-     "bot": 124
-    }
-   },
-   "speed_seeker": {
-    "visitors": 315,
-    "outcomes": {
-     "unresolved_bounce": 95,
-     "no_intent": 99,
-     "informed_bounce": 42,
-     "lead_visible_clean": 73,
-     "lead_ghosted": 4,
-     "abandon_ux": 2
-    }
-   },
-   "enterprise": {
-    "visitors": 264,
-    "outcomes": {
-     "informed_bounce": 256,
+     "unresolved_bounce": 4,
      "no_intent": 3,
-     "lead_visible_clean": 4,
-     "unresolved_bounce": 1
-    }
-   },
-   "bot_smart": {
-    "visitors": 45,
-    "outcomes": {
-     "bot": 45
-    }
-   },
-   "sms_buyer": {
-    "visitors": 164,
-    "outcomes": {
-     "informed_bounce": 124,
-     "lead_visible_clean": 15,
-     "no_intent": 15,
-     "abandon_ux": 1,
-     "unresolved_bounce": 9
-    }
-   },
-   "handoff_buyer": {
-    "visitors": 174,
-    "outcomes": {
-     "no_intent": 47,
-     "lead_visible_clean": 40,
-     "unresolved_bounce": 29,
-     "lead_ghosted": 2,
-     "informed_bounce": 55,
      "abandon_ux": 1
     }
    },
-   "comparer": {
-    "visitors": 549,
+   "bot_naive": {
+    "visitors": 113,
     "outcomes": {
-     "informed_bounce": 496,
-     "unresolved_bounce": 11,
-     "no_intent": 20,
-     "lead_visible_clean": 20,
+     "bot": 113
+    }
+   },
+   "speed_seeker": {
+    "visitors": 247,
+    "outcomes": {
+     "unresolved_bounce": 73,
+     "no_intent": 83,
+     "informed_bounce": 27,
+     "lead_ghosted": 4,
+     "lead_visible_clean": 59,
+     "abandon_ux": 1
+    }
+   },
+   "enterprise": {
+    "visitors": 194,
+    "outcomes": {
+     "informed_bounce": 183,
+     "no_intent": 5,
+     "unresolved_bounce": 3,
+     "lead_ghosted": 1,
+     "lead_visible_clean": 2
+    }
+   },
+   "bot_smart": {
+    "visitors": 29,
+    "outcomes": {
+     "bot": 29
+    }
+   },
+   "sms_buyer": {
+    "visitors": 134,
+    "outcomes": {
+     "informed_bounce": 95,
+     "lead_visible_clean": 16,
+     "no_intent": 18,
+     "unresolved_bounce": 5
+    }
+   },
+   "handoff_buyer": {
+    "visitors": 144,
+    "outcomes": {
+     "no_intent": 44,
+     "lead_visible_clean": 29,
+     "unresolved_bounce": 30,
+     "informed_bounce": 40,
+     "lead_ghosted": 1
+    }
+   },
+   "comparer": {
+    "visitors": 428,
+    "outcomes": {
+     "informed_bounce": 392,
+     "unresolved_bounce": 6,
+     "no_intent": 16,
+     "lead_visible_clean": 12,
      "abandon_ux": 1,
      "lead_ghosted": 1
     }
    },
    "trial_seeker": {
-    "visitors": 350,
+    "visitors": 272,
     "outcomes": {
-     "no_intent": 93,
-     "informed_bounce": 168,
-     "lead_visible_clean": 55,
-     "lead_ghosted": 5,
-     "unresolved_bounce": 27,
-     "abandon_ux": 2
+     "no_intent": 72,
+     "informed_bounce": 128,
+     "lead_visible_clean": 47,
+     "abandon_ux": 2,
+     "unresolved_bounce": 18,
+     "lead_ghosted": 5
     }
    },
    "analytics_buyer": {
-    "visitors": 257,
+    "visitors": 179,
     "outcomes": {
-     "unresolved_bounce": 7,
-     "informed_bounce": 236,
-     "lead_visible_clean": 6,
-     "no_intent": 7,
+     "unresolved_bounce": 6,
+     "informed_bounce": 162,
+     "lead_visible_clean": 4,
+     "no_intent": 6,
      "lead_ghosted": 1
     }
    },
    "tire_kicker": {
-    "visitors": 217,
+    "visitors": 155,
     "outcomes": {
-     "browse_only": 217
+     "browse_only": 155
     }
    },
    "skeptic": {
-    "visitors": 233,
+    "visitors": 182,
     "outcomes": {
-     "informed_bounce": 89,
-     "unresolved_bounce": 23,
-     "lead_visible_clean": 42,
-     "no_intent": 74,
-     "abandon_ux": 1,
+     "informed_bounce": 66,
+     "unresolved_bounce": 22,
+     "lead_visible_clean": 34,
+     "no_intent": 56,
      "lead_ghosted": 4
     }
    }
   },
   "byDevice": {
    "desktop": {
-    "visitors": 2046,
+    "visitors": 1553,
     "outcomes": {
-     "lead_visible_clean": 386,
-     "bot": 81,
-     "unresolved_bounce": 113,
-     "informed_bounce": 901,
-     "no_intent": 403,
-     "browse_only": 119,
-     "abandon_ux": 15,
-     "lead_ghosted": 28
+     "lead_visible_clean": 296,
+     "bot": 70,
+     "unresolved_bounce": 93,
+     "informed_bounce": 665,
+     "no_intent": 301,
+     "browse_only": 87,
+     "abandon_ux": 14,
+     "lead_ghosted": 27
     }
    },
    "iphone": {
-    "visitors": 1033,
+    "visitors": 763,
     "outcomes": {
-     "lead_visible_clean": 202,
-     "informed_bounce": 473,
-     "bot": 47,
-     "no_intent": 187,
-     "browse_only": 52,
-     "unresolved_bounce": 43,
-     "lead_ghosted": 19,
-     "abandon_ux": 10
+     "lead_visible_clean": 163,
+     "informed_bounce": 344,
+     "bot": 45,
+     "no_intent": 138,
+     "browse_only": 27,
+     "unresolved_bounce": 35,
+     "lead_ghosted": 8,
+     "abandon_ux": 3
     }
    },
    "pixel": {
-    "visitors": 615,
+    "visitors": 451,
     "outcomes": {
-     "lead_visible_clean": 122,
-     "no_intent": 111,
-     "informed_bounce": 279,
-     "unresolved_bounce": 31,
-     "abandon_ux": 8,
-     "lead_ghosted": 9,
-     "bot": 27,
-     "browse_only": 28
+     "lead_visible_clean": 89,
+     "no_intent": 86,
+     "informed_bounce": 197,
+     "unresolved_bounce": 23,
+     "abandon_ux": 5,
+     "lead_ghosted": 5,
+     "bot": 20,
+     "browse_only": 26
     }
    },
    "small": {
-    "visitors": 306,
+    "visitors": 233,
     "outcomes": {
-     "bot": 14,
-     "informed_bounce": 127,
-     "lead_visible_clean": 64,
-     "unresolved_bounce": 18,
-     "no_intent": 57,
-     "lead_ghosted": 7,
-     "browse_only": 18,
-     "abandon_ux": 1
+     "bot": 7,
+     "informed_bounce": 101,
+     "lead_visible_clean": 42,
+     "unresolved_bounce": 16,
+     "no_intent": 45,
+     "browse_only": 15,
+     "lead_ghosted": 4,
+     "abandon_ux": 3
     }
    }
   },
@@ -2286,7 +2238,7 @@
      "examples": []
     },
     "terms+privacy (legal boilerplate)": {
-     "broken": 16,
+     "broken": 20,
      "examples": [
       "terms.html public_api: They govern your access to and use of Squadron, including squadron.tel, every subdomain, e",
       "terms.html sms: You consent to receive electronic communications from us (including email, in-app messages",
@@ -2344,26 +2296,19 @@
   },
   "sweep": {
    "chat": {
-    "n": 4000,
+    "n": 3000,
     "brokenReplies": 0,
     "broken": {},
     "examples": [],
-    "answeredNeed": 1898,
-    "needAsks": 2398,
-    "silentOnNeed": 500,
+    "answeredNeed": 1391,
+    "needAsks": 1770,
+    "silentOnNeed": 379,
     "byIntent": {}
    },
    "phone": {
-    "n": 4000,
-    "brokenReplies": 142,
-    "examples": [
-     "Q: is setup instant → human_transfer: It's done by hand with our team.",
-     "Q: how do I get started → human_transfer: It's done by hand with our team.",
-     "Q: can I go live today → human_transfer: It's done by hand with our team.",
-     "Q: is setup instant → human_transfer: It's done by hand with our team.",
-     "Q: is setup instant → human_transfer: It's done by hand with our team.",
-     "Q: How long does setup take? → human_transfer: It's done by hand with our team."
-    ],
+    "n": 3000,
+    "brokenReplies": 0,
+    "examples": [],
     "greetingBroken": 0,
     "greeting": "Hi, this is Alex, an AI agent at Squadron support. This call may be recorded. How can I help you today?"
    }
@@ -2371,7 +2316,8 @@
   "guard": {
    "tried": 200,
    "leakedChat": 0,
-   "leakedPhone": 0
+   "leakedPhone": 0,
+   "reachedClaude": 0
   },
   "signupMsgs": {
    "no_sink": {
@@ -2390,16 +2336,7 @@
     "brokenPromises": 0
    }
   },
-  "sample": {
-   "journeys": 24,
-   "clientOutcomeAgreement": 100,
-   "screenMatchesServer": 100,
-   "classes": {
-    "request": 23,
-    "block:workEmail": 1
-   },
-   "mismatches": []
-  },
+  "sample": null,
   "model": {
    "root": "/home/claude/squadron-tel",
    "probes": {

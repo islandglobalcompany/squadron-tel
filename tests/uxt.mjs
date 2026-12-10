@@ -484,6 +484,10 @@ for (const w of [1440, 390]) {
   note(AREA.deploy, 'deploy-no-false-claims', 'deploy page makes no free-trial / no-card claims', claims.length === 0, claims.join(', '));
   const disabled = await page.$eval('#submitBtn', (b) => b.disabled);
   note(AREA.deploy, 'submit-gated', 'submit is disabled until the legal boxes are ticked', disabled);
+  const hint = await page.$eval('#gateHint', (e) => ({ shown: getComputedStyle(e).display !== 'none', text: e.textContent })).catch(() => null);
+  note(AREA.deploy, 'submit-gate-explained', 'while the button is disabled the page says why', !!hint && hint.shown && /tick/i.test(hint.text), JSON.stringify(hint));
+  const hp = await page.evaluate(() => { const e = document.getElementById('hp_ref'); if (!e) return null; const r = e.getBoundingClientRect(); return { tab: e.tabIndex, hiddenFromAT: !!e.closest('[aria-hidden=true]'), onScreen: r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight, value: e.value }; });
+  note(AREA.deploy, 'honeypot-invisible', 'the anti-spam field exists, is off screen, hidden from assistive tech, skipped by Tab and empty', !!hp && hp.tab === -1 && hp.hiddenFromAT && !hp.onScreen && hp.value === '', JSON.stringify(hp));
   await page.fill('#firstName', 'Ana'); await page.fill('#lastName', 'Rivera'); await page.fill('#workEmail', 'ana@acme.com'); await page.fill('#company', 'Acme');
   for (const id of ['d_t', 'd_c']) await page.check('#' + id);
   const enabled = await page.$eval('#submitBtn', (b) => !b.disabled);
