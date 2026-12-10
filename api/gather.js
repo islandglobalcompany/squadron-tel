@@ -4,6 +4,7 @@
 import { claude } from '../lib/gateway.js';
 import { systemPrompt, parseReply } from '../lib/persona.js';
 import { classify, kbReply } from '../lib/kb.js';
+import { falseClaims } from '../lib/facts.js';
 import { limited } from '../lib/rate.js';
 import { decodeHistory, encodeHistory, handoff, hangup, listen, validSignature } from '../lib/twilio.js';
 
@@ -63,6 +64,8 @@ export default async function handler(req, res) {
     const raw = await claude({ req, system: systemPrompt('phone'), messages, maxTokens: 110, temperature: 0.5, timeoutMs: 4800 });
     reply = parseReply(raw, 'phone');
     if (!reply.text) throw new Error('empty reply');
+    const bad = falseClaims(reply.text);
+    if (bad.length) throw new Error('reply made unsupported claims: ' + bad.join(', '));
   } catch (e) {
     console.error('[gather] gateway failed, using knowledge base:', e && e.message);
     const k = kbReply(speech, 'phone');

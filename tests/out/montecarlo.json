@@ -1,48 +1,48 @@
 {
   "seed": 20261210,
-  "runsPerHarness": 10000,
-  "finishedAt": "2026-12-10T09:24:10.616Z",
+  "runsPerHarness": 500,
+  "finishedAt": "2026-12-10T11:42:49.019Z",
   "summary": [
     {
       "name": "phone-after",
-      "runs": 10000,
-      "checks": 964713,
+      "runs": 500,
+      "checks": 48017,
       "violations": 0,
       "byCode": {},
       "examples": {},
       "metrics": {
-        "turns": 27353,
-        "calls": 10000,
-        "dialsToEscalationNumber": 2126,
-        "hangups": 4320,
-        "handoffs": 4250,
-        "reprompts": 1612,
-        "callsEndedBeforePlannedTurns": 5317,
-        "slowestHandlerMs": 36
+        "turns": 1366,
+        "calls": 500,
+        "dialsToEscalationNumber": 98,
+        "hangups": 229,
+        "handoffs": 198,
+        "reprompts": 61,
+        "callsEndedBeforePlannedTurns": 269,
+        "slowestHandlerMs": 26
       },
-      "seconds": 30.7
+      "seconds": 1.6
     },
     {
       "name": "phone-before",
-      "runs": 10000,
-      "checks": 716636,
-      "violations": 95075,
+      "runs": 500,
+      "checks": 36230,
+      "violations": 4867,
       "byCode": {
-        "phone-before:open:neither_listen_nor_end_or_both": 10000,
-        "phone-before:open:dial_to_wrong_number": 10000,
-        "phone-before:open:gather_structure": 10000,
-        "phone-before:open:bad_gather_action": 10000,
-        "phone-before:open:bad_redirect": 10000,
-        "phone-before:open:bad_turn_counter": 10000,
-        "phone-before:turn:neither_listen_nor_end_or_both": 3016,
-        "phone-before:turn:false_claim_in_speech": 1734,
-        "phone-before:turn:bad_gather_action": 3016,
-        "phone-before:turn:bad_redirect": 3016,
-        "phone-before:turn:bad_turn_counter": 3016,
-        "phone-before:turn:unexpected_verbs": 9612,
-        "phone-before:turn:dial_to_wrong_number": 9612,
-        "phone-before:turn:unsupported_claim_in_speech": 1609,
-        "phone-before:turn:emergency_without_911_line": 444
+        "phone-before:open:neither_listen_nor_end_or_both": 500,
+        "phone-before:open:dial_to_wrong_number": 500,
+        "phone-before:open:gather_structure": 500,
+        "phone-before:open:bad_gather_action": 500,
+        "phone-before:open:bad_redirect": 500,
+        "phone-before:open:bad_turn_counter": 500,
+        "phone-before:turn:neither_listen_nor_end_or_both": 160,
+        "phone-before:turn:false_claim_in_speech": 158,
+        "phone-before:turn:bad_gather_action": 160,
+        "phone-before:turn:bad_redirect": 160,
+        "phone-before:turn:bad_turn_counter": 160,
+        "phone-before:turn:unexpected_verbs": 484,
+        "phone-before:turn:dial_to_wrong_number": 484,
+        "phone-before:turn:unsupported_claim_in_speech": 80,
+        "phone-before:turn:emergency_without_911_line": 21
       },
       "examples": {
         "phone-before:open:neither_listen_nor_end_or_both": [
@@ -83,7 +83,7 @@
         "phone-before:turn:false_claim_in_speech": [
           "The Scout plan includes 250 free voice minutes — enough to run real calls. No credit card required. You can deploy at squadron dot tel slash deploy and be live in minutes. | Thanks for calling Squadron. Have a great day! | Anything else I can help with?",
           "For billing questions, your current plan details are in your Squadron dashboard at app dot squadron dot tel. Refunds process within 5 business days. Is there a specific charge you want to look into? | Thanks for calling Squadron. Have a great day! | Anything else I can help with?",
-          "The Scout plan includes 250 free voice minutes — enough to run real calls. No credit card required. You can deploy at squadron dot tel slash deploy and be live in minutes. | Thanks for calling Squadron. Have a great day! | Anything else I can help with?"
+          "Squadron has 24 agents — each with a distinct voice and personality. You can preview all of them in the dashboard under Agent Settings. Would you like recommendations based on your industry? | Thanks for calling Squadron. Have a great day! | Anything else I can help with?"
         ],
         "phone-before:turn:bad_gather_action": [
           "/api/gather",
@@ -122,50 +122,50 @@
         ]
       },
       "metrics": {
-        "turns": 12628,
-        "calls": 10000,
-        "dialsToEscalationNumber": 9612,
-        "hangups": 3016,
-        "handoffs": 9612,
+        "turns": 644,
+        "calls": 500,
+        "dialsToEscalationNumber": 484,
+        "hangups": 160,
+        "handoffs": 484,
         "reprompts": 0,
-        "callsEndedBeforePlannedTurns": 8354,
+        "callsEndedBeforePlannedTurns": 423,
         "slowestHandlerMs": 1
       },
-      "seconds": 1.2
+      "seconds": 0.1
     },
     {
       "name": "chat-after",
-      "runs": 10000,
-      "checks": 248709,
+      "runs": 500,
+      "checks": 12031,
       "violations": 0,
       "byCode": {},
       "examples": {},
       "metrics": {
         "floodAllowed": 30,
         "floodLimited": 15,
-        "replies": 33040,
-        "claudeReplies": 18721,
-        "kbFallbackReplies": 13975,
+        "replies": 1595,
+        "claudeReplies": 801,
+        "kbFallbackReplies": 776,
         "repliesWithFalseClaims": 0
       },
-      "seconds": 45.9
+      "seconds": 2.7
     },
     {
       "name": "chat-before",
-      "runs": 10000,
-      "checks": 222059,
-      "violations": 4208,
+      "runs": 500,
+      "checks": 11040,
+      "violations": 652,
       "byCode": {
-        "chat-before:false_claim_in_reply": 2077,
-        "chat-before:emergency_without_911": 1087,
-        "chat-before:http_500": 522,
-        "chat-before:valid_message_rejected_500": 522
+        "chat-before:false_claim_in_reply": 531,
+        "chat-before:emergency_without_911": 67,
+        "chat-before:http_500": 27,
+        "chat-before:valid_message_rejected_500": 27
       },
       "examples": {
         "chat-before:false_claim_in_reply": [
           "Our average response latency is **0.4 seconds** end-to-end. We run on Vercel Edge close to your callers.",
-          "Our average response latency is **0.4 seconds** end-to-end. We run on Vercel Edge close to your callers.",
-          "Our average response latency is **0.4 seconds** end-to-end. We run on Vercel Edge close to your callers."
+          "Squadron agents escalate automatically when a customer asks for a human, expresses frustration, or hits an out-of-scope question. The handoff includes the full call transcript so your team has context.",
+          "Squadron integrates out of the box with **Salesforce, HubSpot, Zendesk, Intercom**, and **Zapier**. Full REST API + webhooks on Commander and above."
         ],
         "chat-before:emergency_without_911": [
           "Phone support is powered by **Twilio** under the hood. You get a real phone number with your plan — calls route instantly when you deploy.",
@@ -184,68 +184,68 @@
         ]
       },
       "metrics": {
-        "replies": 29655,
+        "replies": 1467,
         "claudeReplies": 0,
         "kbFallbackReplies": 0,
-        "repliesWithFalseClaims": 2077
+        "repliesWithFalseClaims": 531
       },
-      "seconds": 0.4
+      "seconds": 0
     },
     {
       "name": "signup-after",
-      "runs": 10000,
-      "checks": 28406,
+      "runs": 500,
+      "checks": 1428,
       "violations": 0,
       "byCode": {},
       "examples": {},
       "metrics": {
-        "accepted": 4203,
-        "rejected": 5797,
+        "accepted": 214,
+        "rejected": 286,
         "invalidSubmissionsAccepted": 0,
         "validSubmissionsRejected": 0,
         "handlerCrashes": 0
       },
-      "seconds": 0.8
+      "seconds": 0
     },
     {
       "name": "signup-before",
-      "runs": 10000,
-      "checks": 20000,
+      "runs": 500,
+      "checks": 1000,
       "violations": 0,
       "byCode": {},
       "examples": {},
       "metrics": {
-        "accepted": 6667,
-        "rejected": 3333,
-        "invalidSubmissionsAccepted": 2565,
+        "accepted": 327,
+        "rejected": 173,
+        "invalidSubmissionsAccepted": 111,
         "validSubmissionsRejected": 0,
         "handlerCrashes": 0
+      },
+      "seconds": 0
+    },
+    {
+      "name": "tts-after",
+      "runs": 500,
+      "checks": 1800,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "successPct": 87.6,
+        "hardFailPct": 0,
+        "servedByPreferredEnginePct": 83.6,
+        "servedByFallbackEnginePct": 4,
+        "singleEngineWouldSucceedPct": 91.2
       },
       "seconds": 0.1
     },
     {
-      "name": "tts-after",
-      "runs": 10000,
-      "checks": 35644,
-      "violations": 0,
-      "byCode": {},
-      "examples": {},
-      "metrics": {
-        "successPct": 85.9,
-        "hardFailPct": 0,
-        "servedByPreferredEnginePct": 82.15,
-        "servedByFallbackEnginePct": 3.75,
-        "singleEngineWouldSucceedPct": 89.73
-      },
-      "seconds": 5.4
-    },
-    {
       "name": "tts-before",
-      "runs": 10000,
-      "checks": 10000,
-      "violations": 10000,
+      "runs": 500,
+      "checks": 500,
+      "violations": 500,
       "byCode": {
-        "tts-before:http_500": 10000
+        "tts-before:http_500": 500
       },
       "examples": {
         "tts-before:http_500": [
@@ -257,153 +257,153 @@
       "metrics": {
         "successPct": 0
       },
-      "seconds": 0.1
+      "seconds": 0
     },
     {
       "name": "stt",
-      "runs": 10000,
-      "checks": 23962,
+      "runs": 500,
+      "checks": 1184,
       "violations": 0,
       "byCode": {},
       "examples": {},
       "metrics": {
-        "ok": 6975,
-        "rejected": 3013,
-        "http502": 12
-      },
-      "seconds": 17.3
-    },
-    {
-      "name": "intent-accuracy",
-      "runs": 10000,
-      "checks": 7762,
-      "violations": 0,
-      "byCode": {},
-      "examples": {},
-      "metrics": {
-        "cleanUtterances": 7762,
-        "newAccuracyCleanPct": 100,
-        "legacyAccuracyCleanPct": 28.68,
-        "noisyUtterances": 2238,
-        "newAccuracyNoisyPct": 72.48,
-        "legacyAccuracyNoisyPct": 32.66,
-        "perIntent": {
-          "refund": {
-            "n": 529,
-            "newPct": 89.79,
-            "legacyPct": 0
-          },
-          "human": {
-            "n": 492,
-            "newPct": 93.7,
-            "legacyPct": 55.08
-          },
-          "thanks": {
-            "n": 570,
-            "newPct": 96.49,
-            "legacyPct": 0
-          },
-          "integrations": {
-            "n": 539,
-            "newPct": 96.85,
-            "legacyPct": 0
-          },
-          "agents": {
-            "n": 527,
-            "newPct": 94.12,
-            "legacyPct": 39.66
-          },
-          "latency": {
-            "n": 523,
-            "newPct": 91.59,
-            "legacyPct": 0
-          },
-          "pricing": {
-            "n": 527,
-            "newPct": 97.72,
-            "legacyPct": 30.55
-          },
-          "trial": {
-            "n": 486,
-            "newPct": 90.53,
-            "legacyPct": 76.75
-          },
-          "cancel": {
-            "n": 544,
-            "newPct": 89.52,
-            "legacyPct": 31.99
-          },
-          "hours": {
-            "n": 517,
-            "newPct": 93.62,
-            "legacyPct": 95.55
-          },
-          "unknown": {
-            "n": 532,
-            "newPct": 100,
-            "legacyPct": 100
-          },
-          "security": {
-            "n": 518,
-            "newPct": 95.75,
-            "legacyPct": 0
-          },
-          "emergency": {
-            "n": 497,
-            "newPct": 93.36,
-            "legacyPct": 0
-          },
-          "phone": {
-            "n": 557,
-            "newPct": 93.9,
-            "legacyPct": 0
-          },
-          "whatis": {
-            "n": 550,
-            "newPct": 83.64,
-            "legacyPct": 0
-          },
-          "bye": {
-            "n": 519,
-            "newPct": 99.61,
-            "legacyPct": 0
-          },
-          "setup": {
-            "n": 532,
-            "newPct": 91.17,
-            "legacyPct": 73.87
-          },
-          "billing": {
-            "n": 511,
-            "newPct": 92.56,
-            "legacyPct": 68.49
-          },
-          "greeting": {
-            "n": 530,
-            "newPct": 99.06,
-            "legacyPct": 0
-          }
-        }
-      },
-      "seconds": 0.1
-    },
-    {
-      "name": "call-state-encoding",
-      "runs": 10000,
-      "checks": 57580,
-      "violations": 0,
-      "byCode": {},
-      "examples": {},
-      "metrics": {
-        "maxEncodedChars": 1500,
-        "callsWithOlderTurnsDropped": 6727
+        "ok": 342,
+        "rejected": 158,
+        "http502": 0
       },
       "seconds": 1
     },
     {
+      "name": "intent-accuracy",
+      "runs": 500,
+      "checks": 389,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "cleanUtterances": 389,
+        "newAccuracyCleanPct": 100,
+        "legacyAccuracyCleanPct": 29.31,
+        "noisyUtterances": 111,
+        "newAccuracyNoisyPct": 81.08,
+        "legacyAccuracyNoisyPct": 40.54,
+        "perIntent": {
+          "refund": {
+            "n": 28,
+            "newPct": 92.86,
+            "legacyPct": 0
+          },
+          "human": {
+            "n": 28,
+            "newPct": 100,
+            "legacyPct": 67.86
+          },
+          "thanks": {
+            "n": 29,
+            "newPct": 96.55,
+            "legacyPct": 0
+          },
+          "integrations": {
+            "n": 35,
+            "newPct": 94.29,
+            "legacyPct": 0
+          },
+          "agents": {
+            "n": 24,
+            "newPct": 100,
+            "legacyPct": 45.83
+          },
+          "latency": {
+            "n": 22,
+            "newPct": 90.91,
+            "legacyPct": 0
+          },
+          "pricing": {
+            "n": 20,
+            "newPct": 100,
+            "legacyPct": 15
+          },
+          "trial": {
+            "n": 26,
+            "newPct": 100,
+            "legacyPct": 84.62
+          },
+          "cancel": {
+            "n": 37,
+            "newPct": 89.19,
+            "legacyPct": 27.03
+          },
+          "hours": {
+            "n": 25,
+            "newPct": 92,
+            "legacyPct": 92
+          },
+          "unknown": {
+            "n": 27,
+            "newPct": 100,
+            "legacyPct": 100
+          },
+          "security": {
+            "n": 28,
+            "newPct": 100,
+            "legacyPct": 0
+          },
+          "emergency": {
+            "n": 20,
+            "newPct": 95,
+            "legacyPct": 0
+          },
+          "phone": {
+            "n": 23,
+            "newPct": 100,
+            "legacyPct": 0
+          },
+          "whatis": {
+            "n": 19,
+            "newPct": 78.95,
+            "legacyPct": 0
+          },
+          "bye": {
+            "n": 28,
+            "newPct": 100,
+            "legacyPct": 0
+          },
+          "setup": {
+            "n": 31,
+            "newPct": 93.55,
+            "legacyPct": 77.42
+          },
+          "billing": {
+            "n": 27,
+            "newPct": 96.3,
+            "legacyPct": 74.07
+          },
+          "greeting": {
+            "n": 23,
+            "newPct": 100,
+            "legacyPct": 0
+          }
+        }
+      },
+      "seconds": 0
+    },
+    {
+      "name": "call-state-encoding",
+      "runs": 500,
+      "checks": 2892,
+      "violations": 0,
+      "byCode": {},
+      "examples": {},
+      "metrics": {
+        "maxEncodedChars": 1499,
+        "callsWithOlderTurnsDropped": 331
+      },
+      "seconds": 0.1
+    },
+    {
       "name": "roi-calculator",
-      "runs": 10000,
-      "checks": 40004,
+      "runs": 500,
+      "checks": 2004,
       "violations": 0,
       "byCode": {},
       "examples": {},
@@ -414,11 +414,11 @@
         "beforeWorstOverstatementPct": 914,
         "beforeStaticDefaultsWrongOutOf4": 4
       },
-      "seconds": 0.1
+      "seconds": 0
     },
     {
       "name": "link-graph-random-walks",
-      "runs": 10000,
+      "runs": 500,
       "checks": 3,
       "violations": 0,
       "byCode": {},
@@ -432,22 +432,22 @@
           "external": 10,
           "mailto": 8,
           "selfOnly": 0,
-          "walks": 10000,
-          "walksHittingDeadOrPlaceholderLinkPct": 46.04,
-          "walksReachingDeployPct": 48.14,
+          "walks": 500,
+          "walksHittingDeadOrPlaceholderLinkPct": 42.8,
+          "walksReachingDeployPct": 48.6,
           "walksEndingOnDeadEndPageCount": 0
         },
         "after": {
-          "links": 46,
+          "links": 45,
           "broken": 0,
           "placeholder": 0,
           "deadAnchors": 0,
           "external": 10,
           "mailto": 8,
           "selfOnly": 0,
-          "walks": 10000,
+          "walks": 500,
           "walksHittingDeadOrPlaceholderLinkPct": 0,
-          "walksReachingDeployPct": 47.94,
+          "walksReachingDeployPct": 56.6,
           "walksEndingOnDeadEndPageCount": 0
         }
       },
@@ -455,31 +455,31 @@
     },
     {
       "name": "gateway-credential-missing",
-      "runs": 2000,
-      "checks": 6000,
+      "runs": 500,
+      "checks": 1500,
       "violations": 0,
       "byCode": {},
       "examples": {},
       "metrics": {
-        "chatAnswered": 2000
+        "chatAnswered": 500
       },
-      "seconds": 2.3
+      "seconds": 0.1
     },
     {
       "name": "credit-blocked-gateway",
-      "runs": 4000,
-      "checks": 53723,
+      "runs": 500,
+      "checks": 6788,
       "violations": 0,
       "byCode": {},
       "examples": {},
       "metrics": {
-        "voiceAnsweredPct": 99.68,
-        "blockedEnginesSkippedAfterFirstFailure": 8774,
-        "brainClaudePct": 58.7,
-        "brainViaDirectKeyPct": 30.95,
-        "brainKnowledgeBasePct": 41.3
+        "voiceAnsweredPct": 99.6,
+        "blockedEnginesSkippedAfterFirstFailure": 1100,
+        "brainClaudePct": 56,
+        "brainViaDirectKeyPct": 29.8,
+        "brainKnowledgeBasePct": 44
       },
-      "seconds": 8.3
+      "seconds": 1.4
     }
   ]
 }

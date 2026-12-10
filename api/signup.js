@@ -8,6 +8,7 @@
 // The response says whether a person was actually notified (`delivered`). When no sink is
 // configured, or every sink fails, `delivered` is false and the page offers a one-click
 // email to info@squadron.tel instead of promising a reply nobody has been told to send.
+import { domainToASCII } from 'node:url';
 import { clientIp, limited } from '../lib/rate.js';
 import { CONTACT_EMAIL } from '../lib/facts.js';
 
@@ -16,6 +17,14 @@ const PLAN_NAMES = { scout: 'Scout', commander: 'Commander', hq: 'Command HQ' };
 const VOLUMES = new Set(['under500', '500-2000', '2000-10000', '10000+']);
 const USES = new Set(['support', 'sales', 'scheduling', 'other']);
 const EMAIL = /^[^\s@<>"`,;:\\]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+// Spam and duplicates never reach a person: a filled honeypot is accepted silently (a bot learns
+// nothing), the same email+company within 10 minutes is a double submit, and at most 30 requests
+// a minute per server instance may notify anyone.
+const SEEN = new Map();
+const DEDUPE_MS = 10 * 60 * 1000;
+const NOTIFY_CAP = 30;
+const NOTIFY_WINDOW_MS = 60 * 1000;
+export function resetSignupState() { SEEN.clear(); }
 const clean = (s, n) => (typeof s !== 'string' ? '' : s).replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 
 // People paste "mailto:a@b.com", "Ana <a@b.com>" or "a@b.com." — take the address.
@@ -24,6 +33,9 @@ export function normalizeEmail(raw) {
   const angle = e.match(/<([^<>\s]+@[^<>\s]+)>/);
   if (angle) e = angle[1];
   e = e.replace(/^mailto:/, '').replace(/[.,;:]+$/, '');
+  // Internationalised domains (ana@münchen.de): store and validate the ASCII (punycode) form.
+  const at = e.lastIndexOf('@');
+  if (at > 0 && /[^\x00-\x7f]/.test(e.slice(at + 1))) { const d = domainToASCII(e.slice(at + 1)); if (d) e = e.slice(0, at + 1) + d; }
   return e.slice(0, 254);
 }
 
@@ -108,6 +120,9 @@ export default async function handler(req, res) {
   const company = clean(b.company, 120);
   if (!firstName || !company) return res.status(400).json({ error: 'Please fill in your name and company.', code: 'missing_fields' });
   if (!EMAIL.test(email)) return res.status(400).json({ error: 'Please enter a valid work email, like name@yourcompany.com.', code: 'bad_email' });
+  // Honeypot: real people never see or fill this field.
+  const honey = clean(b.hp_ref, 200);
+  if (honey) return res.status(200).json({ ok: true, plan: PLANS.has(b.plan) ? b.plan : 'scout', delivered: false, spam: true, message: `Request received. We'll email ${email} with next steps.` });
   const plan = PLANS.has(b.plan) ? b.plan : 'scout';
   const callVolume = VOLUMES.has(b.callVolume) ? b.callVolume : '500-2000';
   const useCase = USES.has(b.useCase) ? b.useCase : 'support';
@@ -120,12 +135,26 @@ export default async function handler(req, res) {
     },
   };
   console.log('[SIGNUP]', JSON.stringify(record));
-  const sent = await notify(record);
-  const delivered = sent.length > 0;
+  const now = Date.now();
+  for (const [k, v] of SEEN) if (now - v.at > DEDUPE_MS) SEEN.delete(k);
+  const key = `${email}|${company.toLowerCase()}`;
+  const prior = SEEN.get(key);
+  const duplicate = !!(prior && prior.delivered);
+  let delivered;
+  if (duplicate) {
+    // A repeat of a request we already notified about counts as delivered: someone has it.
+    delivered = true;
+  } else {
+    let sent = [];
+    if (!limited('signup-notify', NOTIFY_CAP, NOTIFY_WINDOW_MS)) sent = await notify(record);
+    delivered = sent.length > 0;
+    SEEN.set(key, { at: now, delivered });
+  }
   return res.status(200).json({
     ok: true,
     plan,
     delivered,
+    duplicate,
     message: delivered
       ? `Request received. We'll email ${email} with next steps, including the invoice for your first 30-day period (card or bank wire). Nothing is charged automatically.`
       : `Request recorded, but our inbox isn't notified automatically yet. To make sure we see it right away, send it to us with the button below. We'll then email ${email} with next steps and an invoice for your first 30-day period. Nothing is charged automatically.`,

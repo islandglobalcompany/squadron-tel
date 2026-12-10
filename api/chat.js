@@ -5,11 +5,12 @@
 import { claude } from '../lib/gateway.js';
 import { systemPrompt, parseReply } from '../lib/persona.js';
 import { classify, kbReply } from '../lib/kb.js';
+import { falseClaims } from '../lib/facts.js';
 import { clientIp, limited } from '../lib/rate.js';
 import { findTenant, allTenantOrigins, answer } from './_tenants.js';
 
 const AGENT = { name: 'Alex', title: 'Squadron AI Support' };
-const GREETING = `Hey! I'm **Alex**, an AI agent at Squadron. I can help with pricing, setup, agent voices and integrations. What's on your mind?`;
+const GREETING = `Hey! I'm **Alex**, an AI agent at Squadron. I can help with pricing, setup and the agent voices, and I'll tell you straight what Squadron does and doesn't include. What's on your mind?`;
 
 function cleanHistory(h) {
   if (!Array.isArray(h)) return [];
@@ -109,6 +110,8 @@ export default async function handler(req, res) {
     const raw = await claude({ req, system: systemPrompt(mode), messages, maxTokens: mode === 'voice' ? 120 : 220, temperature: 0.5 });
     const { text } = parseReply(raw, mode);
     if (!text) throw new Error('empty reply');
+    const bad = falseClaims(text); // a model reply may not promise what Squadron does not offer
+    if (bad.length) throw new Error('reply made unsupported claims: ' + bad.join(', '));
     return res.status(200).json({ reply: text, sessionId: sid, agent: AGENT, engine: 'claude' });
   } catch (e) {
     console.error('[chat] gateway failed, using knowledge base:', e && e.message);

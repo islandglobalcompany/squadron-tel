@@ -1,5 +1,5 @@
 {
-  "finishedAt": "2026-12-10T11:20:21.142Z",
+  "finishedAt": "2026-12-10T11:42:39.147Z",
   "total": 122,
   "passed": 121,
   "failed": 0,
@@ -338,7 +338,7 @@
       "id": "chat-api-greeting-ai",
       "desc": "/api/chat greeting says \"an AI agent\"",
       "pass": true,
-      "detail": "{\"reply\":\"Hey! I'm **Alex**, an AI agent at Squadron. I can help with pricing, setup, agent voices and integrations. Wha",
+      "detail": "{\"reply\":\"Hey! I'm **Alex**, an AI agent at Squadron. I can help with pricing, setup and the agent voices, and I'll tell",
       "level": "pass"
     },
     {
@@ -490,7 +490,7 @@
       "id": "terminal-types",
       "desc": "hero terminal finishes typing its command within 10 s",
       "pass": true,
-      "detail": "95 chars so far",
+      "detail": "97 chars so far",
       "level": "pass"
     },
     {
@@ -514,7 +514,7 @@
       "id": "faq-present",
       "desc": "FAQ renders",
       "pass": true,
-      "detail": "7 items",
+      "detail": "8 items",
       "level": "pass"
     },
     {
@@ -682,7 +682,7 @@
       "id": "asks-claude",
       "desc": "the question is sent to /api/chat in voice mode",
       "pass": true,
-      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"ja95tr65k8\"}",
+      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"cutb19wtq0u\"}",
       "level": "pass"
     },
     {
@@ -906,7 +906,7 @@
       "id": "submit-payload",
       "desc": "form posts name, email, company, plan and the acceptance flags",
       "pass": true,
-      "detail": "{\"terms\":true,\"cert\":true,\"wire\":false,\"termsVersion\":\"2026-10-03\",\"firstName\":\"Ana\",\"lastName\":\"Rivera\",\"email\":\"ana@acme.com\",\"company\":\"Acme\",\"callVolume\":\"500-2000\",\"useCase\":\"support\",\"plan\":\"sco",
+      "detail": "{\"terms\":true,\"cert\":true,\"wire\":false,\"termsVersion\":\"2026-10-03\",\"hp_ref\":\"\",\"firstName\":\"Ana\",\"lastName\":\"Rivera\",\"email\":\"ana@acme.com\",\"company\":\"Acme\",\"callVolume\":\"500-2000\",\"useCase\":\"support\"",
       "level": "pass"
     },
     {

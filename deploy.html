@@ -103,6 +103,7 @@
       <div class="form-group"><label for="callVolume">Monthly call volume</label><select id="callVolume"><option value="under500">Under 500</option><option value="500-2000" selected>500 – 2,000</option><option value="2000-10000">2,000 – 10,000</option><option value="10000+">10,000+</option></select></div>
       <div class="form-group"><label for="useCase">Primary use case</label><select id="useCase"><option value="support" selected>Customer support</option><option value="sales">Sales & outreach</option><option value="scheduling">Scheduling</option><option value="other">Other</option></select></div>
     </div>
+    <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="hp_ref">Leave this field empty</label><input type="text" id="hp_ref" name="hp_ref" tabindex="-1" autocomplete="off"></div>
     <div id="acceptBox"></div>
     <button type="submit" class="submit-btn" id="submitBtn">Request my squad →</button>
     <p id="gateHint" style="text-align:center;color:var(--mid);font-size:13px;margin-top:10px;">Tick the two boxes above to enable the button.</p>
@@ -148,7 +149,7 @@ async function handleDeploy(e) {
   const idle = 'Request my squad →';
   btn.textContent = 'Sending…'; btn.classList.add('loading'); btn.disabled = true;
   const val = id => document.getElementById(id).value;
-  const data = { ...SQA.flags('d'), firstName: val('firstName'), lastName: val('lastName'), email: val('workEmail'), company: val('company'), callVolume: val('callVolume'), useCase: val('useCase'), plan: selectedPlan, ts: new Date().toISOString() };
+  const data = { ...SQA.flags('d'), hp_ref: val('hp_ref'), firstName: val('firstName'), lastName: val('lastName'), email: val('workEmail'), company: val('company'), callVolume: val('callVolume'), useCase: val('useCase'), plan: selectedPlan, ts: new Date().toISOString() };
   let result = null, failure = '';
   try {
     const r = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
