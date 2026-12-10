@@ -51,19 +51,29 @@ export default async function handler(req, res) {
     const hit = probeCache.get('voices');
     if (hit && Date.now() - hit.at < 5 * 60 * 1000) return res.status(200).json(hit.body);
     const test = async (model, voice) => {
-      try {
-        const out = await speech({ req, model, text: 'Testing one.', voice, format: 'mp3' });
-        return { ok: true, bytes: out.buf.length };
-      } catch (err) {
-        return { ok: false, error: String(err.message).slice(0, 120) };
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const out = await speech({ req, model, text: 'Testing one.', voice, format: 'mp3' });
+          return { ok: true, bytes: out.buf.length };
+        } catch (err) {
+          const msg = String(err.message);
+          if (attempt === 0 && / 429:/.test(msg)) { await new Promise((r) => setTimeout(r, 700)); continue; }
+          return { ok: false, error: msg.slice(0, 120) };
+        }
       }
     };
     const models = ['elevenlabs/eleven-v4-turbo', 'elevenlabs/eleven-flash-v2.5'];
     const ids = [...new Set([...Object.values(EL_VOICE), ...EL_SPARE.f, ...EL_SPARE.m])];
     const result = {};
+    // ElevenLabs allows only a few requests at once, so test the ids in small batches.
     for (const model of models) {
-      const rows = await Promise.all(ids.map(async (id) => [id, await test(model, id)]));
-      result[model] = Object.fromEntries(rows);
+      const rows = {};
+      for (let i = 0; i < ids.length; i += 2) {
+        const batch = ids.slice(i, i + 2);
+        const out = await Promise.all(batch.map((id) => test(model, id)));
+        batch.forEach((id, k) => { rows[id] = out[k]; });
+      }
+      result[model] = rows;
     }
     const body = { probe: 'voices', named: Object.fromEntries(Object.entries(EL_VOICE)), result };
     probeCache.set('voices', { at: Date.now(), body });
