@@ -1,7 +1,7 @@
 {
   "seed": 20261210,
   "runsPerHarness": 10000,
-  "finishedAt": "2026-12-10T12:30:14.339Z",
+  "finishedAt": "2026-12-10T13:07:59.703Z",
   "summary": [
     {
       "name": "phone-after",
@@ -18,9 +18,9 @@
         "handoffs": 4346,
         "reprompts": 1548,
         "callsEndedBeforePlannedTurns": 5394,
-        "slowestHandlerMs": 36
+        "slowestHandlerMs": 47
       },
-      "seconds": 32.6
+      "seconds": 34
     },
     {
       "name": "phone-before",
@@ -129,9 +129,9 @@
         "handoffs": 9612,
         "reprompts": 0,
         "callsEndedBeforePlannedTurns": 8354,
-        "slowestHandlerMs": 4
+        "slowestHandlerMs": 5
       },
-      "seconds": 1.6
+      "seconds": 2.2
     },
     {
       "name": "chat-after",
@@ -148,7 +148,7 @@
         "kbFallbackReplies": 15540,
         "repliesWithFalseClaims": 0
       },
-      "seconds": 46.3
+      "seconds": 46.6
     },
     {
       "name": "chat-before",
@@ -189,7 +189,7 @@
         "kbFallbackReplies": 0,
         "repliesWithFalseClaims": 10984
       },
-      "seconds": 0.4
+      "seconds": 0.6
     },
     {
       "name": "signup-after",
@@ -205,7 +205,7 @@
         "validSubmissionsRejected": 0,
         "handlerCrashes": 0
       },
-      "seconds": 1
+      "seconds": 0.9
     },
     {
       "name": "signup-before",
@@ -271,7 +271,7 @@
         "rejected": 3013,
         "http502": 12
       },
-      "seconds": 17.4
+      "seconds": 17.6
     },
     {
       "name": "intent-accuracy",
@@ -398,7 +398,7 @@
         "maxEncodedChars": 1500,
         "callsWithOlderTurnsDropped": 6727
       },
-      "seconds": 1.1
+      "seconds": 1.2
     },
     {
       "name": "roi-calculator",
@@ -414,7 +414,7 @@
         "beforeWorstOverstatementPct": 914,
         "beforeStaticDefaultsWrongOutOf4": 4
       },
-      "seconds": 0.1
+      "seconds": 0.2
     },
     {
       "name": "link-graph-random-walks",
@@ -463,7 +463,7 @@
       "metrics": {
         "chatAnswered": 2000
       },
-      "seconds": 2.6
+      "seconds": 2.2
     },
     {
       "name": "credit-blocked-gateway",
@@ -479,7 +479,7 @@
         "brainViaDirectKeyPct": 30.95,
         "brainKnowledgeBasePct": 41.3
       },
-      "seconds": 8.6
+      "seconds": 8.9
     }
   ]
 }

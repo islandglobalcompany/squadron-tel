@@ -11,7 +11,7 @@ import path from 'node:path';
 // Patterns are matched per segment (one list item, one sentence); a negation in the same
 // segment turns the promise into a DISCLOSURE ("no dashboard", "we don't offer SMS").
 export const CAPS = {
-  dashboard: /\bdash\s?boards?\b|\banalytics\b|\breporting\b|\bcall (logs|history)\b|\binsights\b/i,
+  dashboard: /\bdash\s?boards?\b|\banalytics\b|(?<!\btax )(?<!\bfinancial )(?<!\bregulatory )\breporting\b|\bcall (logs|history)\b|\binsights\b/i,
   public_api: /\b(rest(ful)?\s+)?api\b|\bapi (access|keys?)\b|\bsdks?\b|\bdeveloper (docs|portal)\b|\bendpoints?\b/i,
   webhooks: /\bweb\s?hooks?\b/i,
   sms: /\bsms\b|\btext messages?\b|\btexting\b|\bwhats\s?app\b/i,
@@ -80,12 +80,18 @@ function negated(seg, idx, len) {
 
 // Judge text. Returns { promises: [{cap, seg}], disclosures: [{cap, seg}] }.
 // Questions ("Do you integrate with Salesforce?") are not statements and are skipped.
-export function judge(text, { lines = null } = {}) {
+// Contract text names compliance regimes (PCI DSS, HIPAA), prohibitions ("you may not white-label"), the customer's own
+// recording duties and conditional transfers as obligations or limits on the customer, not as features Squadron
+// promises. Those four are not judged on the Terms and Privacy pages; every other claim is, and LEGAL_FALSEHOODS
+// below pins the specific untrue statements the pages used to contain.
+export const LEGAL_SKIP = new Set(['soc2', 'white_label', 'transcripts', 'human_transfer']);
+export function judge(text, { lines = null, legal = false } = {}) {
   const segs = lines || segments(text);
   const promises = [], disclosures = [];
   for (const seg of segs) {
     if (/\?\s*$/.test(seg) || /^(is there|are there|do you|does it|can you|how do|what|which|why|when|where)\b/i.test(seg)) continue;
     for (const cap of Object.keys(CAPS)) {
+      if (legal && LEGAL_SKIP.has(cap)) continue;
       const rx = globalRx(cap);
       let m, any = false, neg = false;
       while ((m = rx.exec(seg))) { any = true; if (negated(seg, m.index, m[0].length)) neg = true; else { neg = false; break; } if (m[0].length === 0) rx.lastIndex++; }
@@ -137,3 +143,21 @@ export function evidence(root, env = {}) {
 }
 
 export const brokenPromises = (verdict, ev) => verdict.promises.filter((p) => !ev[p.cap]);
+
+// Statements the Terms and Privacy pages used to make that are not true of this product. Each one must stay out.
+export const LEGAL_FALSEHOODS = [
+  [/account page|billing page|signed-in billing/i, 'refers to an account or billing page that does not exist'],
+  [/\bStripe\b|\bMercury\b|\bCloudflare\b|\bNeon \(/i, 'names a payment or infrastructure provider Squadron does not use'],
+  [/Basic, Pro, Command Center/i, 'lists plan names Squadron does not sell'],
+  [/essential cookie|keep you signed in|setup progress/i, 'describes a sign-in cookie or saved setup progress that do not exist'],
+  [/sign-in providers|affiliate networks|advertising and affiliate|data vendors/i, 'names data sources or advertising partners Squadron does not use'],
+  [/an audio recording|call recordings|answered by an AI and recorded|we process.{0,60}a transcript/i, 'says calls are recorded and stored'],
+  [/in-app messages|reply STOP|opt-in status|service texts/i, 'describes in-app or text messaging Squadron does not send'],
+  [/account owner|teams, profiles|Deletion is immediate/i, 'describes accounts, teams or instant deletion that do not exist'],
+  [/email and SMS delivery|payment and banking/i, 'lists SMS or banking providers Squadron does not use'],
+  [/every API\b|mobile or desktop application/i, 'claims APIs or apps exist'],
+  [/\btestimonials?\b/i, 'refers to testimonials Squadron does not publish'],
+];
+export function legalFalsehoods(visible) {
+  return LEGAL_FALSEHOODS.filter(([rx]) => rx.test(visible)).map(([rx, why]) => `${why} (${(visible.match(rx) || [''])[0].slice(0, 60)})`);
+}

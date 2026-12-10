@@ -1,7 +1,7 @@
 {
-  "finishedAt": "2026-12-10T12:28:16.501Z",
-  "total": 124,
-  "passed": 123,
+  "finishedAt": "2026-12-10T13:05:53.788Z",
+  "total": 130,
+  "passed": 129,
   "failed": 0,
   "warnings": 1,
   "results": [
@@ -111,6 +111,30 @@
     },
     {
       "area": "static",
+      "id": "legal-ledger:terms.html",
+      "desc": "terms.html: promises no feature Squadron lacks (judged against the code, legal mode)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "legal-true:terms.html",
+      "desc": "terms.html: none of the statements it used to make about accounts, providers, recording or texts is back",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "legal-dated:terms.html",
+      "desc": "terms.html: \"Last updated\" is on or after the 2026-12-10 rewrite",
+      "pass": true,
+      "detail": "December 10, 2026",
+      "level": "pass"
+    },
+    {
+      "area": "static",
       "id": "placeholder-links:terms.html",
       "desc": "terms.html: no placeholder links (href=\"#\", empty, javascript:)",
       "pass": true,
@@ -155,6 +179,30 @@
       "desc": "privacy.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials)",
       "pass": true,
       "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "legal-ledger:privacy.html",
+      "desc": "privacy.html: promises no feature Squadron lacks (judged against the code, legal mode)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "legal-true:privacy.html",
+      "desc": "privacy.html: none of the statements it used to make about accounts, providers, recording or texts is back",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "legal-dated:privacy.html",
+      "desc": "privacy.html: \"Last updated\" is on or after the 2026-12-10 rewrite",
+      "pass": true,
+      "detail": "December 10, 2026",
       "level": "pass"
     },
     {
@@ -490,7 +538,7 @@
       "id": "terminal-types",
       "desc": "hero terminal finishes typing its command within 10 s",
       "pass": true,
-      "detail": "96 chars so far",
+      "detail": "97 chars so far",
       "level": "pass"
     },
     {
@@ -682,7 +730,7 @@
       "id": "asks-claude",
       "desc": "the question is sent to /api/chat in voice mode",
       "pass": true,
-      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"01776e4cs2gbh\"}",
+      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"fxu8b6id6xv\"}",
       "level": "pass"
     },
     {
@@ -778,7 +826,7 @@
       "id": "stt-fallback",
       "desc": "without browser speech recognition the demo records audio and sends it to /api/stt",
       "pass": true,
-      "detail": "mediaType=audio/webm bytes~234516",
+      "detail": "mediaType=audio/webm bytes~234831",
       "level": "pass"
     },
     {
@@ -922,7 +970,7 @@
       "id": "submit-payload",
       "desc": "form posts name, email, company, plan and the acceptance flags",
       "pass": true,
-      "detail": "{\"terms\":true,\"cert\":true,\"wire\":false,\"termsVersion\":\"2026-10-03\",\"hp_ref\":\"\",\"firstName\":\"Ana\",\"lastName\":\"Rivera\",\"email\":\"ana@acme.com\",\"company\":\"Acme\",\"callVolume\":\"500-2000\",\"useCase\":\"support\"",
+      "detail": "{\"terms\":true,\"cert\":true,\"wire\":false,\"termsVersion\":\"2026-12-10\",\"hp_ref\":\"\",\"firstName\":\"Ana\",\"lastName\":\"Rivera\",\"email\":\"ana@acme.com\",\"company\":\"Acme\",\"callVolume\":\"500-2000\",\"useCase\":\"support\"",
       "level": "pass"
     },
     {

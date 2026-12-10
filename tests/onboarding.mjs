@@ -29,7 +29,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { callHandler, installGateway, makeRng, quietConsole } from './lib/harness.mjs';
-import { judge, visibleLines, evidence, brokenPromises, CAPS } from './lib/ledger.mjs';
+import { judge, visibleLines, evidence, brokenPromises, legalFalsehoods, CAPS } from './lib/ledger.mjs';
 import { measure, launch, newPage, serveTree, validityTable, fillForm, tick, SINK_URL } from './lib/pagemodel.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -173,10 +173,12 @@ function staticLedger(root, env) {
   }
   const legal = { broken: 0, examples: [] };
   for (const f of ['terms.html', 'privacy.html']) {
-    const v = judge('', { lines: pageLines(root, f) });
+    const lines = pageLines(root, f);
+    const v = judge('', { lines, legal: true });
     const b = brokenPromises(v, ev);
-    legal.broken += b.length;
-    legal.examples.push(...b.slice(0, 3).map((p) => `${f} ${p.cap}: ${p.seg.slice(0, 90)}`));
+    const lies = legalFalsehoods(lines.join(' '));
+    legal.broken += b.length + lies.length;
+    legal.examples.push(...b.slice(0, 3).map((p) => `${f} ${p.cap}: ${p.seg.slice(0, 90)}`), ...lies.slice(0, 3).map((l) => `${f}: ${l}`));
   }
   out.surfaces['terms+privacy (legal boilerplate)'] = legal;
   return out;
@@ -669,7 +671,7 @@ function report(results) {
   md += `| phone greeting | ${B1 ? B1.sweep.phone.greetingBroken : 'n/a'} broken | ${A1.sweep.phone.greetingBroken} broken |\n`;
   md += `| invented replies (Claude on, ${A1.guard.tried} scripted false promises; Claude reached ${A1.guard.reachedClaude} times) that reached the visitor, chat / phone | ${B1 ? `${B1.guard.leakedChat} / ${B1.guard.leakedPhone}` : 'n/a'} | ${A1.guard.leakedChat} / ${A1.guard.leakedPhone} |\n\n`;
   md += `Examples still flagged AFTER:\n${[...A1.ledger.surfaces['index.html'].examples, ...A1.ledger.surfaces['deploy.html'].examples, ...A1.sweep.chat.examples, ...A1.sweep.phone.examples].map((e) => `- ${e}`).join('\n') || '- none on the homepage, deploy page, Alex or the phone line'}\n\n`;
-  md += `Legal pages (not part of a visitor journey, shown for completeness): ${A1.ledger.surfaces['terms+privacy (legal boilerplate)'].examples.slice(0, 5).map((e) => `\n- ${e}`).join('')}\n\n`;
+  { const lx = A1.ledger.surfaces['terms+privacy (legal boilerplate)'].examples.slice(0, 5); md += `Legal pages (not part of a visitor journey, shown for completeness): ${lx.length ? lx.map((e) => `\n- ${e}`).join('') : 'none flagged AFTER'}\n\n`; }
   md += `## What visitors learned about the thing they came for (after reading the page and, if they asked, Alex)\n\n| need | BEFORE promised falsely / said no / silent | AFTER promised falsely / said no / silent |\n|---|---|---|\n`;
   for (const c of Object.keys(A1.S.needStates)) { const f = (R) => { const n = R && R.S.needStates[c]; if (!n) return 'n/a'; const t = n.claimed + n.denied + n.silent; return `${pct(n.claimed, t)}% / ${pct(n.denied, t)}% / ${pct(n.silent, t)}%`; }; md += `| ${c} | ${f(B1)} | ${f(A1)} |\n`; }
   md += `\nSubmitted on a plan other than the one the visitor wanted: BEFORE ${B1 ? fmt(B1.S.flags.submitted_on_wrong_plan || 0) : 'n/a'}, AFTER ${fmt(A1.S.flags.submitted_on_wrong_plan || 0)}. Visitors who opened the form on the wrong plan: BEFORE ${B1 ? fmt(B1.S.flags.form_opened_on_wrong_plan || 0) : 'n/a'}, AFTER ${fmt(A1.S.flags.form_opened_on_wrong_plan || 0)}.\n\n`;
@@ -721,5 +723,5 @@ fs.writeFileSync(path.join(REPO, 'tests/out/onboarding.json'), JSON.stringify({ 
 console.log(md);
 // A hard failure only for what must never regress: the new site must not make false promises or ghost leads silently.
 const ka = kpis(results.after);
-const fail = results.after.ledger.surfaces['index.html'].broken + results.after.ledger.surfaces['deploy.html'].broken + results.after.sweep.chat.brokenReplies + results.after.sweep.phone.brokenReplies + results.after.guard.leakedChat + results.after.guard.leakedPhone;
+const fail = results.after.ledger.surfaces['index.html'].broken + results.after.ledger.surfaces['deploy.html'].broken + results.after.ledger.surfaces['terms+privacy (legal boilerplate)'].broken + results.after.sweep.chat.brokenReplies + results.after.sweep.phone.brokenReplies + results.after.guard.leakedChat + results.after.guard.leakedPhone;
 process.exit(fail ? 1 : 0);

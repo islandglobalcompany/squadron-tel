@@ -77,3 +77,19 @@ test('normalizeEmail', () => {
   assert.equal(normalizeEmail('ana@münchen.de'), 'ana@xn--mnchen-3ya.de');
 });
 console.log = log;
+
+test('terms version: current and previous accepted, unknown or missing rejected, version saved with the record', withSink(async () => {
+  const logged = [];
+  console.log = (...a) => logged.push(a.join(' '));
+  try {
+    const cur = await post({ termsVersion: '2026-12-10', company: 'Version Co' });
+    assert.equal(cur.status, 200);
+    assert.ok(logged.some((l) => l.includes('[SIGNUP]') && l.includes('"version":"2026-12-10"')), 'acceptance record carries the version ticked');
+    const old = await post({ termsVersion: '2026-10-03', company: 'Old Page Co' });
+    assert.equal(old.status, 200, 'a page opened before the rewrite still works');
+  } finally { console.log = () => {}; }
+  for (const v of ['2026-11-01', '', undefined, 20261210]) {
+    const r = await post({ termsVersion: v, company: 'Bad Version Co' });
+    assert.equal(r.status, 400); assert.equal(r.json.code, 'terms_required');
+  }
+}));

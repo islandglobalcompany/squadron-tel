@@ -12,6 +12,9 @@ import { domainToASCII } from 'node:url';
 import { clientIp, limited } from '../lib/rate.js';
 import { CONTACT_EMAIL } from '../lib/facts.js';
 
+// The Terms version a visitor ticked. Pages open before the 2026-12-10 rewrite still post the older one, so both are accepted;
+// the version is saved with the acceptance record so we know which text was agreed to.
+const TERMS_VERSIONS = new Set(['2026-10-03', '2026-12-10']);
 const PLANS = new Set(['scout', 'commander', 'hq']);
 const PLAN_NAMES = { scout: 'Scout', commander: 'Commander', hq: 'Command HQ' };
 const VOLUMES = new Set(['under500', '500-2000', '2000-10000', '10000+']);
@@ -111,7 +114,7 @@ export default async function handler(req, res) {
   if (limited('signup:' + clientIp(req), 12)) return res.status(429).json({ error: 'Too many requests. Please try again in a minute.', code: 'rate_limited' });
 
   const b = req.body && typeof req.body === 'object' ? req.body : {};
-  if (b.terms !== true || b.cert !== true || b.termsVersion !== '2026-10-03') {
+  if (b.terms !== true || b.cert !== true || !TERMS_VERSIONS.has(b.termsVersion)) {
     return res.status(400).json({ error: 'Please tick both boxes to agree to the Terms of Use and Privacy Policy and to confirm your consents.', code: 'terms_required' });
   }
   const firstName = clean(b.firstName, 60);
@@ -130,7 +133,7 @@ export default async function handler(req, res) {
   const record = {
     name: `${firstName} ${lastName}`.trim(), email, company, callVolume, useCase, plan, ts: clean(b.ts, 40),
     acceptance: {
-      version: '2026-10-03', at: new Date().toISOString(), ip: clientIp(req), ua: clean(req.headers['user-agent'], 300), terms: true, cert: true,
+      version: b.termsVersion, at: new Date().toISOString(), ip: clientIp(req), ua: clean(req.headers['user-agent'], 300), terms: true, cert: true,
       text: 'I am 18 or older and I agree to the Terms of Use (including binding individual arbitration, a class action and jury trial waiver, and a limitation of liability) and the Privacy Policy.',
     },
   };

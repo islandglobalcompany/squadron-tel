@@ -41,7 +41,7 @@ Sensitivity of "reach a person" to the fallback click rate (AFTER, live): click 
 |---|---|---|
 | index.html | 46 / 46 | 0 / 0 |
 | deploy.html | 4 / 4 | 0 / 0 |
-| terms+privacy (legal boilerplate) | 20 | 20 |
+| terms+privacy (legal boilerplate) | 29 | 0 |
 | Alex chat replies (100,000 visitor questions, real handler) | 25,919 broken | 0 broken |
 | Alex asked about a feature it lacks: said so | 13.34% | 77.65% |
 | Alex asked about a feature it lacks: did not say either way | 72.46% | 22.35% |
@@ -52,12 +52,7 @@ Sensitivity of "reach a person" to the fallback click rate (AFTER, live): click 
 Examples still flagged AFTER:
 - none on the homepage, deploy page, Alex or the phone line
 
-Legal pages (not part of a visitor journey, shown for completeness): 
-- terms.html public_api: They govern your access to and use of Squadron, including squadron.tel, every subdomain, e
-- terms.html sms: You consent to receive electronic communications from us (including email, in-app messages
-- terms.html white_label: resell, sublicense, lease, white-label or commercially exploit the Service or its outputs 
-- privacy.html public_api: Information collected automatically: IP address, device and browser identifiers, operating
-- privacy.html dashboard: Information from third parties: sign-in providers (such as Apple or Google), payment proce
+Legal pages (not part of a visitor journey, shown for completeness): none flagged AFTER
 
 ## What visitors learned about the thing they came for (after reading the page and, if they asked, Alex)
 

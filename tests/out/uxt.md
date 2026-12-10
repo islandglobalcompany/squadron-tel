@@ -1,6 +1,6 @@
 # UX test results
 
-124 checks, 123 passed, 0 failed, 1 known issues.
+130 checks, 129 passed, 0 failed, 1 known issues.
 
 | area | check | result |
 |---|---|---|
@@ -17,12 +17,18 @@
 | static | deploy.html: every button has an accessible name | pass |
 | static | deploy.html: one support address (info@squadron.tel) everywhere | pass |
 | static | terms.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials) | pass |
+| static | terms.html: promises no feature Squadron lacks (judged against the code, legal mode) | pass |
+| static | terms.html: none of the statements it used to make about accounts, providers, recording or texts is back | pass |
+| static | terms.html: "Last updated" is on or after the 2026-12-10 rewrite | pass |
 | static | terms.html: no placeholder links (href="#", empty, javascript:) | pass |
 | static | terms.html: every in-page anchor has a target | pass |
 | static | terms.html: every <img> has alt text | pass |
 | static | terms.html: every button has an accessible name | pass |
 | static | terms.html: one support address (info@squadron.tel) everywhere | pass |
 | static | privacy.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials) | pass |
+| static | privacy.html: promises no feature Squadron lacks (judged against the code, legal mode) | pass |
+| static | privacy.html: none of the statements it used to make about accounts, providers, recording or texts is back | pass |
+| static | privacy.html: "Last updated" is on or after the 2026-12-10 rewrite | pass |
 | static | privacy.html: no placeholder links (href="#", empty, javascript:) | pass |
 | static | privacy.html: every in-page anchor has a target | pass |
 | static | privacy.html: every <img> has alt text | pass |

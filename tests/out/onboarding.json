@@ -1,5 +1,5 @@
 {
- "finishedAt": "2026-12-10T12:24:24.531Z",
+ "finishedAt": "2026-12-10T13:24:17.226Z",
  "seed": 20261210,
  "runs": 100000,
  "assumptions": {
@@ -332,14 +332,20 @@
      ]
     },
     "terms+privacy (legal boilerplate)": {
-     "broken": 20,
+     "broken": 29,
      "examples": [
       "terms.html public_api: They govern your access to and use of Squadron, including squadron.tel, every subdomain, e",
       "terms.html sms: You consent to receive electronic communications from us (including email, in-app messages",
-      "terms.html white_label: resell, sublicense, lease, white-label or commercially exploit the Service or its outputs ",
+      "terms.html self_billing: You pay in advance by card (processed by Stripe) or by bank wire (received through Mercury",
+      "terms.html: refers to an account or billing page that does not exist (signed-in billing)",
+      "terms.html: names a payment or infrastructure provider Squadron does not use (Stripe)",
+      "terms.html: lists plan names Squadron does not sell (Basic, Pro, Command Center)",
       "privacy.html public_api: Information collected automatically: IP address, device and browser identifiers, operating",
       "privacy.html dashboard: Information from third parties: sign-in providers (such as Apple or Google), payment proce",
-      "privacy.html dashboard: We disclose information to: service providers and processors that act for us (such as clou"
+      "privacy.html dashboard: We disclose information to: service providers and processors that act for us (such as clou",
+      "privacy.html: refers to an account or billing page that does not exist (account page)",
+      "privacy.html: names a payment or infrastructure provider Squadron does not use (Cloudflare)",
+      "privacy.html: describes a sign-in cookie or saved setup progress that do not exist (essential cookie)"
      ]
     }
    },
@@ -1007,15 +1013,8 @@
      "examples": []
     },
     "terms+privacy (legal boilerplate)": {
-     "broken": 20,
-     "examples": [
-      "terms.html public_api: They govern your access to and use of Squadron, including squadron.tel, every subdomain, e",
-      "terms.html sms: You consent to receive electronic communications from us (including email, in-app messages",
-      "terms.html white_label: resell, sublicense, lease, white-label or commercially exploit the Service or its outputs ",
-      "privacy.html public_api: Information collected automatically: IP address, device and browser identifiers, operating",
-      "privacy.html dashboard: Information from third parties: sign-in providers (such as Apple or Google), payment proce",
-      "privacy.html dashboard: We disclose information to: service providers and processors that act for us (such as clou"
-     ]
+     "broken": 0,
+     "examples": []
     }
    },
    "ev": {
@@ -1643,15 +1642,8 @@
      "examples": []
     },
     "terms+privacy (legal boilerplate)": {
-     "broken": 20,
-     "examples": [
-      "terms.html public_api: They govern your access to and use of Squadron, including squadron.tel, every subdomain, e",
-      "terms.html sms: You consent to receive electronic communications from us (including email, in-app messages",
-      "terms.html white_label: resell, sublicense, lease, white-label or commercially exploit the Service or its outputs ",
-      "privacy.html public_api: Information collected automatically: IP address, device and browser identifiers, operating",
-      "privacy.html dashboard: Information from third parties: sign-in providers (such as Apple or Google), payment proce",
-      "privacy.html dashboard: We disclose information to: service providers and processors that act for us (such as clou"
-     ]
+     "broken": 0,
+     "examples": []
     }
    },
    "ev": {
@@ -2294,15 +2286,8 @@
      "examples": []
     },
     "terms+privacy (legal boilerplate)": {
-     "broken": 20,
-     "examples": [
-      "terms.html public_api: They govern your access to and use of Squadron, including squadron.tel, every subdomain, e",
-      "terms.html sms: You consent to receive electronic communications from us (including email, in-app messages",
-      "terms.html white_label: resell, sublicense, lease, white-label or commercially exploit the Service or its outputs ",
-      "privacy.html public_api: Information collected automatically: IP address, device and browser identifiers, operating",
-      "privacy.html dashboard: Information from third parties: sign-in providers (such as Apple or Google), payment proce",
-      "privacy.html dashboard: We disclose information to: service providers and processors that act for us (such as clou"
-     ]
+     "broken": 0,
+     "examples": []
     }
    },
    "ev": {

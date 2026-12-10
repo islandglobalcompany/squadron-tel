@@ -13,6 +13,7 @@ import vm from 'node:vm';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
 import { callHandler, installGateway, quietConsole } from './lib/harness.mjs';
+import { judge, visibleLines, evidence, brokenPromises, legalFalsehoods } from './lib/ledger.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
@@ -35,6 +36,7 @@ const note = (area, id, desc, pass, detail = '', level = 'fail') => {
 };
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const visibleText = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+const LEDGER_EV = evidence(ROOT, {});
 const PAGES = { 'index.html': read('index.html'), 'deploy.html': read('deploy.html'), 'terms.html': read('terms.html'), 'privacy.html': read('privacy.html'), '404.html': read('404.html') };
 
 // ------------------------------------------------------------------ STATIC CHECKS
@@ -43,6 +45,15 @@ const PAGES = { 'index.html': read('index.html'), 'deploy.html': read('deploy.ht
   for (const [f, html] of Object.entries(PAGES)) {
     const claims = facts.falseClaims(visibleText(html), { legal: /^(terms|privacy)\.html$/.test(f) });
     note(A, `claims:${f}`, `${f}: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials)`, claims.length === 0, claims.join('; '));
+    if (/^(terms|privacy)\.html$/.test(f)) {
+      const lines = visibleLines(html);
+      const broken = brokenPromises(judge('', { lines, legal: true }), LEDGER_EV);
+      note(A, `legal-ledger:${f}`, `${f}: promises no feature Squadron lacks (judged against the code, legal mode)`, broken.length === 0, broken.map((p) => `${p.cap}: ${p.seg.slice(0, 90)}`).join(' | '));
+      const lies = legalFalsehoods(visibleText(html));
+      note(A, `legal-true:${f}`, `${f}: none of the statements it used to make about accounts, providers, recording or texts is back`, lies.length === 0, lies.join('; '));
+      const upd = (visibleText(html).match(/Last updated ([A-Z][a-z]+ \d{1,2}, \d{4})/) || [])[1];
+      note(A, `legal-dated:${f}`, `${f}: "Last updated" is on or after the 2026-12-10 rewrite`, !!upd && Date.parse(upd + ' UTC') >= Date.parse('2026-12-10T00:00:00Z'), upd || 'no Last updated date');
+    }
     const hash = [...html.matchAll(/<a\b[^>]*?\shref=(["'])(#?|javascript:[^"']*)\1/gi)];
     note(A, `placeholder-links:${f}`, `${f}: no placeholder links (href="#", empty, javascript:)`, hash.length === 0, hash.map((m) => m[0].slice(0, 80)).join(' | '));
     const ids = new Set([...html.matchAll(/\sid=["']([^"']+)["']/g)].map((m) => m[1]));

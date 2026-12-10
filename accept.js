@@ -1,6 +1,6 @@
 /* Squadron terms acceptance: unchecked clickwrap boxes, gated buttons, flags for the API. */
 window.SQA = (function () {
-  var V = '2026-10-03';
+  var V = '2026-12-10';
   var T = 'I am 18 or older and I agree to the <a href="/terms" target="_blank" rel="noopener" style="color:#1F5FD1;font-weight:800;text-decoration:underline">Terms of Use</a> (including binding individual arbitration, a class action and jury trial waiver, and a limitation of liability) and the <a href="/privacy" target="_blank" rel="noopener" style="color:#1F5FD1;font-weight:800;text-decoration:underline">Privacy Policy</a>.';
   var C = 'I have obtained all consents required by law (including TCPA, call-recording and AI-disclosure consents) for every person my agents contact and I will comply with those laws.';
   var W = 'Bank transfers and wires only: I understand a transfer is final, my plan is prepaid and does not renew by itself, and payments are not refunded except where the law requires.';
