@@ -1,5 +1,5 @@
 {
-  "finishedAt": "2026-12-10T09:22:12.922Z",
+  "finishedAt": "2026-12-10T09:28:07.697Z",
   "total": 119,
   "passed": 118,
   "failed": 0,
@@ -360,7 +360,7 @@
     {
       "area": "static",
       "id": "voice-files-cached",
-      "desc": "vercel.json sets a long cache on /voices/*",
+      "desc": "vercel.json routes set a long Cache-Control on /voices/* (legacy routes mode ignores top-level headers)",
       "pass": true,
       "detail": "",
       "level": "pass"
@@ -490,7 +490,7 @@
       "id": "terminal-types",
       "desc": "hero terminal finishes typing its command within 10 s",
       "pass": true,
-      "detail": "299 chars so far",
+      "detail": "294 chars so far",
       "level": "pass"
     },
     {
@@ -682,7 +682,7 @@
       "id": "asks-claude",
       "desc": "the question is sent to /api/chat in voice mode",
       "pass": true,
-      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"ke16ucpbvnb\"}",
+      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"6eeznudbog7\"}",
       "level": "pass"
     },
     {
@@ -778,7 +778,7 @@
       "id": "stt-fallback",
       "desc": "without browser speech recognition the demo records audio and sends it to /api/stt",
       "pass": true,
-      "detail": "mediaType=audio/webm bytes~34212",
+      "detail": "mediaType=audio/webm bytes~234516",
       "level": "pass"
     },
     {
@@ -818,7 +818,7 @@
       "id": "widget-xss",
       "desc": "HTML in a reply is shown as text, never executed",
       "pass": true,
-      "detail": "{\"imgs\":0,\"strong\":2}",
+      "detail": "{\"imgs\":0,\"strong\":1}",
       "level": "pass"
     },
     {

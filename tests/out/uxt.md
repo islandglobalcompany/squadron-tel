@@ -48,7 +48,7 @@
 | static | /api/chat greeting says "an AI agent" | pass |
 | static | all 24 agents map to distinct voices on the primary engine | pass |
 | static | all 24 agents have a pre-rendered /voices/<name>.mp3 (valid mp3, 40 KB to 400 KB) | pass |
-| static | vercel.json sets a long cache on /voices/* | pass |
+| static | vercel.json routes set a long Cache-Control on /voices/* (legacy routes mode ignores top-level headers) | pass |
 | static | .vercelignore does not exclude the voices folder | pass |
 | static | ALEX_INDEX points at Alex | pass |
 | static | every agent has its own portrait image | KNOWN ISSUE: 3 agents reuse another agent's portrait (needs new images) |

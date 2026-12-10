@@ -99,8 +99,8 @@ const PAGES = { 'index.html': read('index.html'), 'deploy.html': read('deploy.ht
     }
     note(A, 'voice-files', 'all 24 agents have a pre-rendered /voices/<name>.mp3 (valid mp3, 40 KB to 400 KB)', bad.length === 0, bad.join(', '));
     const vj0 = JSON.parse(read('vercel.json'));
-    const hdrRule = JSON.stringify(vj0).includes('/voices/');
-    note(A, 'voice-files-cached', 'vercel.json sets a long cache on /voices/*', hdrRule);
+    const hdrRule = (vj0.routes || []).some((r) => /^\/voices\//.test(r.src) && r.continue === true && /max-age=\d{5,}/.test((r.headers || {})['Cache-Control'] || ''));
+    note(A, 'voice-files-cached', 'vercel.json routes set a long Cache-Control on /voices/* (legacy routes mode ignores top-level headers)', hdrRule);
     const ign = fs.existsSync(path.join(ROOT, '.vercelignore')) ? read('.vercelignore') : '';
     note(A, 'voice-files-deployed', '.vercelignore does not exclude the voices folder', !/^\/?voices\/?$/m.test(ign));
   }
