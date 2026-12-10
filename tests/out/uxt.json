@@ -1,7 +1,7 @@
 {
-  "finishedAt": "2026-12-10T11:42:39.147Z",
-  "total": 122,
-  "passed": 121,
+  "finishedAt": "2026-12-10T12:28:16.501Z",
+  "total": 124,
+  "passed": 123,
   "failed": 0,
   "warnings": 1,
   "results": [
@@ -490,7 +490,7 @@
       "id": "terminal-types",
       "desc": "hero terminal finishes typing its command within 10 s",
       "pass": true,
-      "detail": "97 chars so far",
+      "detail": "96 chars so far",
       "level": "pass"
     },
     {
@@ -682,7 +682,7 @@
       "id": "asks-claude",
       "desc": "the question is sent to /api/chat in voice mode",
       "pass": true,
-      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"cutb19wtq0u\"}",
+      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"01776e4cs2gbh\"}",
       "level": "pass"
     },
     {
@@ -875,6 +875,22 @@
       "desc": "submit is disabled until the legal boxes are ticked",
       "pass": true,
       "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "submit-gate-explained",
+      "desc": "while the button is disabled the page says why",
+      "pass": true,
+      "detail": "{\"shown\":true,\"text\":\"Tick the two boxes above to enable the button.\"}",
+      "level": "pass"
+    },
+    {
+      "area": "deploy page",
+      "id": "honeypot-invisible",
+      "desc": "the anti-spam field exists, is off screen, hidden from assistive tech, skipped by Tab and empty",
+      "pass": true,
+      "detail": "{\"tab\":-1,\"hiddenFromAT\":true,\"onScreen\":false,\"value\":\"\"}",
       "level": "pass"
     },
     {

@@ -1,6 +1,6 @@
 # UX test results
 
-122 checks, 121 passed, 0 failed, 1 known issues.
+124 checks, 123 passed, 0 failed, 1 known issues.
 
 | area | check | result |
 |---|---|---|
@@ -113,6 +113,8 @@
 | deploy page | form labels, checkbox text, inputs and button meet 4.5:1 contrast | pass |
 | deploy page | deploy page makes no free-trial / no-card claims | pass |
 | deploy page | submit is disabled until the legal boxes are ticked | pass |
+| deploy page | while the button is disabled the page says why | pass |
+| deploy page | the anti-spam field exists, is off screen, hidden from assistive tech, skipped by Tab and empty | pass |
 | deploy page | ticking both boxes enables submit | pass |
 | deploy page | a server rejection is shown and the form stays usable | pass |
 | deploy page | with no notification sink configured the page says so and offers a one-click email with the details, instead of promising a reply | pass |
