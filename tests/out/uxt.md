@@ -1,6 +1,6 @@
 # UX test results
 
-113 checks, 112 passed, 0 failed, 1 known issues.
+119 checks, 118 passed, 0 failed, 1 known issues.
 
 | area | check | result |
 |---|---|---|
@@ -47,6 +47,9 @@
 | static | phone call opens with "an AI agent" intro and a recording notice | pass |
 | static | /api/chat greeting says "an AI agent" | pass |
 | static | all 24 agents map to distinct voices on the primary engine | pass |
+| static | all 24 agents have a pre-rendered /voices/<name>.mp3 (valid mp3, 40 KB to 400 KB) | pass |
+| static | vercel.json sets a long cache on /voices/* | pass |
+| static | .vercelignore does not exclude the voices folder | pass |
 | static | ALEX_INDEX points at Alex | pass |
 | static | every agent has its own portrait image | KNOWN ISSUE: 3 agents reuse another agent's portrait (needs new images) |
 | static | every file in /api has a route | pass |
@@ -72,11 +75,14 @@
 | homepage | 768px wide: no horizontal scroll | pass |
 | homepage | 768px wide: no console errors | pass |
 | homepage | with reduced motion the terminal text appears without the typing animation | pass |
-| voices | clicking each of the 24 voice buttons requests that agent's audio | pass |
-| voices | each button asks for its own agent index (0-23) | pass |
-| voices | /api/tts returns real audio bytes with an audio content-type | pass |
+| voices | clicking each of the 24 voice buttons requests that agent's pre-rendered file | pass |
+| voices | each button asks for its own file (24 distinct) | pass |
+| voices | previews do not touch the live voice service when the file plays | pass |
+| voices | /voices/alex.mp3 returns real audio bytes with an audio content-type | pass |
+| voices | Chrome decodes all 24 preview files and reports a 4 to 30 second duration | pass |
 | voices | no page errors during previews | pass |
-| voices | when the server voice is down, the preview speaks with the browser voice (name + role) | pass |
+| voices | if the pre-rendered file is missing the preview asks the live voice service for that agent | pass |
+| voices | when the file and the server voice are both down, the preview speaks with the browser voice (name + role) | pass |
 | voices | the button returns to idle after the fallback voice finishes | pass |
 | live demo | "Speak with a live agent" opens the demo modal | pass |
 | live demo | Alex's greeting is requested from the voice endpoint | pass |

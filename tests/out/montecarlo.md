@@ -4,13 +4,13 @@ Seed 20261210, 10000 randomized runs per harness. Gateway is a scripted mock (ra
 
 | harness | runs | checks | violations |
 |---|---:|---:|---:|
-| phone-after | 10000 | 954713 | 0 |
+| phone-after | 10000 | 964713 | 0 |
 | phone-before | 10000 | 716636 | 95075 |
 | chat-after | 10000 | 248709 | 0 |
 | chat-before | 10000 | 222059 | 4208 |
 | signup-after | 10000 | 28406 | 0 |
 | signup-before | 10000 | 20000 | 0 |
-| tts-after | 10000 | 35652 | 0 |
+| tts-after | 10000 | 35644 | 0 |
 | tts-before | 10000 | 10000 | 10000 |
 | stt | 10000 | 23962 | 0 |
 | intent-accuracy | 10000 | 7762 | 0 |
@@ -18,7 +18,7 @@ Seed 20261210, 10000 randomized runs per harness. Gateway is a scripted mock (ra
 | roi-calculator | 10000 | 40004 | 0 |
 | link-graph-random-walks | 10000 | 3 | 0 |
 | gateway-credential-missing | 2000 | 6000 | 0 |
-| credit-blocked-gateway | 4000 | 51254 | 0 |
+| credit-blocked-gateway | 4000 | 53723 | 0 |
 
 ## Violations by code
 

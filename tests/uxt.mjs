@@ -86,6 +86,24 @@ const PAGES = { 'index.html': read('index.html'), 'deploy.html': read('deploy.ht
   }
   const voices = roster.ROSTER.map((r) => r.gem);
   note(A, 'roster-voices-unique', 'all 24 agents map to distinct voices on the primary engine', new Set(voices).size === voices.length, `${new Set(voices).size} distinct of ${voices.length}`, 'warn');
+  // pre-rendered voice previews: one real mp3 per agent, so previews never depend on the live voice service
+  {
+    const bad = [];
+    for (const r of roster.ROSTER) {
+      const f = path.join(ROOT, 'voices', r.name.toLowerCase() + '.mp3');
+      if (!fs.existsSync(f)) { bad.push(r.name + ':missing'); continue; }
+      const b = fs.readFileSync(f);
+      const hdr = b.slice(0, 3).toString('latin1') === 'ID3' || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0);
+      if (!hdr) bad.push(r.name + ':not-mp3');
+      else if (b.length < 40000 || b.length > 400000) bad.push(r.name + ':size=' + b.length);
+    }
+    note(A, 'voice-files', 'all 24 agents have a pre-rendered /voices/<name>.mp3 (valid mp3, 40 KB to 400 KB)', bad.length === 0, bad.join(', '));
+    const vj0 = JSON.parse(read('vercel.json'));
+    const hdrRule = JSON.stringify(vj0).includes('/voices/');
+    note(A, 'voice-files-cached', 'vercel.json sets a long cache on /voices/*', hdrRule);
+    const ign = fs.existsSync(path.join(ROOT, '.vercelignore')) ? read('.vercelignore') : '';
+    note(A, 'voice-files-deployed', '.vercelignore does not exclude the voices folder', !/^\/?voices\/?$/m.test(ign));
+  }
   note(A, 'alex-index', 'ALEX_INDEX points at Alex', roster.ROSTER[roster.ALEX_INDEX].name === 'Alex', roster.ROSTER[roster.ALEX_INDEX].name);
   const imgs = [...PAGES['index.html'].matchAll(/<div class="portrait-card"[\s\S]*?(?:poster|<img[^>]*src)="([^"]+)"/g)].map((m) => m[1]);
   const dup = imgs.length - new Set(imgs).size;
@@ -122,7 +140,7 @@ const PAGES = { 'index.html': read('index.html'), 'deploy.html': read('deploy.ht
 // ------------------------------------------------------------------ local server
 const calls = [];
 const overrides = {};
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mp3': 'audio/mpeg' };
 const PAGE_ROUTES = { '/': 'index.html', '/deploy': 'deploy.html', '/terms': 'terms.html', '/privacy': 'privacy.html' };
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://127.0.0.1');
@@ -145,6 +163,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(out.status, out.headers);
     return res.end(out.body);
   }
+  if (u.pathname.startsWith('/voices/')) calls.push({ method: req.method, path: u.pathname, query: Object.fromEntries(u.searchParams), body: undefined });
   const file = PAGE_ROUTES[u.pathname] || u.pathname.replace(/^\//, '');
   const full = path.join(ROOT, file);
   if (full.startsWith(ROOT) && fs.existsSync(full) && fs.statSync(full).isFile() && !file.startsWith('tests/') && !file.startsWith('lib/') && !file.startsWith('api/')) {
@@ -257,28 +276,46 @@ for (const w of [390, 360, 768]) {
   await page.__ctx.close();
 }
 
-// ---- voice previews: 24 agents
+// ---- voice previews: 24 agents (pre-rendered file first)
 {
   resetServer();
   const page = await newPage({ init: [STUBS] });
   await page.goto(BASE + '/', { waitUntil: 'load' });
+  const names = [...(await page.$$eval('.portrait-card', (els) => els.map((e) => e.dataset.name)))];
   let failed = [];
   for (let i = 0; i < 24; i++) {
-    const before = callsTo('/api/tts', 'GET').length;
+    const want = '/voices/' + names[i].toLowerCase() + '.mp3';
+    const before = calls.filter((c) => c.path === want).length;
     await page.click(`.portrait-card[data-agent="${i}"] button.voice-btn`);
-    const got = await waitFor(() => callsTo('/api/tts', 'GET').length > before, 3000, 50);
+    const got = await waitFor(() => calls.filter((c) => c.path === want).length > before, 3000, 50);
     const playing = got && (await waitFor(() => page.$eval(`.portrait-card[data-agent="${i}"] button.voice-btn`, (b) => b.classList.contains('playing')).catch(() => false), 2000, 50) || true);
     if (!got || !playing) failed.push(i);
     await page.click(`.portrait-card[data-agent="${i}"] button.voice-btn`).catch(() => {}); // toggle off
     await sleep(40);
   }
-  note(AREA.voice, 'previews-request-audio', 'clicking each of the 24 voice buttons requests that agent\'s audio', failed.length === 0, `failed: ${failed.join(',')}`);
-  const agents = new Set(callsTo('/api/tts', 'GET').map((c) => c.query.agent));
-  note(AREA.voice, 'previews-distinct-agents', 'each button asks for its own agent index (0-23)', agents.size === 24, `${agents.size} distinct`);
-  // server answers with audio
-  const rr = await page.evaluate(async () => { const r = await fetch('/api/tts?agent=21'); return { s: r.status, t: r.headers.get('content-type'), n: (await r.arrayBuffer()).byteLength, eng: r.headers.get('x-voice-engine') }; });
-  note(AREA.voice, 'preview-audio-response', '/api/tts returns real audio bytes with an audio content-type', rr.s === 200 && /^audio\//.test(rr.t) && rr.n > 800, JSON.stringify(rr));
+  note(AREA.voice, 'previews-request-audio', 'clicking each of the 24 voice buttons requests that agent\'s pre-rendered file', failed.length === 0, `failed: ${failed.join(',')}`);
+  const files = new Set(calls.filter((c) => c.path.startsWith('/voices/')).map((c) => c.path));
+  note(AREA.voice, 'previews-distinct-agents', 'each button asks for its own file (24 distinct)', files.size === 24, `${files.size} distinct`);
+  note(AREA.voice, 'previews-no-live-voice-needed', 'previews do not touch the live voice service when the file plays', callsTo('/api/tts').length === 0, `${callsTo('/api/tts').length} /api/tts calls`);
+  // static file served as real audio
+  const rr = await page.evaluate(async () => { const r = await fetch('/voices/alex.mp3'); return { s: r.status, t: r.headers.get('content-type'), n: (await r.arrayBuffer()).byteLength }; });
+  note(AREA.voice, 'preview-audio-response', '/voices/alex.mp3 returns real audio bytes with an audio content-type', rr.s === 200 && /^audio\//.test(rr.t) && rr.n > 40000, JSON.stringify(rr));
+  // real decode: the browser can load and report a duration for every file
+  const durs = await page.evaluate(async (list) => Promise.all(list.map((n) => new Promise((res) => { const a = new Audio('/voices/' + n.toLowerCase() + '.mp3'); a.preload = 'metadata'; a.onloadedmetadata = () => res(a.duration); a.onerror = () => res(-1); setTimeout(() => res(-2), 8000); }))), names);
+  const badDur = names.map((n, i) => [n, durs[i]]).filter(([, d]) => !(d > 4 && d < 30));
+  note(AREA.voice, 'preview-files-decode', 'Chrome decodes all 24 preview files and reports a 4 to 30 second duration', badDur.length === 0, badDur.map(([n, d]) => n + '=' + d).join(', '));
   note(AREA.voice, 'preview-no-errors', 'no page errors during previews', page.__pageErrors.length === 0, page.__pageErrors.join(' | '));
+  await page.__ctx.close();
+}
+// ---- file missing -> live voice service -> browser voice
+{
+  resetServer();
+  const page = await newPage({ init: [STUBS] });
+  await page.route('**/voices/*', (r) => r.fulfill({ status: 404, body: 'x' }));
+  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await page.click('.portrait-card[data-agent="21"] button.voice-btn');
+  const live = await waitFor(() => callsTo('/api/tts', 'GET').some((c) => String(c.query.agent) === '21'), 4000, 50);
+  note(AREA.voice, 'preview-file-missing-uses-live', 'if the pre-rendered file is missing the preview asks the live voice service for that agent', live, JSON.stringify(callsTo('/api/tts').map((c) => c.query)));
   await page.__ctx.close();
 }
 // ---- voice preview falls back to the browser's voice when the server voice is down
@@ -286,11 +323,12 @@ for (const w of [390, 360, 768]) {
   resetServer();
   overrides['/api/tts'] = () => ({ status: 502, body: { error: 'Voice unavailable right now', fallback: 'browser' } });
   const page = await newPage({ init: [STUBS] });
+  await page.route('**/voices/*', (r) => r.fulfill({ status: 404, body: 'x' }));
   await page.goto(BASE + '/', { waitUntil: 'load' });
   await page.click('.portrait-card[data-agent="3"] button.voice-btn');
   const spoke = await waitFor(() => page.evaluate(() => window.__spoken.length > 0), 4000);
   const text = await page.evaluate(() => window.__spoken[0] || '');
-  note(AREA.voice, 'preview-fallback', 'when the server voice is down, the preview speaks with the browser voice (name + role)', spoke && /Atlas/.test(text), text);
+  note(AREA.voice, 'preview-fallback', 'when the file and the server voice are both down, the preview speaks with the browser voice (name + role)', spoke && /Atlas/.test(text), text);
   const idle = await waitFor(() => page.$eval('.portrait-card[data-agent="3"] button.voice-btn', (b) => !b.classList.contains('playing')).catch(() => false), 3000);
   note(AREA.voice, 'preview-fallback-resets', 'the button returns to idle after the fallback voice finishes', idle);
   await page.__ctx.close();

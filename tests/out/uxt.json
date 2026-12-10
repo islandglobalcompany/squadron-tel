@@ -1,7 +1,7 @@
 {
-  "finishedAt": "2026-12-10T09:11:47.853Z",
-  "total": 113,
-  "passed": 112,
+  "finishedAt": "2026-12-10T09:22:12.922Z",
+  "total": 119,
+  "passed": 118,
   "failed": 0,
   "warnings": 1,
   "results": [
@@ -351,6 +351,30 @@
     },
     {
       "area": "static",
+      "id": "voice-files",
+      "desc": "all 24 agents have a pre-rendered /voices/<name>.mp3 (valid mp3, 40 KB to 400 KB)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "voice-files-cached",
+      "desc": "vercel.json sets a long cache on /voices/*",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "voice-files-deployed",
+      "desc": ".vercelignore does not exclude the voices folder",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
       "id": "alex-index",
       "desc": "ALEX_INDEX points at Alex",
       "pass": true,
@@ -466,7 +490,7 @@
       "id": "terminal-types",
       "desc": "hero terminal finishes typing its command within 10 s",
       "pass": true,
-      "detail": "296 chars so far",
+      "detail": "299 chars so far",
       "level": "pass"
     },
     {
@@ -552,7 +576,7 @@
     {
       "area": "voices",
       "id": "previews-request-audio",
-      "desc": "clicking each of the 24 voice buttons requests that agent's audio",
+      "desc": "clicking each of the 24 voice buttons requests that agent's pre-rendered file",
       "pass": true,
       "detail": "failed: ",
       "level": "pass"
@@ -560,17 +584,33 @@
     {
       "area": "voices",
       "id": "previews-distinct-agents",
-      "desc": "each button asks for its own agent index (0-23)",
+      "desc": "each button asks for its own file (24 distinct)",
       "pass": true,
       "detail": "24 distinct",
       "level": "pass"
     },
     {
       "area": "voices",
-      "id": "preview-audio-response",
-      "desc": "/api/tts returns real audio bytes with an audio content-type",
+      "id": "previews-no-live-voice-needed",
+      "desc": "previews do not touch the live voice service when the file plays",
       "pass": true,
-      "detail": "{\"s\":200,\"t\":\"audio/wav\",\"n\":4000,\"eng\":\"gemini\"}",
+      "detail": "0 /api/tts calls",
+      "level": "pass"
+    },
+    {
+      "area": "voices",
+      "id": "preview-audio-response",
+      "desc": "/voices/alex.mp3 returns real audio bytes with an audio content-type",
+      "pass": true,
+      "detail": "{\"s\":200,\"t\":\"audio/mpeg\",\"n\":158449}",
+      "level": "pass"
+    },
+    {
+      "area": "voices",
+      "id": "preview-files-decode",
+      "desc": "Chrome decodes all 24 preview files and reports a 4 to 30 second duration",
+      "pass": true,
+      "detail": "",
       "level": "pass"
     },
     {
@@ -583,8 +623,16 @@
     },
     {
       "area": "voices",
+      "id": "preview-file-missing-uses-live",
+      "desc": "if the pre-rendered file is missing the preview asks the live voice service for that agent",
+      "pass": true,
+      "detail": "[{\"agent\":\"21\",\"v\":\"sq-gw-1\"}]",
+      "level": "pass"
+    },
+    {
+      "area": "voices",
       "id": "preview-fallback",
-      "desc": "when the server voice is down, the preview speaks with the browser voice (name + role)",
+      "desc": "when the file and the server voice are both down, the preview speaks with the browser voice (name + role)",
       "pass": true,
       "detail": "Hi, I'm Atlas, an AI agent at Squadron. I handle technical depth. Ask me anything.",
       "level": "pass"
@@ -634,7 +682,7 @@
       "id": "asks-claude",
       "desc": "the question is sent to /api/chat in voice mode",
       "pass": true,
-      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"1qkcfir07o3\"}",
+      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"ke16ucpbvnb\"}",
       "level": "pass"
     },
     {
@@ -730,7 +778,7 @@
       "id": "stt-fallback",
       "desc": "without browser speech recognition the demo records audio and sends it to /api/stt",
       "pass": true,
-      "detail": "mediaType=audio/webm bytes~234516",
+      "detail": "mediaType=audio/webm bytes~34212",
       "level": "pass"
     },
     {
