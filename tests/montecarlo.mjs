@@ -708,7 +708,7 @@ async function roiHarness() {
 
 // ================================================================== H9  funnel / link graph
 function pageSet(readFile) {
-  const files = { '/': 'index.html', '/deploy': 'deploy.html', '/terms': 'terms.html', '/privacy': 'privacy.html', '/404': '404.html' };
+  const files = { '/': 'index.html', '/deploy': 'deploy.html', '/terms': 'terms.html', '/privacy': 'privacy.html', '/support': 'support.html', '/404': '404.html' };
   const pages = {};
   for (const [route, f] of Object.entries(files)) { try { pages[route] = readFile(f); } catch { /* absent */ } }
   return pages;
@@ -744,7 +744,7 @@ async function funnelHarness() {
   const R = Report('link-graph-random-walks');
   const rng = makeRng(SEED + 9);
   const sets = {
-    before: pageSet((f) => execSync(`git show ${BASE_REF}:${f}`, { cwd: ROOT, maxBuffer: 1 << 28 }).toString()),
+    before: pageSet((f) => execSync(`git show ${BASE_REF}:${f}`, { cwd: ROOT, maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }).toString()),
     after: pageSet((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')),
   };
   const out = {};

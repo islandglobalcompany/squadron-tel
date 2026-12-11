@@ -48,14 +48,15 @@ function handleTenant(req, res, tenant) {
   const { message, sessionId } = req.body || {};
   if (typeof message !== 'string' || !message.trim()) return res.status(400).json({ error: 'message required' });
   if (message.length > MAX_MESSAGE) return res.status(400).json({ error: `Please keep messages under ${MAX_MESSAGE} characters.` });
+  if (limited('tenant:' + clientIp(req), 60)) return res.status(429).json({ error: 'Too many messages. Give me a minute and try again.', code: 'rate_limited' });
   const sid = cleanSession(sessionId);
-  const hit = answer(tenant, message);
+  const hit = tenant.respond ? tenant.respond(message) : answer(tenant, message);
   if (!hit) {
     // Kept short so the team can see what visitors ask that the knowledge base misses.
     console.log('[UNANSWERED]', JSON.stringify({ tenant: tenant.id, q: message.trim().slice(0, 200) }));
     return res.status(200).json({ reply: tenant.fallback, sessionId: sid, agent: tenant.agent, answered: false });
   }
-  return res.status(200).json({ reply: hit.reply, sessionId: sid, agent: tenant.agent, answered: true, topic: hit.id });
+  return res.status(200).json({ reply: hit.reply, sessionId: sid, agent: tenant.agent, answered: true, topic: hit.topic || hit.id });
 }
 
 export default async function handler(req, res) {

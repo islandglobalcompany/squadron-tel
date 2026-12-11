@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Squadron Support — Ask Alex or email a person</title>
+<meta name="description" content="Get help with Squadron. Alex, our AI agent, answers questions about plans, billing, setup, the chat widget and the voices, and a person reads email at info@squadron.tel.">
+<link rel="canonical" href="https://squadron.tel/support">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#07102B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Squadron">
+<meta property="og:title" content="Squadron Support — Ask Alex or email a person">
+<meta property="og:description" content="Get help with Squadron. Alex, our AI agent, answers questions about plans, billing, setup, the chat widget and the voices, and a person reads email at info@squadron.tel.">
+<meta property="og:url" content="https://squadron.tel/support">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Squadron Support — Ask Alex or email a person">
+<meta name="twitter:description" content="Get help with Squadron. Alex, our AI agent, answers questions about plans, billing, setup, the chat widget and the voices, and a person reads email at info@squadron.tel.">
+<style>
+  :root { --navy:#0a0e1a; --navy2:#111827; --gold:#DEFF00; --white:#fff; --mid:#8b9ab0; --card:#141c2e; --border:#1e2d45; --radius:12px; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--navy); color:var(--white); font-family:'Inter',system-ui,sans-serif; min-height:100vh; line-height:1.5; }
+  nav { display:flex; align-items:center; justify-content:space-between; padding:20px 40px; border-bottom:1px solid var(--border); }
+  .nav-logo { display:inline-block; padding:6px 0; font-family:'JetBrains Mono','Fira Code',monospace; font-weight:800; font-size:18px; letter-spacing:2px; color:var(--white); text-decoration:none; }
+  .nav-back { display:inline-block; padding:6px 0; color:var(--mid); text-decoration:none; font-size:14px; }
+  .nav-back:hover { color:var(--white); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 24px; }
+  .hero { text-align:center; padding:64px 0 32px; }
+  .badge { display:inline-flex; align-items:center; gap:8px; background:rgba(222,255,0,0.1); border:1px solid rgba(222,255,0,0.3); color:var(--gold); border-radius:99px; padding:6px 16px; font-size:13px; font-weight:600; margin-bottom:24px; }
+  .badge::before { content:''; width:8px; height:8px; background:var(--gold); border-radius:50%; }
+  h1 { font-size:clamp(34px,6vw,56px); font-weight:900; line-height:1.05; letter-spacing:-1px; margin-bottom:16px; }
+  h1 span { color:var(--gold); }
+  .lead { font-size:18px; color:var(--mid); max-width:600px; margin:0 auto; }
+  h2 { font-size:20px; font-weight:800; margin:48px 0 16px; }
+  .topics { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .topic { display:block; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:16px; color:var(--white); text-decoration:none; font-weight:700; font-size:15px; transition:border-color .2s; }
+  .topic small { display:block; color:var(--mid); font-weight:400; font-size:13px; margin-top:4px; }
+  .topic:hover { border-color:rgba(222,255,0,0.5); }
+  .person { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:28px; margin-top:8px; }
+  .person p { color:var(--mid); font-size:15px; margin-top:8px; }
+  .person a.mail { display:inline-block; margin-top:16px; background:var(--gold); color:var(--navy); font-weight:900; font-size:16px; border-radius:var(--radius); padding:14px 22px; text-decoration:none; box-shadow:0 5px 0 #8aaa00; }
+  .person .alert { color:var(--white); }
+  details { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:10px; }
+  summary { cursor:pointer; padding:16px 18px; font-weight:700; font-size:15px; }
+  details p { padding:0 18px 16px; color:var(--mid); font-size:15px; }
+  details a, .person a:not(.mail), footer a { color:#9DB8FF; }
+  footer { max-width:880px; margin:56px auto 0; padding:24px 24px 72px; border-top:1px solid var(--border); font-size:14px; color:var(--mid); }
+  footer a { display:inline-block; padding:6px 0; }
+  @media(max-width:700px) { .topics { grid-template-columns:1fr 1fr; } nav { padding:16px 20px; } }
+  @media(max-width:420px) { .topics { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="/">SQUADRON</a>
+  <a class="nav-back" href="/">← Back to site</a>
+</nav>
+<main id="main">
+<div class="wrap">
+  <div class="hero">
+    <div class="badge">Support, run by Squadron</div>
+    <h1>Get help with <span>Squadron</span></h1>
+    <p class="lead">Alex, our AI agent, answers questions about plans, billing, setup, the chat widget and the voices. When Alex can't, a person reads email at <a href="mailto:info@squadron.tel" style="color:#9DB8FF">info@squadron.tel</a>.</p>
+  </div>
+
+  <h2 id="topics-h">Ask Alex about…</h2>
+  <div class="topics" role="group" aria-labelledby="topics-h">
+    <a class="topic" href="mailto:info@squadron.tel?subject=Getting%20started" data-ask="How do I get started?">Getting started<small>What happens after you request a plan</small></a>
+    <a class="topic" href="mailto:info@squadron.tel?subject=Plans%20and%20pricing" data-ask="What are the plans and what do they cost?">Plans and pricing<small>Scout, Commander and Command HQ</small></a>
+    <a class="topic" href="mailto:info@squadron.tel?subject=Billing" data-ask="How does billing work?">Billing and invoices<small>Prepaid, nothing auto-renews</small></a>
+    <a class="topic" href="mailto:info@squadron.tel?subject=Chat%20widget" data-ask="How do I install the chat widget?">The chat widget<small>One script tag and a key</small></a>
+    <a class="topic" href="mailto:info@squadron.tel?subject=Phone%20line" data-ask="How does the phone line work?">Phone lines<small>New number or forwarding</small></a>
+    <a class="topic" href="mailto:info@squadron.tel?subject=Voices%20will%20not%20play" data-ask="The voices won't play">Voices won't play<small>Sound and microphone fixes</small></a>
+    <a class="topic" href="mailto:info@squadron.tel?subject=Cancel%20or%20refund" data-ask="How do I cancel or get a refund?">Cancel or refund<small>What the Terms say</small></a>
+    <a class="topic" href="mailto:info@squadron.tel?subject=Privacy%20Request" data-ask="How do I make a privacy request?">Privacy request<small>Access, correct or delete</small></a>
+    <a class="topic" href="mailto:info@squadron.tel?subject=Security" data-ask="How do I report a security issue?">Report a security issue<small>Goes to a person</small></a>
+  </div>
+
+  <h2>Talk to a person</h2>
+  <div class="person">
+    <strong>Email info@squadron.tel</strong>
+    <p>A person reads it. We don't promise a reply time, and there is no staffed phone or chat line. If you used Alex first, the <em>Talk to a person</em> button in the chat starts an email with your conversation already in it.</p>
+    <p class="alert"><strong>Not an emergency service.</strong> In an emergency call 911, or 988 for a crisis line.</p>
+    <a class="mail" href="mailto:info@squadron.tel?subject=Squadron%20support">Email info@squadron.tel →</a>
+  </div>
+
+  <h2>Quick answers</h2>
+  <details><summary>What happens after I request a plan?</summary><p>A person on the team emails you next steps and an invoice for the first 30-day period. The request form itself charges nothing. We give no setup-time promise; the team confirms timing by email. <a href="/deploy">Request a plan</a>.</p></details>
+  <details><summary>How do I pay, and does it renew?</summary><p>Plans are prepaid for 30 days. We email an invoice and you pay by card or bank wire. Nothing renews or charges automatically.</p></details>
+  <details><summary>Can I cancel or get a refund?</summary><p>There is nothing to cancel on a schedule because plans never renew by themselves. Per the <a href="/terms">Terms of Use</a>, payments are final and non-refundable, including unused minutes. To close an account, email us.</p></details>
+  <details><summary>Is there a dashboard, API, SLA or SMS?</summary><p>No. Squadron does not offer a customer dashboard, analytics, a public API, webhooks, SMS, prebuilt integrations, white-label, an SLA, a dedicated account manager or call transcripts. You get the chat widget and voice agents on a phone line, set up with you by hand.</p></details>
+  <details><summary>Is Alex a person?</summary><p>No. Alex is an AI agent, and every Squadron agent says so. Alex answers only from what Squadron has written down, and says when it doesn't know.</p></details>
+  <details><summary>Where does my chat with Alex go?</summary><p>Your messages pass through our servers and our AI providers to produce an answer, and we log the first 200 characters of questions Alex couldn't answer so we can improve it. Details are in the <a href="/privacy">Privacy Policy</a>. Please don't type passwords or card numbers.</p></details>
+</div>
+</main>
+<footer><a href="/terms">Terms of Use</a> &nbsp;·&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;·&nbsp; <a href="/">squadron.tel</a></footer>
+<script>
+// Topic buttons ask Alex when the chat is on the page; otherwise they open an email (their href).
+document.querySelectorAll('a[data-ask]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    if (!document.getElementById('squadron-widget')) return;
+    e.preventDefault();
+    window.dispatchEvent(new CustomEvent('squadron:ask', { detail: { text: a.getAttribute('data-ask') } }));
+  });
+});
+</script>
+<script src="/widget.js" data-key="sq_live_2ac6154a341dc88a89701e2a" data-color="#5F7300" data-open="true"></script>
+<script>/*island-down*/if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("/island-sw.js").catch(function(){})})</script>
+<script src="https://island.contact/snippet.js" data-site="squadron-tel" defer></script>
+</body>
+</html>

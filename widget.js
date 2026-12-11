@@ -5,6 +5,10 @@
  * Self-contained: it renders inside a shadow root (so the host page's CSS cannot touch it),
  * sets no cookies, and sends only the visitor's typed message, a random session id and
  * your publishable key to squadron.tel/api/chat. It never reads the host page.
+ *
+ * Optional: data-open="true" opens the chat on load. A page can ask a question on the visitor's
+ * behalf (for example from a help-topic button) with:
+ *   window.dispatchEvent(new CustomEvent('squadron:ask', { detail: { text: 'How do I get started?' } }));
  */
 (function () {
   'use strict';
@@ -148,8 +152,9 @@
     var meta = el('div', 'meta');
     var left = el('span');
     var h = cfg.handoff || {};
+    var person = null;
     if (h.email) {
-      var person = el('a', null, h.label || 'Talk to a person');
+      person = el('a', null, h.label || 'Talk to a person');
       person.href = 'mailto:' + h.email + (h.subject ? '?subject=' + encodeURIComponent(h.subject) : '');
       left.appendChild(person);
     }
@@ -171,12 +176,25 @@
     wrap.appendChild(panel);
     wrap.appendChild(launcher);
 
-    var busy = false, greeted = false;
+    var busy = false, greeted = false, transcript = [];
+
+    // "Talk to a person" starts an email that already holds the conversation, so the visitor does not retype it.
+    // It is shown in their mail app before anything is sent; nothing is transmitted by the widget itself.
+    function updateHandoff() {
+      if (!person || !h.email) return;
+      var lines = transcript.map(function (t) { return (t.who === 'me' ? 'Me: ' : agent + ': ') + t.text.replace(/\s+/g, ' ').trim(); });
+      var convo = lines.join('\n');
+      if (convo.length > 1400) convo = '...' + convo.slice(-1400);
+      var body = convo && transcript.some(function (t) { return t.who === 'me'; }) ? 'Hi,\n\n(Write what you need here.)\n\n--- My chat with ' + agent + ' ---\n' + convo + '\n' : '';
+      person.href = 'mailto:' + h.email + '?subject=' + encodeURIComponent(h.subject || 'Chat question') + (body ? '&body=' + encodeURIComponent(body) : '');
+    }
 
     function add(text, who) {
       var m = el('div', 'm ' + who);
       render(m, text);
       log.appendChild(m);
+      transcript.push({ who: who, text: m.textContent });
+      updateHandoff();
       log.scrollTop = log.scrollHeight;
       return m;
     }
@@ -185,6 +203,8 @@
       if (greeted) return;
       greeted = true;
       add(cfg.greeting || 'Hi! How can I help?', 'bot');
+      transcript.length = 0; // the greeting is not part of what the visitor asked
+      updateHandoff();
       if (cfg.suggestions && cfg.suggestions.length) {
         var chips = el('div', 'chips');
         cfg.suggestions.slice(0, 4).forEach(function (s) {
@@ -237,7 +257,16 @@
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
     foot.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value; input.value = ''; ask(t); });
 
+    window.addEventListener('squadron:ask', function (e) {
+      var t = e && e.detail && e.detail.text;
+      if (typeof t !== 'string' || !t.trim()) return;
+      setOpen(true);
+      if (log.querySelector('.chips')) log.querySelector('.chips').remove();
+      ask(t.slice(0, 500));
+    });
+
     document.body.appendChild(host);
+    if (script.getAttribute('data-open') === 'true') setOpen(true);
   }
 
   function boot() {

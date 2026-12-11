@@ -13,7 +13,7 @@ import { chromium } from 'playwright-core';
 import { callHandler } from './harness.mjs';
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mp3': 'audio/mpeg' };
-const ROUTES = { '/': 'index.html', '/deploy': 'deploy.html', '/terms': 'terms.html', '/privacy': 'privacy.html' };
+const ROUTES = { '/': 'index.html', '/deploy': 'deploy.html', '/terms': 'terms.html', '/privacy': 'privacy.html', '/support': 'support.html' };
 export const PROFILES = {
   desktop: { viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false },
   iphone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' },

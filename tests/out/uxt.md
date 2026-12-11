@@ -1,6 +1,6 @@
 # UX test results
 
-162 checks, 161 passed, 0 failed, 1 known issues.
+179 checks, 178 passed, 0 failed, 1 known issues.
 
 | area | check | result |
 |---|---|---|
@@ -34,6 +34,12 @@
 | static | privacy.html: every <img> has alt text | pass |
 | static | privacy.html: every button has an accessible name | pass |
 | static | privacy.html: one support address (info@squadron.tel) everywhere | pass |
+| static | support.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials) | pass |
+| static | support.html: no placeholder links (href="#", empty, javascript:) | pass |
+| static | support.html: every in-page anchor has a target | pass |
+| static | support.html: every <img> has alt text | pass |
+| static | support.html: every button has an accessible name | pass |
+| static | support.html: one support address (info@squadron.tel) everywhere | pass |
 | static | 404.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials) | pass |
 | static | 404.html: no placeholder links (href="#", empty, javascript:) | pass |
 | static | 404.html: every in-page anchor has a target | pass |
@@ -136,10 +142,19 @@
 | deploy page | the sink received the request with plan, company and email | pass |
 | deploy page | typing an email in the home-page box opens /deploy with it pre-filled and NOT in the web address, and the stored copy is cleared once read | pass |
 | deploy page | an old /deploy?email= link still pre-fills, then the address is removed from the address bar (plan kept) | pass |
-| sharing and search | home, deploy, terms and privacy each have a canonical URL, matching Open Graph/Twitter tags, favicon link and theme colour | pass |
+| support | the support page embeds the widget with a Squadron key | pass |
+| support | the chat opens by itself on /support and Alex says it is an AI agent | pass |
+| support | a topic button asks Alex (a real /api/chat call with the Squadron key) and the answer is the sound fix, not a sales line | pass |
+| support | "Talk to a person" opens an email to info@squadron.tel that already contains my question and Alex's answer, and not the greeting | pass |
+| support | a question Alex has no verified answer to is not guessed at: it points to the email and the person button | pass |
+| support | dashboard, missing-reply, cancel, emergency and privacy questions each get the right true answer | pass |
+| support | Escape closes the chat on the support page | pass |
+| support | with the widget blocked, every topic is still a mailto link to info@squadron.tel and no chat call is made | pass |
+| support | the tenant chat endpoint stops a flood (429 after 60 a minute) and answers normally before that | pass |
+| sharing and search | home, deploy, terms, privacy and support each have a canonical URL, matching Open Graph/Twitter tags, favicon link and theme colour | pass |
 | sharing and search | favicon.svg exists, is a valid SVG with the brand S glyph from the footer logo | pass |
 | sharing and search | robots.txt allows the site, keeps crawlers out of /api/, and points to the sitemap | pass |
-| sharing and search | sitemap.xml lists exactly the four public pages by their canonical URLs | pass |
+| sharing and search | sitemap.xml lists exactly the five public pages by their canonical URLs | pass |
 | sharing and search | vercel.json serves static files (favicon, robots, sitemap) before the 404 route | pass |
 | sharing and search | the 404 page is marked noindex | pass |
 | layout | no page scrolls sideways at 320, 390, 768 or 1280 px wide | pass |
@@ -156,11 +171,13 @@
 | accessibility | deploy page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
 | accessibility | terms page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
 | accessibility | privacy page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
+| accessibility | support (chat open) page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
 | accessibility | 404 page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
 | accessibility | home page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
 | accessibility | deploy page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
 | accessibility | terms page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
 | accessibility | privacy page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
+| accessibility | support (chat open) page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
 | accessibility | 404 page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles) | pass |
 | accessibility | keyboard: with the chat closed, Tab never lands inside the hidden chat window | pass |
 | accessibility | keyboard: opening the chat from the button marks it expanded and moves focus to the message box | pass |

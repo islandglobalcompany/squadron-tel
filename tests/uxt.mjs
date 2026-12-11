@@ -37,7 +37,7 @@ const note = (area, id, desc, pass, detail = '', level = 'fail') => {
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const visibleText = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const LEDGER_EV = evidence(ROOT, {});
-const PAGES = { 'index.html': read('index.html'), 'deploy.html': read('deploy.html'), 'terms.html': read('terms.html'), 'privacy.html': read('privacy.html'), '404.html': read('404.html') };
+const PAGES = { 'index.html': read('index.html'), 'deploy.html': read('deploy.html'), 'terms.html': read('terms.html'), 'privacy.html': read('privacy.html'), 'support.html': read('support.html'), '404.html': read('404.html') };
 
 // ------------------------------------------------------------------ STATIC CHECKS
 {
@@ -67,7 +67,7 @@ const PAGES = { 'index.html': read('index.html'), 'deploy.html': read('deploy.ht
     note(A, `contact-email:${f}`, `${f}: one support address (${facts.CONTACT_EMAIL}) everywhere`, [...emails].every((e) => e === facts.CONTACT_EMAIL), [...emails].join(', '));
   }
   // inline scripts parse
-  for (const f of ['index.html', 'deploy.html']) {
+  for (const f of ['index.html', 'deploy.html', 'support.html']) {
     const scripts = [...PAGES[f].matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
     const errs = [];
     scripts.forEach((src, i) => { try { new vm.Script(src); } catch (e) { errs.push(`#${i}: ${e.message}`); } });
@@ -152,7 +152,7 @@ const PAGES = { 'index.html': read('index.html'), 'deploy.html': read('deploy.ht
 const calls = [];
 const overrides = {};
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
-const PAGE_ROUTES = { '/': 'index.html', '/deploy': 'deploy.html', '/terms': 'terms.html', '/privacy': 'privacy.html' };
+const PAGE_ROUTES = { '/': 'index.html', '/deploy': 'deploy.html', '/terms': 'terms.html', '/privacy': 'privacy.html', '/support': 'support.html' };
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://127.0.0.1');
   if (u.pathname.startsWith('/api/')) {
@@ -574,10 +574,61 @@ for (const [route, label] of [['/terms', 'terms'], ['/privacy', 'privacy'], ['/d
   await page.__ctx.close();
 }
 
+// ---- support: Squadron's own support runs on Squadron's own chat widget
+{
+  AREA.support = 'support';
+  const KEY = (PAGES['support.html'].match(/data-key="(sq_live_[0-9a-f]+)"/) || [])[1];
+  note(AREA.support, 'support-key', 'the support page embeds the widget with a Squadron key', !!KEY, String(KEY));
+  resetServer();
+  const page = await newPage({ width: 1280, height: 900 });
+  await page.goto(BASE + '/support', { waitUntil: 'load' });
+  const opened = await waitFor(() => page.locator('.panel.open').count().then((n) => n === 1).catch(() => false), 5000);
+  const greet = opened ? await page.locator('.m.bot').first().textContent() : '';
+  note(AREA.support, 'opens-and-says-ai', 'the chat opens by itself on /support and Alex says it is an AI agent', opened && /AI agent/.test(greet), greet.slice(0, 80));
+  await page.click('a.topic[data-ask="The voices won\'t play"]');
+  const gotAnswer = await waitFor(() => page.locator('.m.bot').count().then((n) => n >= 2), 4000);
+  const ans = gotAnswer ? await page.locator('.m.bot').nth(1).textContent() : '';
+  const post = callsTo('/api/chat', 'POST').find((c) => c.body && c.body.key === KEY);
+  note(AREA.support, 'topic-asks-alex', 'a topic button asks Alex (a real /api/chat call with the Squadron key) and the answer is the sound fix, not a sales line', !!post && /volume/i.test(ans) && /silent switch|muted/i.test(ans), ans.slice(0, 100));
+  const href = await page.locator('.meta a').first().getAttribute('href');
+  const body = decodeURIComponent((href.match(/[?&]body=([^&]*)/) || [])[1] || '');
+  note(AREA.support, 'person-email-has-conversation', '"Talk to a person" opens an email to info@squadron.tel that already contains my question and Alex\'s answer, and not the greeting', /^mailto:info@squadron\.tel\?subject=Squadron%20support/.test(href) && /Me: The voices won't play/.test(body) && /Alex: Sorry about that/.test(body) && !/Hi, I'm Alex/.test(body), href.slice(0, 120));
+  await page.fill('.row input', 'what is the weather in Paris');
+  await page.press('.row input', 'Enter');
+  const fb = await waitFor(() => page.locator('.m.bot').count().then((n) => n >= 3), 4000);
+  const fbText = fb ? await page.locator('.m.bot').nth(2).textContent() : '';
+  note(AREA.support, 'unknown-goes-to-person', 'a question Alex has no verified answer to is not guessed at: it points to the email and the person button', /rather not guess/.test(fbText) && /info@squadron\.tel/.test(fbText), fbText.slice(0, 100));
+  const phrases = { 'Is there a dashboard?': /doesn't offer/, 'I submitted the form and nobody replied': /Email .*info@squadron\.tel.*company name/, 'how do I cancel': /final and non-refundable|nothing to cancel/, 'call 911': /911/, 'how do I delete my data': /Privacy Request/ };
+  const out = [];
+  for (const [q, re] of Object.entries(phrases)) {
+    const r = await page.evaluate(async ([k, q]) => { const x = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: k, message: q }) }); return (await x.json()).reply || ''; }, [KEY, q]);
+    if (!re.test(r)) out.push(`${q} -> ${r.slice(0, 60)}`);
+  }
+  note(AREA.support, 'support-answers', 'dashboard, missing-reply, cancel, emergency and privacy questions each get the right true answer', out.length === 0, out.join(' | '));
+  await page.keyboard.press('Escape');
+  const closed = await waitFor(() => page.locator('.panel.open').count().then((n) => n === 0), 2000);
+  note(AREA.support, 'escape-closes', 'Escape closes the chat on the support page', closed);
+  await page.__ctx.close();
+
+  // Without the widget (blocked or no JavaScript for it) the topic buttons are still ways to reach a person.
+  resetServer();
+  const bare = await newPage({ width: 1280, height: 900 });
+  await bare.route('**/widget.js', (r) => r.abort());
+  await bare.goto(BASE + '/support', { waitUntil: 'load' }); await sleep(300);
+  const hrefs = await bare.$$eval('a.topic', (as) => as.map((a) => a.getAttribute('href')));
+  const noHost = await bare.evaluate(() => !document.getElementById('squadron-widget'));
+  const clicked = await bare.evaluate(() => { const a = document.querySelector('a.topic'); let prevented = false; a.addEventListener('click', (e) => { prevented = e.defaultPrevented; e.preventDefault(); }, { once: false }); a.click(); return prevented; });
+  note(AREA.support, 'works-without-widget', 'with the widget blocked, every topic is still a mailto link to info@squadron.tel and no chat call is made', noHost && hrefs.length === 9 && hrefs.every((h) => /^mailto:info@squadron\.tel\?subject=/.test(h)) && callsTo('/api/chat', 'POST').length === 0, hrefs.join(' '));
+  await bare.__ctx.close();
+  const statuses = [];
+  for (let i = 0; i < 62; i++) statuses.push(await (await fetch(BASE + '/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: KEY, message: 'pricing' }) })).status);
+  note(AREA.support, 'tenant-rate-limit', 'the tenant chat endpoint stops a flood (429 after 60 a minute) and answers normally before that', statuses[0] === 200 && statuses.slice(0, 55).every((s) => s === 200) && statuses[61] === 429, `${statuses[0]} ... ${statuses[61]}`);
+}
+
 // ---- sharing and search: every page names itself, canonical URLs are real routes, favicon/robots/sitemap exist
 {
   AREA.share = 'sharing and search';
-  const routes = { 'index.html': 'https://squadron.tel/', 'deploy.html': 'https://squadron.tel/deploy', 'terms.html': 'https://squadron.tel/terms', 'privacy.html': 'https://squadron.tel/privacy' };
+  const routes = { 'index.html': 'https://squadron.tel/', 'deploy.html': 'https://squadron.tel/deploy', 'terms.html': 'https://squadron.tel/terms', 'privacy.html': 'https://squadron.tel/privacy', 'support.html': 'https://squadron.tel/support' };
   const bad = [];
   for (const [f, url] of Object.entries(routes)) {
     const h = PAGES[f];
@@ -594,13 +645,13 @@ for (const [route, label] of [['/terms', 'terms'], ['/privacy', 'privacy'], ['/d
     if (!title || title.length > 70) bad.push(`${f}: title length`);
     if (!desc || desc.length < 50 || desc.length > 200) bad.push(`${f}: description length`);
   }
-  note(AREA.share, 'page-meta', 'home, deploy, terms and privacy each have a canonical URL, matching Open Graph/Twitter tags, favicon link and theme colour', bad.length === 0, bad.join(' | '));
+  note(AREA.share, 'page-meta', 'home, deploy, terms, privacy and support each have a canonical URL, matching Open Graph/Twitter tags, favicon link and theme colour', bad.length === 0, bad.join(' | '));
   const svg = read('favicon.svg');
   note(AREA.share, 'favicon-file', 'favicon.svg exists, is a valid SVG with the brand S glyph from the footer logo', /^<svg [^>]*viewBox="[^"]+"/.test(svg) && /<\/svg>\s*$/.test(svg) && PAGES['index.html'].includes(svg.match(/<path d="([^"]+)"/)[1]), String(svg.length));
   const robots = read('robots.txt'), sm = read('sitemap.xml');
   note(AREA.share, 'robots', 'robots.txt allows the site, keeps crawlers out of /api/, and points to the sitemap', /User-agent: \*/.test(robots) && /Allow: \//.test(robots) && /Disallow: \/api\//.test(robots) && /Sitemap: https:\/\/squadron\.tel\/sitemap\.xml/.test(robots), robots);
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
-  note(AREA.share, 'sitemap', 'sitemap.xml lists exactly the four public pages by their canonical URLs', JSON.stringify(locs) === JSON.stringify(Object.values(routes).sort()), locs.join(', '));
+  note(AREA.share, 'sitemap', 'sitemap.xml lists exactly the five public pages by their canonical URLs', JSON.stringify(locs) === JSON.stringify(Object.values(routes).sort()), locs.join(', '));
   const vj = JSON.parse(read('vercel.json'));
   const fsHandled = vj.routes.some((r) => r.handle === 'filesystem');
   note(AREA.share, 'static-files-served', 'vercel.json serves static files (favicon, robots, sitemap) before the 404 route', fsHandled && vj.routes.findIndex((r) => r.handle === 'filesystem') < vj.routes.findIndex((r) => r.status === 404));
@@ -610,7 +661,7 @@ for (const [route, label] of [['/terms', 'terms'], ['/privacy', 'privacy'], ['/d
 // ---- layout: nothing scrolls sideways, text stays readable, standalone links and buttons are tappable
 {
   AREA.layout = AREA.layout || 'layout';
-  const pages = [['/', 'home'], ['/deploy', 'deploy'], ['/terms', 'terms'], ['/privacy', 'privacy']];
+  const pages = [['/', 'home'], ['/deploy', 'deploy'], ['/terms', 'terms'], ['/privacy', 'privacy'], ['/support', 'support']];
   const widths = [320, 390, 768, 1280];
   const sideways = [], tiny = [], smallTargets = [];
   for (const [path, label] of pages) {
@@ -682,7 +733,7 @@ for (const [route, label] of [['/terms', 'terms'], ['/privacy', 'privacy'], ['/d
 // ---- accessibility: axe-core (vendored in tests/vendor, Mozilla Public License 2.0) on every page at desktop and 320 px, and with the chat dialog open
 {
   const AX = fs.readFileSync(path.join(ROOT, 'tests/vendor/axe.min.js'), 'utf8');
-  const PAGES_AX = [['/', 'home'], ['/deploy', 'deploy'], ['/terms', 'terms'], ['/privacy', 'privacy'], ['/no-such-page', '404']];
+  const PAGES_AX = [['/', 'home'], ['/deploy', 'deploy'], ['/terms', 'terms'], ['/privacy', 'privacy'], ['/support', 'support (chat open)'], ['/no-such-page', '404']];
   for (const [w, h, label] of [[1280, 800, 'desktop'], [320, 640, '320px']]) {
     for (const [u, name] of PAGES_AX) {
       const page = await newPage({ width: w, height: h });

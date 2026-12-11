@@ -8,6 +8,9 @@
 // To add a customer: add an entry here, keep every fact traceable to the customer's own
 // published pages, and add a test in tests/chat.test.mjs.
 
+import { classify, kbReply } from '../lib/kb.js';
+import { CONTACT_EMAIL } from '../lib/facts.js';
+
 const station = {
   id: 'station',
   name: 'Station',
@@ -142,10 +145,111 @@ const station = {
   ],
 };
 
+// ---- Squadron's own support: Squadron's product used to help people with Squadron. ----
+// Every reply states only what lib/facts.js says is true today. The topics below are the
+// questions people actually get stuck on; anything else falls through to the general
+// knowledge base in lib/kb.js (pricing, setup, billing, voices...), and anything that still
+// does not match goes to the fallback, which hands the visitor to a person by email.
+const MAIL = `[${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL})`;
+const SUPPORT_KB = [
+  {
+    id: 'no_audio',
+    patterns: [/\b(can'?t|cannot|couldn'?t|don'?t|doesn'?t|won'?t|not|no|nothing|isn'?t|aren'?t)\b[^.?!]*\b(hear|sound|audio|plays?|playing)\b/, /\b(no sound|muted|silent|nothing plays)\b/, /\bvoices? (don'?t|doesn'?t|won'?t|not|aren'?t|isn'?t|stopped)\b/],
+    reply:
+      "Sorry about that. Check the basics first: device volume, the tab not muted, and on a phone the silent switch (it can mute web audio). Agent voices play from files on the page; if one can't load, the page switches to your browser's built-in voice, which sounds different. A page refresh often clears a stuck player. If it's still silent, tell me your device and browser, or email " + MAIL + " and a person will look.",
+  },
+  {
+    id: 'mic',
+    patterns: [/\b(mic|microphone)\b/, /\b(talk|speak|speaking)\b[^.?!]*\b(to|with)\b[^.?!]*\b(alex|you)\b[^.?!]*\b(not|won'?t|doesn'?t|can'?t)\b/],
+    reply:
+      "The live voice demo needs your browser's microphone permission. If you blocked it, click the padlock (or settings) icon in the address bar, allow the microphone for squadron.tel, and reload. On a phone, also check the browser has microphone access in the device settings. No microphone? Type to me in chat instead; it works the same way.",
+  },
+  {
+    id: 'form_no_reply',
+    patterns: [/\b(submitted|sent|filled|requested)\b[^.?!]*\b(form|request|plan)\b[^.?!]*\b(no|nobody|no one|never|haven'?t|hasn'?t|didn'?t|nothing|still|waiting)\b/, /\b(no|nobody|no one|never|haven'?t|hasn'?t|didn'?t|nothing|still waiting)\b[^.?!]*\b(reply|replied|response|responded|heard back|answer|answered|email|emailed|invoice)\b/, /\bwhere('?s| is) my (invoice|request|reply|email)\b/],
+    reply:
+      "Sorry you're waiting. I can't see whether a request arrived. Email " + MAIL + " from the address you used, with your company name and the plan you chose, and a person will look for it. The form charges nothing, so there's nothing to reverse. We don't promise a reply time.",
+  },
+  {
+    id: 'form_error',
+    patterns: [/\b(form|submit|button|request my squad)\b[^.?!]*\b(error|broken|stuck|disabled|grey|gray|won'?t|doesn'?t|not working|can'?t)\b/, /\bcan'?t (submit|request|sign ?up)\b/],
+    reply:
+      "The request form needs a first name, a work email and a company name, plus the two boxes confirming you're 18 or older and agree to the Terms and Privacy Policy. The button stays off until they're filled and ticked. If it still won't send, use the **Email my request** button that appears, or email " + MAIL + " with your company name and the plan you want.",
+  },
+  {
+    id: 'widget_install',
+    patterns: [/\b(widget|embed|script tag|snippet|data-key|install\w*)\b/, /\b(add|put|use)\b[^.?!]*\b(chat|agent|alex)\b[^.?!]*\b(my|our|on)\b[^.?!]*\b(site|website|page)\b/],
+    reply:
+      'The chat widget is one script tag plus a key that Squadron issues: <script src="https://squadron.tel/widget.js" data-key="YOUR_KEY"></script>. The team loads your content (FAQs, PDFs or help-page links) by hand and sets the sites the key may run on, so a key won\'t work on other domains. The widget tells visitors it is an automated assistant and, when it can\'t answer, points them to a person by email. To get one, [request a plan](/deploy).',
+  },
+  {
+    id: 'content',
+    patterns: [/\b(knowledge base|faq|faqs|pdfs?|help (page|center|centre|docs?)|my content|train (it|the)|what (does|will) (it|the agent) (know|answer))\b/],
+    reply:
+      "The widget answers only from content you provide: FAQs, PDFs or links to help pages. You email it to the team and they load it by hand; it never invents facts and sends the visitor to a person by email when it has no answer. There is no self-serve upload or dashboard.",
+  },
+  {
+    id: 'next_steps',
+    patterns: [/\bwhat (happens|comes|is) (next|after)\b/, /\b(after|once) i (submit|request|send|sign)\b/, /\bnext steps?\b/],
+    reply:
+      "After you request a plan, a person on the team emails you next steps and an invoice for the first 30-day period. The form itself charges nothing. We give no setup-time promise; the team confirms timing by email. Questions before then? Ask me, or email " + MAIL + ".",
+  },
+  {
+    id: 'change_plan',
+    patterns: [/\b(upgrade|downgrade|change (my |the )?plan|switch (my |the )?plan|bigger plan|smaller plan|more minutes|more agents|add (a )?(number|agent))\b/],
+    reply:
+      "I can't change a plan from here. Email " + MAIL + " with the plan you want, from the address on your request, and a person takes it from there. Plans are prepaid for 30 days, and voice minutes beyond a plan's allowance are $0.04 each.",
+  },
+  {
+    id: 'privacy_request',
+    patterns: [/\b(delete|remove|erase|export|copy of)\b[^.?!]*\b(my )?(data|information|details|chat|messages)\b/, /\bprivacy request\b|\b(gdpr|ccpa|data subject)\b/, /\b(opt.?out|unsubscribe)\b/],
+    reply:
+      'To access, correct or delete your information, or use any other privacy right, email ' + MAIL + ' with the subject "Privacy Request" and enough detail for us to verify it is you. The full policy is at [Privacy Policy](/privacy). Squadron does not have customer accounts, so there is no account page to do this from.',
+  },
+  {
+    id: 'security_report',
+    patterns: [/\b(vulnerabilit\w*|security (issue|bug|hole|report|problem)|responsible disclosure|found a (hole|vuln\w*))\b/],
+    reply:
+      'Please email ' + MAIL + ' with the subject "Security" and what you found, how to reproduce it and the page it is on. A person reads it. Please leave passwords, card numbers and other people\'s data out of the message.',
+  },
+  {
+    id: 'site_bug',
+    patterns: [/\b(bug|glitch|crash\w*|broken|not working|doesn'?t work|error message|something went wrong)\b/],
+    reply:
+      "Sorry about that. Tell me what you were doing and on which page, or email " + MAIL + " with the page address, your device and browser and what you saw, and a person will look into it.",
+  },
+];
+
+const supportAnswer = { kb: SUPPORT_KB };
+
+const squadron = {
+  id: 'squadron',
+  name: 'Squadron',
+  origins: ['https://squadron.tel', 'https://www.squadron.tel'],
+  agent: { name: 'Alex', title: 'AI agent, Squadron support' },
+  greeting:
+    "Hi, I'm Alex, an AI agent at Squadron. I can help with pricing, setup, billing, the chat widget, phone lines and the voices, and I'll tell you straight what Squadron doesn't offer. If I can't answer, a person reads email at " + CONTACT_EMAIL + ".",
+  suggestions: ['How do I get started?', 'How does billing work?', 'How do I install the chat widget?', "The voices won't play"],
+  handoff: { label: 'Talk to a person', email: CONTACT_EMAIL, subject: 'Squadron support' },
+  fallback:
+    "I don't have a verified answer to that, and I'd rather not guess. A person reads email at " + MAIL + ", or use the Talk to a person button below, which starts an email with this conversation in it.",
+  kb: SUPPORT_KB,
+  // Support topics first, then the general offline knowledge base; no match means a person.
+  respond(message) {
+    if (classify(message) === 'emergency') return { reply: kbReply(message, 'chat').text, topic: 'emergency' };
+    const hit = answer(supportAnswer, message);
+    if (hit) return { reply: hit.reply, topic: hit.id };
+    const k = kbReply(message, 'chat');
+    if (k.intent === 'unknown') return null;
+    return { reply: k.text, topic: k.intent };
+  },
+};
+
 // Publishable keys. They are not secrets (they sit in the customer's HTML);
 // the allowed origins above are what limits where a key can be used.
 export const TENANTS = {
   sq_live_902c83f9fa49f8ed0fd1e178: station,
+  sq_live_2ac6154a341dc88a89701e2a: squadron,
 };
 
 export function findTenant(key) {

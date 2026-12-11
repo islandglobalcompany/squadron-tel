@@ -3,11 +3,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import handler from '../api/chat.js';
 import { TENANTS, findTenant, answer } from '../api/_tenants.js';
+import { resetRate } from '../lib/rate.js';
+import { falseClaims, CONTACT_EMAIL } from '../lib/facts.js';
+import { kbReply } from '../lib/kb.js';
 
 const KEY = Object.keys(TENANTS)[0];
 const STATION = 'https://station.tel';
 
-function call({ method = 'POST', body, query, origin } = {}) {
+function call({ method = 'POST', body, query, origin, keepRate = false } = {}) {
+  if (!keepRate) resetRate();
   const headers = {};
   if (origin) headers.origin = origin;
   const req = { method, body, query, headers };
@@ -128,4 +132,93 @@ test('Squadron site chat without a key still answers (offline knowledge base whe
 
 test('answer() returns null for text that matches nothing', () => {
   assert.equal(answer(findTenant(KEY), 'zzz qqq'), null);
+});
+
+// ---------------------------------------------------------------- Squadron's own support tenant
+const SQ_KEY = Object.keys(TENANTS).find((k) => TENANTS[k].id === 'squadron');
+const SQ = TENANTS[SQ_KEY];
+const SITE = 'https://squadron.tel';
+const sq = (message, extra = {}) => call({ body: { key: SQ_KEY, message, ...extra }, origin: SITE });
+
+test('Squadron support: config says it is an AI agent, works on squadron.tel and www, and nowhere else', () => {
+  const r = call({ method: 'GET', query: { key: SQ_KEY }, origin: SITE });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.name, 'Squadron');
+  assert.match(r.json.greeting, /AI agent/);
+  assert.equal(r.json.handoff.email, CONTACT_EMAIL);
+  assert.ok(!('kb' in r.json) && !('origins' in r.json) && !('respond' in r.json));
+  assert.equal(call({ method: 'GET', query: { key: SQ_KEY }, origin: 'https://www.squadron.tel' }).status, 200);
+  assert.equal(sq('hi').status, 200);
+  assert.equal(call({ body: { key: SQ_KEY, message: 'hi' }, origin: STATION }).status, 403);
+  assert.equal(call({ body: { key: SQ_KEY, message: 'hi' }, origin: 'https://evil.example' }).status, 403);
+  assert.equal(call({ body: { key: KEY, message: 'hi' }, origin: SITE }).status, 403, "Station's key must not work on squadron.tel");
+});
+
+test('Squadron support: every suggested question gets a real answer', () => {
+  for (const q of SQ.suggestions) assert.equal(sq(q).json.answered, true, q);
+});
+
+test('Squadron support: routes the questions people actually get stuck on', () => {
+  const cases = {
+    "The voices won't play": 'no_audio',
+    "I can't hear anything": 'no_audio',
+    'my microphone is blocked': 'mic',
+    'I submitted the form and nobody replied': 'form_no_reply',
+    'where is my invoice': 'form_no_reply',
+    'the submit button is disabled': 'form_error',
+    'how do I install the chat widget': 'widget_install',
+    'can I upload my FAQ pdf': 'content',
+    'what happens after I submit': 'next_steps',
+    'I want to upgrade my plan': 'change_plan',
+    'please delete my data': 'privacy_request',
+    'I found a vulnerability': 'security_report',
+    'the page is broken': 'site_bug',
+    'How much does it cost?': 'pricing',
+    'How do I cancel?': 'cancel',
+    'Can I get a refund?': 'refund',
+    'call 911': 'emergency',
+  };
+  for (const [q, topic] of Object.entries(cases)) assert.equal(sq(q).json.topic, topic, q);
+});
+
+test('Squadron support: a question it has no verified answer to is not guessed at, and is logged for the team', () => {
+  const logged = [];
+  const orig = console.log;
+  console.log = (...a) => logged.push(a.join(' '));
+  let r;
+  try { r = sq('what is the weather in Paris'); } finally { console.log = orig; }
+  assert.equal(r.json.answered, false);
+  assert.match(r.json.reply, /rather not guess/);
+  assert.match(r.json.reply, /info@squadron\.tel/);
+  assert.ok(logged.some((l) => /\[UNANSWERED\]/.test(l) && /"tenant":"squadron"/.test(l)), logged.join('|'));
+});
+
+test('Squadron support: nothing it says promises what Squadron does not have, and it only ever gives the one support address', () => {
+  const texts = [SQ.greeting, SQ.fallback, ...SQ.kb.map((e) => e.reply)];
+  for (const q of ['pricing', 'setup', 'billing', 'phone', 'integrations', 'dashboard', 'sla', 'agents', 'security', 'trial', 'hours', 'latency', 'human', 'whatis', 'proof', 'replytime', 'thanks', 'bye', 'hi']) {
+    const r = SQ.respond(q);
+    if (r) texts.push(r.reply);
+  }
+  for (const t of texts) {
+    assert.deepEqual(falseClaims(t), [], t.slice(0, 80));
+    const mails = (t.match(/[\w.+-]+@[\w-]+(?:\.[a-z]+)+/gi) || []).map((m) => m.toLowerCase());
+    assert.ok(mails.every((m) => m === CONTACT_EMAIL), t.slice(0, 80) + ' -> ' + mails.join(','));
+    assert.ok(!/\b(i am|i'm) (a )?(human|real person)\b/i.test(t), t.slice(0, 80));
+  }
+  assert.equal(kbReply('hi').action, 'continue');
+});
+
+test('Squadron support: honest about missing records and money', () => {
+  assert.match(sq('I submitted the form and nobody replied').json.reply, /can't see whether a request arrived/);
+  assert.match(sq('how do I cancel').json.reply, /nothing to cancel|never renew/i);
+  assert.match(sq('can I get a refund').json.reply, /non-refundable/);
+  assert.match(sq('is there a dashboard?').json.reply, /doesn't offer/);
+});
+
+test('Squadron support: the tenant chat endpoint rate-limits a flood and answers normally before that', () => {
+  resetRate();
+  const out = [];
+  for (let i = 0; i < 62; i++) out.push(call({ body: { key: SQ_KEY, message: 'pricing' }, origin: SITE, keepRate: true }).status);
+  assert.ok(out.slice(0, 60).every((s) => s === 200));
+  assert.equal(out[61], 429);
 });

@@ -43,6 +43,10 @@
       "dest": "/terms.html"
     },
     {
+      "src": "/support/?",
+      "dest": "/support.html"
+    },
+    {
       "src": "/api/voice",
       "dest": "/api/voice.js"
     },

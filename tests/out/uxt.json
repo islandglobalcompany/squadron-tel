@@ -1,7 +1,7 @@
 {
-  "finishedAt": "2026-12-11T08:31:18.440Z",
-  "total": 162,
-  "passed": 161,
+  "finishedAt": "2026-12-11T18:17:29.396Z",
+  "total": 179,
+  "passed": 178,
   "failed": 0,
   "warnings": 1,
   "results": [
@@ -241,6 +241,54 @@
       "area": "static",
       "id": "contact-email:privacy.html",
       "desc": "privacy.html: one support address (info@squadron.tel) everywhere",
+      "pass": true,
+      "detail": "info@squadron.tel",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "claims:support.html",
+      "desc": "support.html: no unsupported or contradicting claims (free trial, no card, SOC 2, dashboard, API, SMS, integrations, five-minute setup, fake hosts, testimonials)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "placeholder-links:support.html",
+      "desc": "support.html: no placeholder links (href=\"#\", empty, javascript:)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "dead-anchors:support.html",
+      "desc": "support.html: every in-page anchor has a target",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "img-alt:support.html",
+      "desc": "support.html: every <img> has alt text",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "button-name:support.html",
+      "desc": "support.html: every button has an accessible name",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "contact-email:support.html",
+      "desc": "support.html: one support address (info@squadron.tel) everywhere",
       "pass": true,
       "detail": "info@squadron.tel",
       "level": "pass"
@@ -730,7 +778,7 @@
       "id": "asks-claude",
       "desc": "the question is sent to /api/chat in voice mode",
       "pass": true,
-      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"59vmitxuamw\"}",
+      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"6p8qbe4m5ps\"}",
       "level": "pass"
     },
     {
@@ -826,7 +874,7 @@
       "id": "stt-fallback",
       "desc": "without browser speech recognition the demo records audio and sends it to /api/stt",
       "pass": true,
-      "detail": "mediaType=audio/webm bytes~131784",
+      "detail": "mediaType=audio/webm bytes~234516",
       "level": "pass"
     },
     {
@@ -1050,7 +1098,7 @@
       "id": "home-email-not-in-url",
       "desc": "typing an email in the home-page box opens /deploy with it pre-filled and NOT in the web address, and the stored copy is cleared once read",
       "pass": true,
-      "detail": "url=http://127.0.0.1:38583/deploy prefilled=priya@acme.com stored=null",
+      "detail": "url=http://127.0.0.1:33391/deploy prefilled=priya@acme.com stored=null",
       "level": "pass"
     },
     {
@@ -1058,13 +1106,85 @@
       "id": "legacy-email-link-stripped",
       "desc": "an old /deploy?email= link still pre-fills, then the address is removed from the address bar (plan kept)",
       "pass": true,
-      "detail": "url=http://127.0.0.1:38583/deploy?plan=scout prefilled=old@link.com",
+      "detail": "url=http://127.0.0.1:33391/deploy?plan=scout prefilled=old@link.com",
+      "level": "pass"
+    },
+    {
+      "area": "support",
+      "id": "support-key",
+      "desc": "the support page embeds the widget with a Squadron key",
+      "pass": true,
+      "detail": "sq_live_2ac6154a341dc88a89701e2a",
+      "level": "pass"
+    },
+    {
+      "area": "support",
+      "id": "opens-and-says-ai",
+      "desc": "the chat opens by itself on /support and Alex says it is an AI agent",
+      "pass": true,
+      "detail": "Hi, I'm Alex, an AI agent at Squadron. I can help with pricing, setup, billing, ",
+      "level": "pass"
+    },
+    {
+      "area": "support",
+      "id": "topic-asks-alex",
+      "desc": "a topic button asks Alex (a real /api/chat call with the Squadron key) and the answer is the sound fix, not a sales line",
+      "pass": true,
+      "detail": "Sorry about that. Check the basics first: device volume, the tab not muted, and on a phone the silen",
+      "level": "pass"
+    },
+    {
+      "area": "support",
+      "id": "person-email-has-conversation",
+      "desc": "\"Talk to a person\" opens an email to info@squadron.tel that already contains my question and Alex's answer, and not the greeting",
+      "pass": true,
+      "detail": "mailto:info@squadron.tel?subject=Squadron%20support&body=Hi%2C%0A%0A(Write%20what%20you%20need%20here.)%0A%0A---%20My%20",
+      "level": "pass"
+    },
+    {
+      "area": "support",
+      "id": "unknown-goes-to-person",
+      "desc": "a question Alex has no verified answer to is not guessed at: it points to the email and the person button",
+      "pass": true,
+      "detail": "I don't have a verified answer to that, and I'd rather not guess. A person reads email at info@squad",
+      "level": "pass"
+    },
+    {
+      "area": "support",
+      "id": "support-answers",
+      "desc": "dashboard, missing-reply, cancel, emergency and privacy questions each get the right true answer",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "support",
+      "id": "escape-closes",
+      "desc": "Escape closes the chat on the support page",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "support",
+      "id": "works-without-widget",
+      "desc": "with the widget blocked, every topic is still a mailto link to info@squadron.tel and no chat call is made",
+      "pass": true,
+      "detail": "mailto:info@squadron.tel?subject=Getting%20started mailto:info@squadron.tel?subject=Plans%20and%20pricing mailto:info@squadron.tel?subject=Billing mailto:info@squadron.tel?subject=Chat%20widget mailto:info@squadron.tel?subject=Phone%20line mailto:info@squadron.tel?subject=Voices%20will%20not%20play mailto:info@squadron.tel?subject=Cancel%20or%20refund mailto:info@squadron.tel?subject=Privacy%20Req",
+      "level": "pass"
+    },
+    {
+      "area": "support",
+      "id": "tenant-rate-limit",
+      "desc": "the tenant chat endpoint stops a flood (429 after 60 a minute) and answers normally before that",
+      "pass": true,
+      "detail": "200 ... 429",
       "level": "pass"
     },
     {
       "area": "sharing and search",
       "id": "page-meta",
-      "desc": "home, deploy, terms and privacy each have a canonical URL, matching Open Graph/Twitter tags, favicon link and theme colour",
+      "desc": "home, deploy, terms, privacy and support each have a canonical URL, matching Open Graph/Twitter tags, favicon link and theme colour",
       "pass": true,
       "detail": "",
       "level": "pass"
@@ -1088,9 +1208,9 @@
     {
       "area": "sharing and search",
       "id": "sitemap",
-      "desc": "sitemap.xml lists exactly the four public pages by their canonical URLs",
+      "desc": "sitemap.xml lists exactly the five public pages by their canonical URLs",
       "pass": true,
-      "detail": "https://squadron.tel/, https://squadron.tel/deploy, https://squadron.tel/privacy, https://squadron.tel/terms",
+      "detail": "https://squadron.tel/, https://squadron.tel/deploy, https://squadron.tel/privacy, https://squadron.tel/support, https://squadron.tel/terms",
       "level": "pass"
     },
     {
@@ -1186,7 +1306,7 @@
       "id": "reduced-motion-no-video",
       "desc": "reduced-motion setting: no video is requested",
       "pass": true,
-      "detail": "{\"onLoad\":{\"mp4\":0,\"all\":12},\"mp4\":0,\"fullPng\":0,\"webp\":21,\"badges\":0}",
+      "detail": "{\"onLoad\":{\"mp4\":0,\"all\":12},\"mp4\":0,\"fullPng\":0,\"webp\":22,\"badges\":0}",
       "level": "pass"
     },
     {
@@ -1217,6 +1337,14 @@
       "area": "accessibility",
       "id": "axe:privacy:desktop",
       "desc": "privacy page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "axe:support (chat open):desktop",
+      "desc": "support (chat open) page at desktop: no axe-core violations (contrast, labels, landmarks, names, roles)",
       "pass": true,
       "detail": "",
       "level": "pass"
@@ -1257,6 +1385,14 @@
       "area": "accessibility",
       "id": "axe:privacy:320px",
       "desc": "privacy page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles)",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "accessibility",
+      "id": "axe:support (chat open):320px",
+      "desc": "support (chat open) page at 320px: no axe-core violations (contrast, labels, landmarks, names, roles)",
       "pass": true,
       "detail": "",
       "level": "pass"
