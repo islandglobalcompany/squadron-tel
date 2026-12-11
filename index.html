@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Squadron — AI Voice and Chat Support Agents</title>
 <meta name="description" content="AI voice and chat support agents. Hear all 24 voices and talk to Alex with no signup, then request a plan. Plans from $99 per 30 days, prepaid.">
+<link rel="canonical" href="https://squadron.tel/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#07102B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Squadron">
+<meta property="og:title" content="Squadron — AI Voice and Chat Support Agents">
+<meta property="og:description" content="AI voice and chat support agents. Hear all 24 voices and talk to Alex with no signup, then request a plan. Plans from $99 per 30 days, prepaid.">
+<meta property="og:url" content="https://squadron.tel/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Squadron — AI Voice and Chat Support Agents">
+<meta name="twitter:description" content="AI voice and chat support agents. Hear all 24 voices and talk to Alex with no signup, then request a plan. Plans from $99 per 30 days, prepaid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
@@ -73,11 +84,11 @@ nav{
   color:var(--slate);text-decoration:none;
   font-size:13px;font-weight:500;letter-spacing:0.03em;
   transition:color 0.2s,text-shadow 0.2s;
-  position:relative;
+  position:relative;display:inline-block;padding:4px 0;
 }
 .nav-links a:hover{color:var(--white);text-shadow:0 0 20px rgba(255,255,255,0.3);}
 .nav-links a::after{
-  content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
   background:var(--signal);transform:scaleX(0);transition:transform 0.2s ease;
 }
 .nav-links a:hover::after{transform:scaleX(1);}
@@ -317,7 +328,7 @@ nav{
   padding:0 48px;margin-bottom:64px;
   max-width:1400px;margin-left:auto;margin-right:auto;
 }
-.section-label{font-size:10px;font-weight:700;letter-spacing:0.2em;color:var(--signal);text-transform:uppercase;margin-bottom:16px;}
+.section-label{font-size:12px;font-weight:700;letter-spacing:0.2em;color:var(--signal);text-transform:uppercase;margin-bottom:16px;}
 .section-title{
   font-family:'Barlow Condensed',sans-serif;
   font-size:clamp(40px,5vw,68px);font-weight:900;line-height:0.95;
@@ -354,11 +365,11 @@ nav{
   text-transform:uppercase;letter-spacing:0.08em;color:var(--white);line-height:1;margin-bottom:3px;
   text-shadow:0 2px 8px rgba(0,0,0,0.5);
 }
-.portrait-role{font-size:9px;font-weight:700;letter-spacing:0.18em;color:var(--signal);text-transform:uppercase;opacity:0.9;}
+.portrait-role{font-size:11px;font-weight:700;letter-spacing:0.12em;color:var(--signal);text-transform:uppercase;opacity:0.9;}
 .portrait-live-badge{
   position:absolute;top:10px;right:10px;
   background:var(--signal);color:var(--navy);
-  font-size:8px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;
+  font-size:10px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;
   padding:3px 7px;font-family:'Inter',sans-serif;line-height:1.4;
   box-shadow:0 2px 8px rgba(206,235,0,0.4);
 }
@@ -485,7 +496,7 @@ nav{
 .api-inner{max-width:1400px;margin:0 auto;}
 .api-grid{display:grid;grid-template-columns:280px 1fr;gap:40px;}
 .api-nav{position:sticky;top:100px;}
-.api-nav-title{font-size:10px;font-weight:700;letter-spacing:0.2em;color:var(--slate);text-transform:uppercase;margin-bottom:20px;}
+.api-nav-title{font-size:11px;font-weight:700;letter-spacing:0.2em;color:var(--slate);text-transform:uppercase;margin-bottom:20px;}
 .api-nav-items{list-style:none;}
 .api-nav-items a{display:block;padding:8px 0;font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.06);transition:color 0.2s;}
 .api-nav-items a:hover{color:var(--white);}
@@ -528,9 +539,9 @@ footer{
 }
 .footer-logo{display:inline-block;text-decoration:none;margin-bottom:12px;line-height:0;}
 .footer-logo-svg{height:26px;width:auto;display:block;overflow:visible;}
-.footer-copy{font-size:12px;color:rgba(255,255,255,0.58);}
-.footer-links{display:flex;gap:28px;}
-.footer-links a{font-size:12px;color:rgba(255,255,255,0.62);text-decoration:none;transition:color 0.2s;}
+.footer-copy{font-size:13px;color:rgba(255,255,255,0.58);}
+.footer-links{display:flex;flex-wrap:wrap;gap:2px 24px;}
+.footer-links a{display:inline-block;padding:6px 0;font-size:13px;color:rgba(255,255,255,0.62);text-decoration:none;transition:color 0.2s;}
 .footer-links a:hover{color:#fff;}
 
 /* RESPONSIVE */
@@ -1249,7 +1260,7 @@ details[open] .faq-q{color:var(--signal);}
     <button type="submit" class="btn-primary" style="background:var(--navy);color:var(--signal);box-shadow:0 4px 20px rgba(7,16,43,0.4);" data-sound="click">Get started →</button>
   </form>
   <div style="text-align:center;margin-top:16px;">
-    <a href="#alexLiveBtn" onclick="openVoiceDemo(event)" style="color:rgba(7,16,43,0.5);font-size:13px;font-weight:600;text-decoration:none;letter-spacing:0.03em;">or speak with Alex first →</a>
+    <a href="#alexLiveBtn" onclick="openVoiceDemo(event)" style="display:inline-block;padding:6px 0;color:rgba(7,16,43,0.5);font-size:13px;font-weight:600;text-decoration:none;letter-spacing:0.03em;">or speak with Alex first →</a>
   </div>
 </section>
 

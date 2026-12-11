@@ -1,7 +1,7 @@
 {
-  "finishedAt": "2026-12-10T16:52:55.544Z",
-  "total": 153,
-  "passed": 152,
+  "finishedAt": "2026-12-11T08:31:18.440Z",
+  "total": 162,
+  "passed": 161,
   "failed": 0,
   "warnings": 1,
   "results": [
@@ -538,7 +538,7 @@
       "id": "terminal-types",
       "desc": "hero terminal finishes typing its command within 10 s",
       "pass": true,
-      "detail": "98 chars so far",
+      "detail": "95 chars so far",
       "level": "pass"
     },
     {
@@ -730,7 +730,7 @@
       "id": "asks-claude",
       "desc": "the question is sent to /api/chat in voice mode",
       "pass": true,
-      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"r7olgsx5es9\"}",
+      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"59vmitxuamw\"}",
       "level": "pass"
     },
     {
@@ -826,7 +826,7 @@
       "id": "stt-fallback",
       "desc": "without browser speech recognition the demo records audio and sends it to /api/stt",
       "pass": true,
-      "detail": "mediaType=audio/webm bytes~234831",
+      "detail": "mediaType=audio/webm bytes~131784",
       "level": "pass"
     },
     {
@@ -1050,7 +1050,7 @@
       "id": "home-email-not-in-url",
       "desc": "typing an email in the home-page box opens /deploy with it pre-filled and NOT in the web address, and the stored copy is cleared once read",
       "pass": true,
-      "detail": "url=http://127.0.0.1:45519/deploy prefilled=priya@acme.com stored=null",
+      "detail": "url=http://127.0.0.1:38583/deploy prefilled=priya@acme.com stored=null",
       "level": "pass"
     },
     {
@@ -1058,7 +1058,79 @@
       "id": "legacy-email-link-stripped",
       "desc": "an old /deploy?email= link still pre-fills, then the address is removed from the address bar (plan kept)",
       "pass": true,
-      "detail": "url=http://127.0.0.1:45519/deploy?plan=scout prefilled=old@link.com",
+      "detail": "url=http://127.0.0.1:38583/deploy?plan=scout prefilled=old@link.com",
+      "level": "pass"
+    },
+    {
+      "area": "sharing and search",
+      "id": "page-meta",
+      "desc": "home, deploy, terms and privacy each have a canonical URL, matching Open Graph/Twitter tags, favicon link and theme colour",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "sharing and search",
+      "id": "favicon-file",
+      "desc": "favicon.svg exists, is a valid SVG with the brand S glyph from the footer logo",
+      "pass": true,
+      "detail": "559",
+      "level": "pass"
+    },
+    {
+      "area": "sharing and search",
+      "id": "robots",
+      "desc": "robots.txt allows the site, keeps crawlers out of /api/, and points to the sitemap",
+      "pass": true,
+      "detail": "User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://squadron.tel/sitemap.xml\n",
+      "level": "pass"
+    },
+    {
+      "area": "sharing and search",
+      "id": "sitemap",
+      "desc": "sitemap.xml lists exactly the four public pages by their canonical URLs",
+      "pass": true,
+      "detail": "https://squadron.tel/, https://squadron.tel/deploy, https://squadron.tel/privacy, https://squadron.tel/terms",
+      "level": "pass"
+    },
+    {
+      "area": "sharing and search",
+      "id": "static-files-served",
+      "desc": "vercel.json serves static files (favicon, robots, sitemap) before the 404 route",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "sharing and search",
+      "id": "404-noindex",
+      "desc": "the 404 page is marked noindex",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "layout",
+      "id": "no-sideways-scroll",
+      "desc": "no page scrolls sideways at 320, 390, 768 or 1280 px wide",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "layout",
+      "id": "text-not-tiny",
+      "desc": "no readable text under 10.5px on any page at any size",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "layout",
+      "id": "tap-targets",
+      "desc": "standalone links and buttons are at least 24px in both directions",
+      "pass": true,
+      "detail": "",
       "level": "pass"
     },
     {
@@ -1106,7 +1178,7 @@
       "id": "phone-no-video",
       "desc": "phone: no video is ever requested (still pictures only) and the \"Animated\" badge is not shown",
       "pass": true,
-      "detail": "{\"onLoad\":{\"mp4\":0,\"all\":3},\"mp4\":0,\"fullPng\":0,\"webp\":21,\"badges\":0}",
+      "detail": "{\"onLoad\":{\"mp4\":0,\"all\":3},\"mp4\":0,\"fullPng\":0,\"webp\":22,\"badges\":0}",
       "level": "pass"
     },
     {
@@ -1114,7 +1186,7 @@
       "id": "reduced-motion-no-video",
       "desc": "reduced-motion setting: no video is requested",
       "pass": true,
-      "detail": "{\"onLoad\":{\"mp4\":0,\"all\":12},\"mp4\":0,\"fullPng\":0,\"webp\":22,\"badges\":0}",
+      "detail": "{\"onLoad\":{\"mp4\":0,\"all\":12},\"mp4\":0,\"fullPng\":0,\"webp\":21,\"badges\":0}",
       "level": "pass"
     },
     {

@@ -1,6 +1,6 @@
 # UX test results
 
-153 checks, 152 passed, 0 failed, 1 known issues.
+162 checks, 161 passed, 0 failed, 1 known issues.
 
 | area | check | result |
 |---|---|---|
@@ -136,6 +136,15 @@
 | deploy page | the sink received the request with plan, company and email | pass |
 | deploy page | typing an email in the home-page box opens /deploy with it pre-filled and NOT in the web address, and the stored copy is cleared once read | pass |
 | deploy page | an old /deploy?email= link still pre-fills, then the address is removed from the address bar (plan kept) | pass |
+| sharing and search | home, deploy, terms and privacy each have a canonical URL, matching Open Graph/Twitter tags, favicon link and theme colour | pass |
+| sharing and search | favicon.svg exists, is a valid SVG with the brand S glyph from the footer logo | pass |
+| sharing and search | robots.txt allows the site, keeps crawlers out of /api/, and points to the sitemap | pass |
+| sharing and search | sitemap.xml lists exactly the four public pages by their canonical URLs | pass |
+| sharing and search | vercel.json serves static files (favicon, robots, sitemap) before the 404 route | pass |
+| sharing and search | the 404 page is marked noindex | pass |
+| layout | no page scrolls sideways at 320, 390, 768 or 1280 px wide | pass |
+| layout | no readable text under 10.5px on any page at any size | pass |
+| layout | standalone links and buttons are at least 24px in both directions | pass |
 | page weight | no video starts by itself on load: every <video> has preload="none" and no autoplay attribute | pass |
 | page weight | agent pictures load as ~640 px WebP, never as the full-size PNG (kept only as an error fallback) | pass |
 | page weight | every agent picture declares width and height (no layout shift) and loads lazily | pass |

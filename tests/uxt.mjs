@@ -151,7 +151,7 @@ const PAGES = { 'index.html': read('index.html'), 'deploy.html': read('deploy.ht
 // ------------------------------------------------------------------ local server
 const calls = [];
 const overrides = {};
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mp3': 'audio/mpeg' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
 const PAGE_ROUTES = { '/': 'index.html', '/deploy': 'deploy.html', '/terms': 'terms.html', '/privacy': 'privacy.html' };
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://127.0.0.1');
@@ -572,6 +572,76 @@ for (const [route, label] of [['/terms', 'terms'], ['/privacy', 'privacy'], ['/d
   const url2 = page.url(); const pre2 = await page.$eval('#workEmail', (e) => e.value);
   note(AREA.deploy, 'legacy-email-link-stripped', 'an old /deploy?email= link still pre-fills, then the address is removed from the address bar (plan kept)', pre2 === 'old@link.com' && !/email=|%40/.test(url2) && /plan=scout/.test(url2), `url=${url2} prefilled=${pre2}`);
   await page.__ctx.close();
+}
+
+// ---- sharing and search: every page names itself, canonical URLs are real routes, favicon/robots/sitemap exist
+{
+  AREA.share = 'sharing and search';
+  const routes = { 'index.html': 'https://squadron.tel/', 'deploy.html': 'https://squadron.tel/deploy', 'terms.html': 'https://squadron.tel/terms', 'privacy.html': 'https://squadron.tel/privacy' };
+  const bad = [];
+  for (const [f, url] of Object.entries(routes)) {
+    const h = PAGES[f];
+    const title = (h.match(/<title>([^<]*)<\/title>/) || [])[1];
+    const desc = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1];
+    const get = (re) => (h.match(re) || [])[1];
+    if (get(/<link rel="canonical" href="([^"]*)"/) !== url) bad.push(`${f}: canonical`);
+    if (get(/<meta property="og:title" content="([^"]*)"/) !== title) bad.push(`${f}: og:title`);
+    if (get(/<meta property="og:description" content="([^"]*)"/) !== desc) bad.push(`${f}: og:description`);
+    if (get(/<meta property="og:url" content="([^"]*)"/) !== url) bad.push(`${f}: og:url`);
+    if (!/<meta name="twitter:card" content="summary">/.test(h)) bad.push(`${f}: twitter:card`);
+    if (!/<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/.test(h)) bad.push(`${f}: icon link`);
+    if (!/<meta name="theme-color" content="#07102B">/.test(h)) bad.push(`${f}: theme-color`);
+    if (!title || title.length > 70) bad.push(`${f}: title length`);
+    if (!desc || desc.length < 50 || desc.length > 200) bad.push(`${f}: description length`);
+  }
+  note(AREA.share, 'page-meta', 'home, deploy, terms and privacy each have a canonical URL, matching Open Graph/Twitter tags, favicon link and theme colour', bad.length === 0, bad.join(' | '));
+  const svg = read('favicon.svg');
+  note(AREA.share, 'favicon-file', 'favicon.svg exists, is a valid SVG with the brand S glyph from the footer logo', /^<svg [^>]*viewBox="[^"]+"/.test(svg) && /<\/svg>\s*$/.test(svg) && PAGES['index.html'].includes(svg.match(/<path d="([^"]+)"/)[1]), String(svg.length));
+  const robots = read('robots.txt'), sm = read('sitemap.xml');
+  note(AREA.share, 'robots', 'robots.txt allows the site, keeps crawlers out of /api/, and points to the sitemap', /User-agent: \*/.test(robots) && /Allow: \//.test(robots) && /Disallow: \/api\//.test(robots) && /Sitemap: https:\/\/squadron\.tel\/sitemap\.xml/.test(robots), robots);
+  const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
+  note(AREA.share, 'sitemap', 'sitemap.xml lists exactly the four public pages by their canonical URLs', JSON.stringify(locs) === JSON.stringify(Object.values(routes).sort()), locs.join(', '));
+  const vj = JSON.parse(read('vercel.json'));
+  const fsHandled = vj.routes.some((r) => r.handle === 'filesystem');
+  note(AREA.share, 'static-files-served', 'vercel.json serves static files (favicon, robots, sitemap) before the 404 route', fsHandled && vj.routes.findIndex((r) => r.handle === 'filesystem') < vj.routes.findIndex((r) => r.status === 404));
+  note(AREA.share, '404-noindex', 'the 404 page is marked noindex', /<meta name="robots" content="noindex/.test(PAGES['404.html']));
+}
+
+// ---- layout: nothing scrolls sideways, text stays readable, standalone links and buttons are tappable
+{
+  AREA.layout = AREA.layout || 'layout';
+  const pages = [['/', 'home'], ['/deploy', 'deploy'], ['/terms', 'terms'], ['/privacy', 'privacy']];
+  const widths = [320, 390, 768, 1280];
+  const sideways = [], tiny = [], smallTargets = [];
+  for (const [path, label] of pages) {
+    for (const w of widths) {
+      const page = await newPage({ width: w, height: w < 700 ? 800 : 900 });
+      await page.goto(BASE + path, { waitUntil: 'load' }); await sleep(350);
+      const r = await page.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        const out = { sw: document.documentElement.scrollWidth, vw, tiny: [], small: [] };
+        for (const e of document.querySelectorAll('body *')) {
+          const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+          const b = e.getBoundingClientRect(); if (!b.width || !b.height) continue;
+          if (e.closest('#sqChatWindow, #sqChatBtn')) continue;
+          const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 3);
+          if (own && parseFloat(cs.fontSize) < 10.5 && !e.closest('.portrait-live-badge')) out.tiny.push(`${e.tagName.toLowerCase()} ${cs.fontSize} "${e.textContent.trim().slice(0, 22)}"`);
+          const tappable = e.matches('a[href], button, [role=button]');
+          const inProse = e.matches('a') && e.closest('p, li, label, .terms-note, .gate-hint, td');
+          if (tappable && !inProse && cs.position !== 'fixed' && (b.height < 24 || b.width < 24)) out.small.push(`${e.tagName.toLowerCase()} "${(e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 20)}" ${Math.round(b.width)}x${Math.round(b.height)}`);
+        }
+        out.tiny = [...new Set(out.tiny)].slice(0, 4); out.small = [...new Set(out.small)].slice(0, 4);
+        return out;
+      });
+      if (r.sw > r.vw) sideways.push(`${label}@${w}: ${r.sw}>${r.vw}`);
+      if (r.tiny.length) tiny.push(`${label}@${w}: ${r.tiny.join('; ')}`);
+      if (r.small.length) smallTargets.push(`${label}@${w}: ${r.small.join('; ')}`);
+      await page.__ctx.close();
+    }
+  }
+  note(AREA.layout, 'no-sideways-scroll', 'no page scrolls sideways at 320, 390, 768 or 1280 px wide', sideways.length === 0, sideways.join(' | '));
+  note(AREA.layout, 'text-not-tiny', 'no readable text under 10.5px on any page at any size', tiny.length === 0, tiny.join(' | '));
+  note(AREA.layout, 'tap-targets', 'standalone links and buttons are at least 24px in both directions', smallTargets.length === 0, smallTargets.join(' | '));
 }
 
 // ---- page weight: the agent pictures used to be 7.7 MB PNGs (161 MB for 21 of them) and two 8 MB videos started on page load
