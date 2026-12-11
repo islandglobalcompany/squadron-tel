@@ -610,6 +610,19 @@ for (const [route, label] of [['/terms', 'terms'], ['/privacy', 'privacy'], ['/d
   note(AREA.support, 'escape-closes', 'Escape closes the chat on the support page', closed);
   await page.__ctx.close();
 
+  // On a phone the open chat would cover the whole page, so it waits for a tap on a topic.
+  resetServer();
+  const phone = await newPage({ width: 390, height: 844 });
+  await phone.goto(BASE + '/support', { waitUntil: 'load' });
+  await waitFor(() => phone.locator('.launcher').count().then((n) => n === 1).catch(() => false), 5000);
+  await sleep(300);
+  const closedAtFirst = (await phone.locator('.panel.open').count()) === 0;
+  const topicVisible = await phone.locator('a.topic').first().isVisible();
+  await phone.click('a.topic[data-ask="How does billing work?"]');
+  const nowOpen = await waitFor(() => phone.locator('.panel.open .m.bot').count().then((n) => n >= 2), 4000);
+  note(AREA.support, 'phone-chat-waits', 'on a phone the chat does not cover /support on load; a topic tap opens it with the answer', closedAtFirst && topicVisible && nowOpen, `closed=${closedAtFirst} topic=${topicVisible} opened=${nowOpen}`);
+  await phone.__ctx.close();
+
   // Without the widget (blocked or no JavaScript for it) the topic buttons are still ways to reach a person.
   resetServer();
   const bare = await newPage({ width: 1280, height: 900 });

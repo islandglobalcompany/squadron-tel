@@ -1,7 +1,7 @@
 {
-  "finishedAt": "2026-12-11T18:17:29.396Z",
-  "total": 179,
-  "passed": 178,
+  "finishedAt": "2026-12-11T18:38:31.357Z",
+  "total": 182,
+  "passed": 181,
   "failed": 0,
   "warnings": 1,
   "results": [
@@ -369,6 +369,22 @@
       "area": "static",
       "id": "handlers-defined:deploy.html",
       "desc": "deploy.html: every inline event handler calls a defined function",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "js-syntax:support.html",
+      "desc": "support.html: all 3 inline scripts parse",
+      "pass": true,
+      "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "static",
+      "id": "handlers-defined:support.html",
+      "desc": "support.html: every inline event handler calls a defined function",
       "pass": true,
       "detail": "",
       "level": "pass"
@@ -778,7 +794,7 @@
       "id": "asks-claude",
       "desc": "the question is sent to /api/chat in voice mode",
       "pass": true,
-      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"6p8qbe4m5ps\"}",
+      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"m3as2bzcyw\"}",
       "level": "pass"
     },
     {
@@ -1098,7 +1114,7 @@
       "id": "home-email-not-in-url",
       "desc": "typing an email in the home-page box opens /deploy with it pre-filled and NOT in the web address, and the stored copy is cleared once read",
       "pass": true,
-      "detail": "url=http://127.0.0.1:33391/deploy prefilled=priya@acme.com stored=null",
+      "detail": "url=http://127.0.0.1:40581/deploy prefilled=priya@acme.com stored=null",
       "level": "pass"
     },
     {
@@ -1106,7 +1122,7 @@
       "id": "legacy-email-link-stripped",
       "desc": "an old /deploy?email= link still pre-fills, then the address is removed from the address bar (plan kept)",
       "pass": true,
-      "detail": "url=http://127.0.0.1:33391/deploy?plan=scout prefilled=old@link.com",
+      "detail": "url=http://127.0.0.1:40581/deploy?plan=scout prefilled=old@link.com",
       "level": "pass"
     },
     {
@@ -1163,6 +1179,14 @@
       "desc": "Escape closes the chat on the support page",
       "pass": true,
       "detail": "",
+      "level": "pass"
+    },
+    {
+      "area": "support",
+      "id": "phone-chat-waits",
+      "desc": "on a phone the chat does not cover /support on load; a topic tap opens it with the answer",
+      "pass": true,
+      "detail": "closed=true topic=true opened=true",
       "level": "pass"
     },
     {

@@ -105,7 +105,11 @@ document.querySelectorAll('a[data-ask]').forEach(function (a) {
   });
 });
 </script>
-<script src="/widget.js" data-key="sq_live_2ac6154a341dc88a89701e2a" data-color="#5F7300" data-open="true"></script>
+<script src="/widget.js" data-key="sq_live_2ac6154a341dc88a89701e2a" data-color="#5F7300"></script>
+<script>
+// On a wide screen the chat opens by itself. On a phone it would cover the whole page, so it waits for a tap.
+if (matchMedia("(min-width: 900px)").matches) document.querySelector("script[data-key]").setAttribute("data-open", "true");
+</script>
 <script>/*island-down*/if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("/island-sw.js").catch(function(){})})</script>
 <script src="https://island.contact/snippet.js" data-site="squadron-tel" defer></script>
 </body>

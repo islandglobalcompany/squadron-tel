@@ -1,6 +1,6 @@
 # UX test results
 
-179 checks, 178 passed, 0 failed, 1 known issues.
+182 checks, 181 passed, 0 failed, 1 known issues.
 
 | area | check | result |
 |---|---|---|
@@ -50,6 +50,8 @@
 | static | index.html: every inline event handler calls a defined function | pass |
 | static | deploy.html: all 2 inline scripts parse | pass |
 | static | deploy.html: every inline event handler calls a defined function | pass |
+| static | support.html: all 3 inline scripts parse | pass |
+| static | support.html: every inline event handler calls a defined function | pass |
 | static | homepage shows 24 agent cards | pass |
 | static | homepage names + roles match the voice roster (what each agent says matches its card) | pass |
 | static | all 24 agents open their intro with "I'm <name>, an AI agent at Squadron" | pass |
@@ -149,6 +151,7 @@
 | support | a question Alex has no verified answer to is not guessed at: it points to the email and the person button | pass |
 | support | dashboard, missing-reply, cancel, emergency and privacy questions each get the right true answer | pass |
 | support | Escape closes the chat on the support page | pass |
+| support | on a phone the chat does not cover /support on load; a topic tap opens it with the answer | pass |
 | support | with the widget blocked, every topic is still a mailto link to info@squadron.tel and no chat call is made | pass |
 | support | the tenant chat endpoint stops a flood (429 after 60 a minute) and answers normally before that | pass |
 | sharing and search | home, deploy, terms, privacy and support each have a canonical URL, matching Open Graph/Twitter tags, favicon link and theme colour | pass |
