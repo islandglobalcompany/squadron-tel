@@ -54,10 +54,10 @@ export default async function handler(req, res) {
   messages.push({ role: 'user', content: speech });
 
   // Safety-critical intents never depend on the model: emergencies get the 911 line and
-  // requests for a person always go to handoff.
+  // requests for a person always go to handoff, and "are you a person?" always gets the truthful answer.
   const early = classify(speech);
   let reply;
-  if (early === 'emergency' || early === 'human') {
+  if (early === 'emergency' || early === 'human' || early === 'are_you_ai') {
     const k = kbReply(speech, 'phone');
     reply = { text: k.text, action: k.action };
   } else try {

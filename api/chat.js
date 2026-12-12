@@ -100,7 +100,9 @@ export default async function handler(req, res) {
     return res.status(200).json({ reply: GREETING, sessionId: sid, agent: AGENT, engine: 'static' });
   }
 
-  if (classify(message) === 'emergency') {
+  // Safety and honesty answers never depend on the model: emergencies, and "are you a person?".
+  const early = classify(message);
+  if (early === 'emergency' || early === 'are_you_ai') {
     const k = kbReply(message, mode === 'voice' ? 'phone' : 'chat');
     return res.status(200).json({ reply: k.text, sessionId: sid, agent: AGENT, engine: 'kb', intent: k.intent });
   }

@@ -222,3 +222,31 @@ test('Squadron support: the tenant chat endpoint rate-limits a flood and answers
   assert.ok(out.slice(0, 60).every((s) => s === 200));
   assert.equal(out[61], 429);
 });
+
+test('"are you a human?" is answered as an AI, never as a request for a person', () => {
+  const asks = ['Are you a human?', 'are you a bot', 'am I talking to a real person', 'is this AI', 'are you real', 'is this a robot',
+    'who am i talking to', 'are you chatgpt', 'are u human', 'you are a bot right?', 'is anyone there', 'Are you really a person?'];
+  for (const q of asks) {
+    for (const mode of ['chat', 'phone']) {
+      const k = kbReply(q, mode);
+      assert.equal(k.intent, 'are_you_ai', q);
+      assert.equal(k.action, 'continue', q);
+      assert.match(k.text, /\bAI agent\b/, q);
+      assert.match(k.text, /not a person|software/i, q);
+      assert.ok(!/^of course/i.test(k.text), q);
+    }
+  }
+  // the tenant (support page) route says the same
+  assert.match(sq('Are you a human?').json.reply, /AI agent/);
+});
+
+test('asking for a person still hands off, and voice-quality questions are not handoffs', () => {
+  for (const q of ['Can I talk to a human', 'I want a real person', 'human agent please', 'speak to someone', 'talk to a person']) {
+    assert.equal(kbReply(q, 'chat').intent, 'human', q);
+    assert.equal(kbReply(q, 'phone').action, 'escalate', q);
+  }
+  for (const q of ['Does it sound human?', 'are the voices human', 'do the agents sound like a real person']) {
+    assert.notEqual(kbReply(q, 'chat').intent, 'human', q);
+    assert.notEqual(kbReply(q, 'chat').intent, 'are_you_ai', q);
+  }
+});
