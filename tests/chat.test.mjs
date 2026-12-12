@@ -232,7 +232,8 @@ test('"are you a human?" is answered as an AI, never as a request for a person',
       assert.equal(k.intent, 'are_you_ai', q);
       assert.equal(k.action, 'continue', q);
       assert.match(k.text, /\bAI agent\b/, q);
-      assert.match(k.text, /not a person|software/i, q);
+      assert.match(k.text, /not a person/i, q);
+      assert.ok(!/^no\b/i.test(k.text), q);
       assert.ok(!/^of course/i.test(k.text), q);
     }
   }
