@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 
 process.env.AI_GATEWAY_API_KEY = 'test-token-not-real';
 delete process.env.ANTHROPIC_API_KEY;
-const { claude, resetBlocked } = await import('../lib/gateway.js');
+const { claude, resetBlocked, resetThinking } = await import('../lib/gateway.js');
 
 const realFetch = globalThis.fetch;
 function mockFetch(bodies) {
@@ -13,6 +13,7 @@ function mockFetch(bodies) {
   globalThis.fetch = async (url, init) => {
     calls.push({ url: String(url), body: JSON.parse(init.body) });
     const b = bodies[Math.min(calls.length - 1, bodies.length - 1)];
+    if (b && b.__status) return { ok: false, status: b.__status, text: async () => b.__text };
     return { ok: true, status: 200, text: async () => JSON.stringify(b) };
   };
   return calls;
@@ -58,5 +59,49 @@ test('a good first answer is one call, and other errors are not retried', async 
     globalThis.fetch = async () => { n.push(1); return { ok: false, status: 500, text: async () => 'boom' }; };
     await assert.rejects(() => claude(opts), /gateway 500/);
     assert.equal(n.length, 1);
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test('requests ask for no hidden thinking, so the token budget goes to the visible reply', async () => {
+  resetBlocked(); resetThinking();
+  const calls = mockFetch([GOOD]);
+  try {
+    await claude(opts);
+    assert.deepEqual(calls[0].body.thinking, { type: 'disabled' });
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test('if the gateway rejects the thinking parameter, the request is retried without it, once, and stays without it', async () => {
+  resetBlocked(); resetThinking();
+  const calls = mockFetch([{ __status: 400, __text: '{"error":{"message":"thinking: unsupported"}}' }, GOOD, GOOD]);
+  try {
+    assert.equal(await claude(opts), 'Hello from the model.');
+    assert.equal(calls.length, 2);
+    assert.ok('thinking' in calls[0].body);
+    assert.ok(!('thinking' in calls[1].body));
+    await claude(opts);
+    assert.ok(!('thinking' in calls[2].body));
+  } finally { globalThis.fetch = realFetch; resetThinking(); }
+});
+
+test('a reply cut off at the token limit is trimmed to whole sentences, never half a word', async () => {
+  resetBlocked(); resetThinking();
+  const cut = { content: [{ type: 'text', text: 'Scout is $99 per 30 days. Commander is $299 and incl' }], stop_reason: 'max_tokens', usage: { output_tokens: 220 } };
+  mockFetch([cut]);
+  try {
+    assert.equal(await claude(opts), 'Scout is $99 per 30 days.');
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test('a cut-off reply with no whole sentence is treated as empty: retried once, then an error', async () => {
+  resetBlocked(); resetThinking();
+  const cut = { content: [{ type: 'text', text: "Squadron doesn't guarantee acc" }], stop_reason: 'max_tokens', usage: { output_tokens: 220 } };
+  const calls = mockFetch([cut, GOOD]);
+  try {
+    assert.equal(await claude(opts), 'Hello from the model.');
+    assert.equal(calls.length, 2);
+    const calls2 = mockFetch([cut, cut]);
+    await assert.rejects(() => claude(opts), /truncated completion/);
+    assert.equal(calls2.length, 2);
   } finally { globalThis.fetch = realFetch; }
 });

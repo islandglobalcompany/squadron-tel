@@ -1,5 +1,5 @@
 {
-  "finishedAt": "2026-12-14T17:25:22.998Z",
+  "finishedAt": "2026-12-14T17:32:16.724Z",
   "total": 182,
   "passed": 181,
   "failed": 0,
@@ -794,7 +794,7 @@
       "id": "asks-claude",
       "desc": "the question is sent to /api/chat in voice mode",
       "pass": true,
-      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"dzofzpxx6xq\"}",
+      "detail": "{\"message\":\"how much is the scout plan\",\"history\":[],\"mode\":\"voice\",\"sessionId\":\"q8c9spmtdu8\"}",
       "level": "pass"
     },
     {
@@ -890,7 +890,7 @@
       "id": "stt-fallback",
       "desc": "without browser speech recognition the demo records audio and sends it to /api/stt",
       "pass": true,
-      "detail": "mediaType=audio/webm bytes~188004",
+      "detail": "mediaType=audio/webm bytes~234831",
       "level": "pass"
     },
     {
@@ -1114,7 +1114,7 @@
       "id": "home-email-not-in-url",
       "desc": "typing an email in the home-page box opens /deploy with it pre-filled and NOT in the web address, and the stored copy is cleared once read",
       "pass": true,
-      "detail": "url=http://127.0.0.1:40011/deploy prefilled=priya@acme.com stored=null",
+      "detail": "url=http://127.0.0.1:44791/deploy prefilled=priya@acme.com stored=null",
       "level": "pass"
     },
     {
@@ -1122,7 +1122,7 @@
       "id": "legacy-email-link-stripped",
       "desc": "an old /deploy?email= link still pre-fills, then the address is removed from the address bar (plan kept)",
       "pass": true,
-      "detail": "url=http://127.0.0.1:40011/deploy?plan=scout prefilled=old@link.com",
+      "detail": "url=http://127.0.0.1:44791/deploy?plan=scout prefilled=old@link.com",
       "level": "pass"
     },
     {
@@ -1330,7 +1330,7 @@
       "id": "reduced-motion-no-video",
       "desc": "reduced-motion setting: no video is requested",
       "pass": true,
-      "detail": "{\"onLoad\":{\"mp4\":0,\"all\":12},\"mp4\":0,\"fullPng\":0,\"webp\":22,\"badges\":0}",
+      "detail": "{\"onLoad\":{\"mp4\":0,\"all\":12},\"mp4\":0,\"fullPng\":0,\"webp\":21,\"badges\":0}",
       "level": "pass"
     },
     {

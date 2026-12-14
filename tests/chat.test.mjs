@@ -278,3 +278,13 @@ test('the claim checker catches promised languages, calendar booking and phone p
     assert.deepEqual(falseClaims(t), [], t);
   }
 });
+
+test('"what if the AI gets something wrong" is answered honestly: no accuracy guarantee, a person reads reports', () => {
+  for (const q of ['what happens if the AI gets something wrong', 'is it accurate or does it make things up', 'what if it does not know the answer']) {
+    const k = kbReply(q, 'chat');
+    assert.equal(k.intent, 'accuracy', q);
+    assert.match(k.text, /no accuracy guarantee/, q);
+    assert.deepEqual(falseClaims(k.text), [], q);
+    assert.match(kbReply(q, 'phone').text, /no accuracy guarantee/, q);
+  }
+});
