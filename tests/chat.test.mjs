@@ -251,3 +251,30 @@ test('asking for a person still hands off, and voice-quality questions are not h
     assert.notEqual(kbReply(q, 'chat').intent, 'are_you_ai', q);
   }
 });
+
+test('languages, calendars and phone payments are answered honestly, never promised', () => {
+  for (const q of ['do you support spanish', 'what languages do the voices speak', 'Is it multilingual', 'can the agents speak French']) {
+    const k = kbReply(q, 'chat');
+    assert.equal(k.intent, 'languages', q);
+    assert.match(k.text, /doesn't publish a list of supported languages/, q);
+    assert.deepEqual(falseClaims(k.text), [], q);
+  }
+  for (const q of ['can alex book appointments into my calendar', 'can it schedule appointments', 'can it take payments over the phone', 'does it integrate with Google Calendar']) {
+    const k = kbReply(q, 'chat');
+    assert.equal(k.intent, 'capability', q);
+    assert.match(k.text, /booking into calendars or taking payments on a call/, q);
+  }
+  // pricing questions that merely mention a language still get pricing
+  assert.equal(kbReply('what is your pricing in spanish', 'chat').intent, 'pricing');
+});
+
+test('the claim checker catches promised languages, calendar booking and phone payments, and lets denials through', () => {
+  for (const t of ['Our agents speak Spanish and French.', 'River can answer callers in 12 languages.', 'Squadron is multilingual.',
+    'Alex books appointments into your calendar.', 'The agent takes payments over the phone.', 'Voice agents handle many languages.']) {
+    assert.ok(falseClaims(t).length > 0, t);
+  }
+  for (const t of ["Squadron doesn't publish a list of supported languages.", 'I can reply in Spanish here, but that is not a promise about your agent.',
+    'Squadron does not book into calendars or take payments on a call.', 'Can the agents speak Spanish? No list is published.']) {
+    assert.deepEqual(falseClaims(t), [], t);
+  }
+});

@@ -61,7 +61,7 @@ export default async function handler(req, res) {
     const k = kbReply(speech, 'phone');
     reply = { text: k.text, action: k.action };
   } else try {
-    const raw = await claude({ req, system: systemPrompt('phone'), messages, maxTokens: 110, temperature: 0.5, timeoutMs: 4800 });
+    const raw = await claude({ req, system: systemPrompt('phone'), messages, maxTokens: 110, temperature: 0.5, timeoutMs: 4800, retryEmpty: false });
     reply = parseReply(raw, 'phone');
     if (!reply.text) throw new Error('empty reply');
     const bad = falseClaims(reply.text);
