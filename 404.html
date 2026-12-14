@@ -101,7 +101,7 @@ footer{position:relative;z-index:1;font-size:11px;letter-spacing:.14em;text-tran
 </dialog>
 <footer>&copy; 2026 Island Global Company</footer>
 <noscript><p style="padding:20px"><a style="color:inherit" href="/">Back to the home page</a></p></noscript>
-<script>window.__ISLAND={"brands":{"*":{"name":"Squadron","bg":"#07102B","ink":"#ffffff","accent":"#CEEB00","accent2":"#ffffff","on":"#07102B","game":"snake","font":"system-ui,-apple-system,'Segoe UI',sans-serif"}},"mode":"404","poll":false,"redirect":false,"parked":false};</script>
+<script>window.__ISLAND={"brands":{"*":{"name":"Squadron","bg":"#07102B","ink":"#ffffff","accent":"#CEEB00","accent2":"#ffffff","on":"#07102B","game":"snake","font":"system-ui,-apple-system,'Segoe UI',sans-serif","logo":"/squadron-logo.svg"}},"mode":"404","poll":false,"redirect":false,"parked":false};</script>
 <script>
 /* Island Global Company: branded 404 / site-down page with five small games.
    Inlined into every generated page, so it has no imports and no dependencies. */
@@ -144,14 +144,43 @@ footer{position:relative;z-index:1;font-size:11px;letter-spacing:.14em;text-tran
   var brand = $("brand");
   function brandName() {
     brand.textContent = "";
-    brand.appendChild(el("span", { "class": "name" }, B.name));
+    var name = el("span", { "class": "name" });
+    var at = B.em ? B.name.indexOf(B.em) : -1;
+    if (at < 0) name.textContent = B.name;
+    else {
+      // A lockup with one word set in the site's italic (Haute Cuisine).
+      var em = el("em", {});
+      em.textContent = B.em;
+      name.appendChild(document.createTextNode(B.name.slice(0, at)));
+      name.appendChild(em);
+      name.appendChild(document.createTextNode(B.name.slice(at + B.em.length)));
+    }
+    if (B.nameCss) name.style.cssText = B.nameCss;
+    if (B.mark) {
+      // The site's own emblem, drawn beside the name.
+      var mark = el("span", { "class": "mark" });
+      mark.innerHTML = B.mark;
+      brand.style.cssText = "display:inline-flex;align-items:center;gap:" + (B.markGap || 10) + "px";
+      brand.appendChild(mark);
+    }
+    brand.appendChild(name);
   }
   if (B.logo) {
     var img = el("img", { src: B.logo, alt: B.name });
     img.onerror = brandName;
     var plate = el("span", { "class": "plate" });
-    plate.appendChild(img);
+    if (B.crop) {
+      // A logo file with transparent padding: show the artwork's own bounds. The file is placed by
+      // percentages inside a clipped frame, so the image itself is never cropped or re-encoded.
+      var c = B.crop, frame = el("span", { "class": "crop" });
+      frame.style.cssText = "position:relative;display:block;overflow:hidden;width:min(66vw," + (B.cropWidth || 260) + "px);aspect-ratio:" + c.cw + "/" + c.ch;
+      img.style.cssText = "position:absolute;max-width:none;max-height:none;object-fit:fill;height:auto;width:" + (c.w / c.cw * 100) + "%;left:" + (-c.x / c.cw * 100) + "%;top:" + (-c.y / c.ch * 100) + "%";
+      frame.appendChild(img);
+      plate.appendChild(frame);
+    } else plate.appendChild(img);
     brand.appendChild(plate);
+    // A logo file on a solid black ground (as the site shows it on black): the black is screened out.
+    if (B.blend) brand.style.mixBlendMode = "screen";
     if (B.pad) {
       // A logo file with a wide black margin is shown whole; the margin is overlapped and screened out.
       img.style.cssText = "max-height:none;width:" + B.pad + "px;max-width:76vw;margin:-" + Math.round(B.pad * 0.34) + "px 0";
@@ -1031,6 +1060,5 @@ footer{position:relative;z-index:1;font-size:11px;letter-spacing:.14em;text-tran
   money.addEventListener("click", function (e) { if (e.target === money) money.close(); });
 })();
 </script>
-<script src="https://island.contact/snippet.js" data-site="squadron-tel" defer></script>
 </body>
 </html>
