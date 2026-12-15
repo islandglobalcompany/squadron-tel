@@ -1,0 +1,182 @@
+[
+  {
+    "id": "launcher-size",
+    "desc": "launcher is small and quiet (44px)",
+    "pass": true,
+    "detail": "{\"x\":1220,\"y\":740,\"w\":44,\"h\":44,\"bg\":\"rgb(29, 97, 146)\",\"color\":\"rgb(255, 255, 255)\",\"op\":\"0.92\",\"pos\":\"fixed\",\"label\":\"Open support chat and bug report\",\"vw\":1280,\"vh\":800}"
+  },
+  {
+    "id": "launcher-bottom-right",
+    "desc": "launcher sits bottom right",
+    "pass": true,
+    "detail": "{\"x\":1220,\"y\":740,\"w\":44,\"h\":44,\"bg\":\"rgb(29, 97, 146)\",\"color\":\"rgb(255, 255, 255)\",\"op\":\"0.92\",\"pos\":\"fixed\",\"label\":\"Open support chat and bug report\",\"vw\":1280,\"vh\":800}"
+  },
+  {
+    "id": "launcher-colour",
+    "desc": "launcher is white on CIA blue #1D6192",
+    "pass": true,
+    "detail": "rgb(29, 97, 146) / rgb(255, 255, 255)"
+  },
+  {
+    "id": "launcher-subtle",
+    "desc": "launcher is slightly translucent, not loud",
+    "pass": true,
+    "detail": "0.92"
+  },
+  {
+    "id": "launcher-label",
+    "desc": "launcher has an accessible name",
+    "pass": true,
+    "detail": "Open support chat and bug report"
+  },
+  {
+    "id": "launcher-headset",
+    "desc": "launcher draws a headset (band, two ear cups, mic)",
+    "pass": true,
+    "detail": "3:2"
+  },
+  {
+    "id": "page-clean",
+    "desc": "no page errors from the widget",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "id": "tools-shown",
+    "desc": "Report a bug and Capture screen buttons are in the chat",
+    "pass": true,
+    "detail": "Report a bug:true,Capture screen:true"
+  },
+  {
+    "id": "greeting-honest",
+    "desc": "greeting says it cannot answer questions about the site",
+    "pass": true,
+    "detail": "Hi, I'm an automated assistant powered by Squadron. I can't answer questions about this site yet, but I can take a bug report: describe what went wrong and add a screenshot of your screen with Capture screen. A person reads every report."
+  },
+  {
+    "id": "capture-preview",
+    "desc": "Capture screen shows a JPEG preview in the form",
+    "pass": true,
+    "detail": "{\"src\":\"data:image/jpeg;base64\",\"len\":159291,\"w\":1280,\"h\":800,\"alt\":\"Preview of the screenshot that will be sent with your report\"}"
+  },
+  {
+    "id": "capture-size",
+    "desc": "screenshot is at most 1600 px wide and small enough to send",
+    "pass": true,
+    "detail": "{\"src\":\"data:image/jpeg;base64\",\"len\":159291,\"w\":1280,\"h\":800,\"alt\":\"Preview of the screenshot that will be sent with your report\"}"
+  },
+  {
+    "id": "capture-restores",
+    "desc": "the chat is shown again after the capture",
+    "pass": true,
+    "detail": "visibility="
+  },
+  {
+    "id": "preview-alt",
+    "desc": "preview has alternative text",
+    "pass": true,
+    "detail": "Preview of the screenshot that will be sent with your report"
+  },
+  {
+    "id": "form-opened",
+    "desc": "bug form is open after capturing",
+    "pass": true,
+    "detail": "flex"
+  },
+  {
+    "id": "empty-refused",
+    "desc": "sending with no description asks for one and sends nothing",
+    "pass": true,
+    "detail": "Tell us what went wrong. A few words is enough."
+  },
+  {
+    "id": "sent-payload",
+    "desc": "report carries description, email, screenshot, UA and window size",
+    "pass": true,
+    "detail": "{\"key\":\"sq_live_cd5bf64048a0fb232587898a\",\"description\":\"Pressing Pay does nothing.\",\"email\":\"me@example.org\",\"page\":\"https://island-test.example/cart\",\"ua\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\",\"viewport\":\"1280x800 @1x\",\"lang"
+  },
+  {
+    "id": "page-stripped",
+    "desc": "page address has no query string or fragment",
+    "pass": true,
+    "detail": "https://island-test.example/cart"
+  },
+  {
+    "id": "errors-sent",
+    "desc": "recent page error is included",
+    "pass": true,
+    "detail": "[\"Uncaught Error: Checkout exploded\"]"
+  },
+  {
+    "id": "honest-unsaved",
+    "desc": "with no store the visitor is told it is not saved and offered an email",
+    "pass": true,
+    "detail": "{\"t\":\"Your report reached us, but it is not saved anywhere yet, so please also email it so it is not lost. Email this report\",\"link\":\"mailto:info@island.contact?subject=Bug%20report%3A%20island-\"}"
+  },
+  {
+    "id": "no-capture-hides-button",
+    "desc": "where the browser cannot capture, only Report a bug shows",
+    "pass": true,
+    "detail": "Report a bug:true,Capture screen:false"
+  },
+  {
+    "id": "attach-image",
+    "desc": "an attached PNG is converted to a JPEG preview",
+    "pass": true,
+    "detail": "data:image/jpeg;base64"
+  },
+  {
+    "id": "attach-no-capture-btn",
+    "desc": "Capture button is hidden in the form too",
+    "pass": true,
+    "detail": "none"
+  },
+  {
+    "id": "attach-sent",
+    "desc": "the report with the attached image is sent",
+    "pass": true,
+    "detail": "1"
+  },
+  {
+    "id": "attach-not-image",
+    "desc": "a non-image file is refused",
+    "pass": true,
+    "detail": "That file could not be read as an image."
+  },
+  {
+    "id": "denied-message",
+    "desc": "declining the share prompt gives a plain message, the form stays usable",
+    "pass": true,
+    "detail": "No screenshot was taken. You can try again, attach an image, or send the report without one. | visibility="
+  },
+  {
+    "id": "denied-still-sends",
+    "desc": "the report goes out without a screenshot",
+    "pass": true,
+    "detail": "[\"key\",\"description\",\"email\",\"page\",\"ua\",\"viewport\",\"lang\",\"errors\",\"website\"]"
+  },
+  {
+    "id": "offline-fallback",
+    "desc": "if sending fails the visitor gets an email link holding their report",
+    "pass": true,
+    "detail": "{\"t\":\"Sorry, the report could not be sent just now. Please email it instead. Email this report\",\"href\":\"mailto:info@island.contact?subject=Bug report: island-test.example/cart&body=What went wrong:\\nImages never load here.\\n\\nPage: https://island-test.example/cart\\nBrowser: Mozilla/5.0 (X11; Linux x"
+  },
+  {
+    "id": "mobile-panel-fits",
+    "desc": "on a phone the panel stays on screen",
+    "pass": true,
+    "detail": "{\"l\":8,\"r\":8,\"b\":68,\"t\":42}"
+  },
+  {
+    "id": "mobile-form-replaces-chat",
+    "desc": "the form replaces the chat view",
+    "pass": true,
+    "detail": "none"
+  },
+  {
+    "id": "keyboard",
+    "desc": "Enter opens and Escape closes the panel",
+    "pass": true,
+    "detail": "true/true"
+  }
+]

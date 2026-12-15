@@ -231,6 +231,7 @@ const squadron = {
     "Hi, I'm Alex, an AI agent at Squadron. I can help with pricing, setup, billing, the chat widget, phone lines and the voices, and I'll tell you straight what Squadron doesn't offer. If I can't answer, a person reads email at " + CONTACT_EMAIL + ".",
   suggestions: ['How do I get started?', 'How does billing work?', 'How do I install the chat widget?', "The voices won't play"],
   handoff: { label: 'Talk to a person', email: CONTACT_EMAIL, subject: 'Squadron support' },
+  bugs: true,
   fallback:
     "I don't have a verified answer to that, and I'd rather not guess. A person reads email at " + MAIL + ", or use the Talk to a person button below, which starts an email with this conversation in it.",
   kb: SUPPORT_KB,
@@ -245,16 +246,62 @@ const squadron = {
   },
 };
 
+
+// Every Island site loads this one (publishable) key through the Island snippet. Island sites are
+// separate products, so Squadron answers only about itself and about filing a bug here; anything
+// else goes to a person. Any https site may use the key because the Island sites are many and
+// change; all it can do is answer these few questions and file a rate-limited bug report.
+const ISLAND_MAIL = 'info@island.contact';
+const island = {
+  id: 'island',
+  name: 'Island',
+  origins: [],
+  allowOrigin: (o) => /^https:\/\/[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/i.test(o),
+  bugs: true,
+  agent: { name: 'Island support', title: 'Automated assistant, powered by Squadron' },
+  greeting:
+    "Hi, I'm an automated assistant powered by Squadron. I can't answer questions about this site yet, but I can take a bug report: describe what went wrong and add a screenshot of your screen with Capture screen. A person reads every report.",
+  suggestions: ['How do I report a bug?', 'Talk to a person'],
+  handoff: { label: 'Talk to a person', email: ISLAND_MAIL, subject: 'Island support' },
+  fallback:
+    "I can't answer that yet, and I'd rather not guess. You can report a bug with the buttons below, or email [" + ISLAND_MAIL + '](mailto:' + ISLAND_MAIL + ') and a person will read it.',
+  kb: [
+    {
+      id: 'bot',
+      patterns: [/\bare you (a |an )?(bot|ai|human|real|robot|person)\b/, /\bwho am i (talking|speaking|chatting)\b/],
+      reply: "I'm an automated assistant powered by Squadron, not a person. I can take a bug report with a screenshot, and I can point you to a person at [" + ISLAND_MAIL + '](mailto:' + ISLAND_MAIL + ').',
+    },
+    {
+      id: 'report_bug',
+      patterns: [/\b(bug|bugs|glitch|crash\w*|broken|not working|doesn'?t work|error|screenshot|screen ?shot|capture|report)\b/, /\bsomething (went|is|looks) wrong\b/],
+      reply:
+        'Press **Report a bug** below, tell us what went wrong, and add a picture of your screen with **Capture screen** (you see it before anything is sent). We include the page address, your browser and any recent page errors, so you do not have to look those up. Please leave out passwords and card numbers.',
+    },
+    {
+      id: 'person',
+      patterns: [/\b(person|human|someone|contact|email|support|help)\b/],
+      reply: 'A person reads email at [' + ISLAND_MAIL + '](mailto:' + ISLAND_MAIL + '), or use the Talk to a person button below, which starts an email with this conversation in it.',
+    },
+  ],
+};
+
 // Publishable keys. They are not secrets (they sit in the customer's HTML);
 // the allowed origins above are what limits where a key can be used.
 export const TENANTS = {
   sq_live_902c83f9fa49f8ed0fd1e178: station,
   sq_live_2ac6154a341dc88a89701e2a: squadron,
+  sq_live_cd5bf64048a0fb232587898a: island,
 };
 
 export function findTenant(key) {
   if (typeof key !== 'string') return null;
   return Object.prototype.hasOwnProperty.call(TENANTS, key) ? TENANTS[key] : null;
+}
+
+// Whether a tenant's key may be used from this page origin.
+export function originAllowed(tenant, origin) {
+  if (typeof tenant.allowOrigin === 'function') return tenant.allowOrigin(origin);
+  return tenant.origins.includes(origin);
 }
 
 export function allTenantOrigins() {

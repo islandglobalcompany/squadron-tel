@@ -7,7 +7,7 @@ import { systemPrompt, parseReply } from '../lib/persona.js';
 import { classify, kbReply } from '../lib/kb.js';
 import { falseClaims } from '../lib/facts.js';
 import { clientIp, limited } from '../lib/rate.js';
-import { findTenant, allTenantOrigins, answer } from './_tenants.js';
+import { findTenant, originAllowed, allTenantOrigins, answer } from './_tenants.js';
 
 const AGENT = { name: 'Alex', title: 'Squadron AI Support' };
 const GREETING = `Hey! I'm **Alex**, an AI agent at Squadron. I can help with pricing, setup and the agent voices, and I'll tell you straight what Squadron does and doesn't include. What's on your mind?`;
@@ -39,11 +39,11 @@ function handleTenant(req, res, tenant) {
   res.setHeader('Cache-Control', 'no-store');
   const origin = req.headers && req.headers.origin;
   if (origin) {
-    if (!tenant.origins.includes(origin)) return res.status(403).json({ error: 'This key is not allowed on this site.' });
+    if (!originAllowed(tenant, origin)) return res.status(403).json({ error: 'This key is not allowed on this site.' });
     res.setHeader('Access-Control-Allow-Origin', origin);
   }
   if (req.method === 'GET') {
-    return res.status(200).json({ name: tenant.name, agent: tenant.agent, greeting: tenant.greeting, suggestions: tenant.suggestions, handoff: tenant.handoff });
+    return res.status(200).json({ name: tenant.name, agent: tenant.agent, greeting: tenant.greeting, suggestions: tenant.suggestions, handoff: tenant.handoff, bugs: !!tenant.bugs });
   }
   const { message, sessionId } = req.body || {};
   if (typeof message !== 'string' || !message.trim()) return res.status(400).json({ error: 'message required' });

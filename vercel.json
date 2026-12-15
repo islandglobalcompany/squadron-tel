@@ -23,6 +23,12 @@
     },
     "api/health.js": {
       "maxDuration": 5
+    },
+    "api/bug.js": {
+      "maxDuration": 10
+    },
+    "api/bugs.js": {
+      "maxDuration": 10
     }
   },
   "routes": [
@@ -47,6 +53,10 @@
       "dest": "/support.html"
     },
     {
+      "src": "/bugs/?",
+      "dest": "/bugs.html"
+    },
+    {
       "src": "/api/voice",
       "dest": "/api/voice.js"
     },
@@ -61,6 +71,14 @@
     {
       "src": "/api/signup",
       "dest": "/api/signup.js"
+    },
+    {
+      "src": "/api/bug",
+      "dest": "/api/bug.js"
+    },
+    {
+      "src": "/api/bugs",
+      "dest": "/api/bugs.js"
     },
     {
       "src": "/api/tts",

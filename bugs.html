@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bug reports - Squadron</title>
+<style>
+  :root{color-scheme:light}
+  body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f7f7f5;color:#151515}
+  main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+  h1{font-size:24px;margin:0 0 4px}
+  .sub{color:#4a4a48;margin:0 0 20px}
+  article{background:#fff;border:1px solid #e1e1de;border-radius:12px;padding:14px 16px;margin:0 0 12px}
+  article h2{font-size:15px;margin:0 0 4px;word-break:break-word}
+  .meta{font-size:13px;color:#4a4a48;margin:0 0 8px;word-break:break-word}
+  .desc{white-space:pre-wrap;margin:0 0 8px}
+  pre{background:#f1f1ef;border-radius:8px;padding:8px 10px;font-size:12.5px;overflow:auto;margin:6px 0}
+  img{max-width:100%;border:1px solid #e1e1de;border-radius:8px;margin-top:6px}
+  .empty{padding:16px;background:#fff;border:1px solid #e1e1de;border-radius:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Bug reports</h1>
+  <p class="sub">Filed through the Squadron widget. Newest first. This page works only on squadron-tel.vercel.app while you are signed in to Vercel.</p>
+  <div id="out" role="status" aria-live="polite">Loading...</div>
+</main>
+<script>
+(function(){
+  var out=document.getElementById('out');
+  function t(tag,txt,cls){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  fetch('/api/bugs',{cache:'no-store'}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});}).then(function(x){
+    out.textContent='';
+    if(!x.ok){out.appendChild(t('div',x.d&&x.d.error||'Could not load reports.','empty'));return;}
+    if(!x.d.configured){out.appendChild(t('div','No bug store is connected yet, so reports are only in the Vercel runtime logs (search for "[bug-report]").','empty'));return;}
+    if(!x.d.reports.length){out.appendChild(t('div','No reports yet.','empty'));return;}
+    x.d.reports.forEach(function(r){
+      var a=document.createElement('article');
+      a.appendChild(t('h2',r.page||'(no page)'));
+      a.appendChild(t('p',new Date(r.receivedAt).toLocaleString()+' | '+(r.email||'no email left')+' | '+r.id,'meta'));
+      a.appendChild(t('p',r.description,'desc'));
+      a.appendChild(t('p',[r.userAgent,r.viewport,r.language].filter(Boolean).join(' | '),'meta'));
+      if(r.errors&&r.errors.length)a.appendChild(t('pre',r.errors.join('\n')));
+      if(r.hasScreenshot){var i=document.createElement('img');i.loading='lazy';i.alt='Screenshot attached to this report';i.src='/api/bugs?id='+encodeURIComponent(r.id)+'&shot=1';a.appendChild(i);}
+      out.appendChild(a);
+    });
+  }).catch(function(){out.textContent='Could not load reports.';});
+})();
+</script>
+</body>
+</html>
