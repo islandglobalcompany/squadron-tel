@@ -10,6 +10,9 @@
  * data-color says otherwise). When the key's account has bug reports turned on, the chat also offers
  * "Report a bug" and "Capture screen": the visitor sees their screenshot before anything is sent, and the report
  * carries the page address (without anything after ? or #), browser, window size and recent page errors.
+ * The account (config) may set theme "island90s": the Island accounts-menu look (chrome bevels, neon cyan and
+ * pink, gradient title bar, grid paper) with Island's own animated GIFs from island.contact/sg. Other accounts
+ * keep the plain look. Visitors who prefer reduced motion get no GIFs.
  * Optional: data-open="true" opens the chat on load. A page can ask a question on the visitor's
  * behalf (for example from a help-topic button) with:
  *   window.dispatchEvent(new CustomEvent('squadron:ask', { detail: { text: 'How do I get started?' } }));
@@ -46,6 +49,130 @@
   function ink(hex) { // readable text colour on the accent
     var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
     return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? '#111111' : '#ffffff';
+  }
+
+  // ---- Island 90s theme (config theme: "island90s") ----
+  // Same look as the Island account menu (island.contact/account.js): dark glass, chrome bevels, neon cyan and
+  // hot pink, a gradient title bar, grid paper, system fonts only. GIFs are Island's own (island.contact/sg).
+  var ISL = 'https://island.contact/sg/';
+  var UI = 'Verdana,Tahoma,"Trebuchet MS",Arial,sans-serif';
+  var MONO = '"Courier New",Courier,monospace';
+  var DISP = 'Impact,"Arial Black",Haettenschweiler,"Arial Narrow Bold",sans-serif';
+  var still = false;
+  try { still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  var BLUE = 'linear-gradient(180deg,#5560e8 0%,#2a31b0 48%,#151a7a 52%,#2d36c8 100%)';
+  var SILVER = 'linear-gradient(180deg,#fafcff 0%,#cdd5ec 48%,#9aa5c8 52%,#dde3f5 100%)';
+  var CYAN = 'linear-gradient(180deg,#e6feff 0%,#7aeeff 48%,#00bfe8 52%,#8ff3ff 100%)';
+  var PURPLE = 'linear-gradient(180deg,#3b4199 0%,#232873 48%,#12154a 52%,#2a3090 100%)';
+  var INSET = '#3a3f66 #9aa2f0 #9aa2f0 #3a3f66';
+  var THEME_CSS = [
+    '.t90 *{font-family:$UI}',
+    // launcher: the chrome button of the Island bar
+    '.t90 .launcher,.t90 .launcher.sub{width:auto;height:34px;padding:0 11px 0 8px;gap:7px;border-radius:0;opacity:1;background:' + BLUE + ';color:#fff;border:1px solid;border-color:#b9c0ff #05061a #05061a #b9c0ff;box-shadow:0 0 0 1px #000,0 0 10px rgba(0,240,255,.5);font:800 11px/1 $UI;text-shadow:1px 1px 0 #000}',
+    '.t90 .launcher:hover,.t90 .launcher.sub:hover{background:' + CYAN + ';color:#031024;text-shadow:none;box-shadow:0 0 0 1px #000,0 0 14px rgba(0,240,255,.95)}',
+    '.t90 .launcher[aria-expanded="true"]{background:linear-gradient(180deg,#0c0f45,#171c70);border-color:#05061a #b9c0ff #b9c0ff #05061a;color:#7dfcff;text-shadow:1px 1px 0 #000}',
+    '.t90 .launcher svg,.t90 .launcher.sub svg{width:18px;height:18px;flex:none}',
+    '.t90 .launcher .lbl{letter-spacing:.14em;text-transform:uppercase}',
+    '.t90 .launcher .lv{position:absolute;top:-8px;right:-8px;width:14px;height:14px;image-rendering:pixelated;border:1px solid #000;box-shadow:0 0 6px rgba(255,43,214,.8);pointer-events:none}',
+    '.t90 .launcher:focus-visible,.t90 .send:focus-visible,.t90 .chip:focus-visible,.t90 .close:focus-visible,.t90 .tool:focus-visible,.t90 .btn2:focus-visible,.t90 a:focus-visible,.t90 input:focus-visible,.t90 textarea:focus-visible{outline:2px solid #ff2bd6;outline-offset:1px;box-shadow:0 0 10px rgba(255,43,214,.6)}',
+    // the window
+    '.t90 .panel{width:392px;max-height:calc(100vh - 90px);background:#05061a;color:#e9f1ff;border:2px solid;border-color:#eef2ff #3a3f66 #3a3f66 #eef2ff;border-radius:0;box-shadow:0 0 0 1px #000,0 0 26px rgba(0,240,255,.35),0 16px 40px rgba(0,0,0,.65);font:400 13px/1.45 $UI;text-align:left}',
+    '.t90 .panel.sub{bottom:calc(62px + env(safe-area-inset-bottom))}',
+    '.t90 .head{display:block;padding:0;background:none;color:#fff}',
+    '.t90 .tb{display:flex;align-items:center;gap:8px;height:28px;padding:0 4px 0 8px;background:linear-gradient(90deg,#14004f 0%,#5a14d8 45%,#00b8ff 100%);border-bottom:1px solid #000}',
+    '.t90 .tbi{color:#ffd23f;text-shadow:0 0 6px #ffd23f;font:700 12px/1 $UI}',
+    '.t90 .tbt{flex:1;color:#fff;font:400 15px/1 $DISP;letter-spacing:.14em;text-transform:uppercase;text-shadow:1px 1px 0 #000,0 0 8px rgba(0,240,255,.8)}',
+    '.t90 .close{width:20px;height:20px;padding:0;background:linear-gradient(180deg,#fff,#c4cde6 50%,#9aa5c8 52%,#dfe5f5);color:#0a0d2e;border:1px solid;border-color:#fff #3a3f66 #3a3f66 #fff;border-radius:0;box-shadow:0 0 0 1px #000;font:900 14px/16px $UI;cursor:pointer}',
+    '.t90 .close:hover{background:linear-gradient(180deg,#ffd0f6,#ff7be9 50%,#e000b8 52%,#ff9be9);color:#fff}',
+    '.t90 .top{position:relative;display:flex;align-items:center;gap:13px;padding:12px 14px 11px 18px;color:#fff;background:linear-gradient(180deg,#1a1f7a 0%,#0c0f45 60%,#070927 100%);box-shadow:0 1px 14px rgba(0,240,255,.45)}',
+    '.t90 .top::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);pointer-events:none}',
+    '.t90 .top::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#ff2bd6;box-shadow:0 0 10px #ff2bd6}',
+    '.t90 .top>*{position:relative;z-index:1}',
+    '.t90 .top .who{min-width:0;flex:1}',
+    '.t90 .nme{padding:1px 2px 0 0;font:400 25px/1.15 $DISP;letter-spacing:.05em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;background:linear-gradient(180deg,#fff 0%,#e8f6ff 40%,#5ec8ff 50%,#c9f1ff 62%,#fff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 6px rgba(0,240,255,.55))}',
+    '.t90 .st{margin-top:3px;font:12px/1.4 $MONO;color:#7dfcff;text-shadow:0 0 6px rgba(0,240,255,.8);word-break:break-word}.t90 .st::before{content:"> ";color:#ff2bd6;text-shadow:0 0 6px #ff2bd6}',
+    '.t90 .rb{height:10px;border-top:1px solid #000;border-bottom:2px solid #00f0ff;background-color:#000;background-image:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);background-size:480px 8px;background-repeat:repeat-x;image-rendering:pixelated}.t90 .rb img{display:block;width:100%;height:100%}',
+    // avatars
+    '.t90 .av{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:0;background:#5a14d8;color:#fff;font:400 18px/1 $DISP;text-shadow:1px 1px 0 rgba(0,0,0,.6);border:2px solid;border-color:#3a3f66 #eef2ff #eef2ff #3a3f66;box-shadow:0 0 0 1px #000,0 0 8px rgba(0,240,255,.5);overflow:hidden}',
+    '.t90 .av img{display:block;width:100%;height:100%;image-rendering:pixelated}',
+    '.t90 .av::after{content:"";position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.04));pointer-events:none}',
+    '.t90 .av.big{width:68px;height:68px;font-size:34px}',
+    // the conversation, on grid paper
+    '.t90 .log{padding:12px;gap:10px;background-color:#070a28;background-image:linear-gradient(rgba(0,240,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.06) 1px,transparent 1px);background-size:18px 18px;scrollbar-width:thin;scrollbar-color:#00c8ff #0a0d2e}',
+    '.t90 .log::-webkit-scrollbar{width:14px}.t90 .log::-webkit-scrollbar-track{background:repeating-conic-gradient(#0a0d2e 0 25%,#171c5a 0 50%) 0 0/4px 4px}.t90 .log::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#fafcff,#9aa5c8);border:1px solid;border-color:#fff #3a3f66 #3a3f66 #fff}',
+    '.t90 .stk{display:block;flex:none;align-self:center;width:120px;height:60px;image-rendering:pixelated;border:1px solid #000;box-shadow:0 0 10px rgba(255,43,214,.5)}',
+    '.t90 .brow{display:flex;align-items:flex-start;gap:8px;align-self:flex-start;max-width:96%}',
+    '.t90 .m{border-radius:0;font:13px/1.45 $UI}',
+    '.t90 .m.bot{max-width:none;flex:0 1 auto;min-width:0;background:#02031a;color:#e9f1ff;border:2px solid;border-color:' + INSET + '}',
+    '.t90 .m.me{background:' + BLUE + ';color:#fff;border:1px solid;border-color:#b9c0ff #05061a #05061a #b9c0ff;box-shadow:0 0 0 1px #000;text-shadow:1px 1px 0 #000}',
+    '.t90 .m a{color:#4de8ff;text-decoration:none}.t90 .m a:hover{text-decoration:underline;text-shadow:0 0 6px rgba(0,240,255,.7)}.t90 .m.me a{color:#fff;text-decoration:underline}',
+    '.t90 .m strong{color:#00f0ff;text-shadow:0 0 6px rgba(0,240,255,.5)}.t90 .m.me strong{color:#fff;text-shadow:none}',
+    '.t90 .chip{border:1px solid;border-color:#9aa2f0 #05061a #05061a #9aa2f0;border-radius:0;background:' + PURPLE + ';color:#d5dcff;box-shadow:0 0 0 1px #000;padding:6px 10px 5px;font:800 10.5px/1.2 $UI;letter-spacing:.08em;text-transform:uppercase}',
+    '.t90 .chip:hover{background:linear-gradient(180deg,#8a5cff 0%,#5a2fd0 48%,#2e1585 52%,#6a3ee8 100%);color:#fff;box-shadow:0 0 0 1px #000,0 0 10px rgba(138,31,255,.9)}',
+    '.t90 .dots{padding:2px 4px;font:12px/1.4 $MONO;letter-spacing:.1em;text-transform:uppercase;color:#7dfcff;text-shadow:0 0 6px rgba(0,240,255,.8)}',
+    // tools, input and footer
+    '.t90 .tools{padding:8px 12px;background:#02031a;border-top:2px solid #7a1fff;box-shadow:0 -1px 12px rgba(122,31,255,.45)}',
+    '.t90 .tool,.t90 .btn2{border:1px solid;border-color:#fff #3a3f66 #3a3f66 #fff;border-radius:0;background:' + SILVER + ';color:#0a0d2e;box-shadow:0 0 0 1px #000;padding:6px 8px 5px;font:800 10.5px/1.2 $UI;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}',
+    '.t90 .tool:hover,.t90 .btn2:hover{background:' + CYAN + ';color:#031024;box-shadow:0 0 0 1px #000,0 0 10px rgba(0,240,255,.85)}',
+    '.t90 .tool:active,.t90 .btn2:active,.t90 .send:active{border-color:#3a3f66 #fff #fff #3a3f66}',
+    '.t90 .btn2.q{border-color:#9aa2f0 #05061a #05061a #9aa2f0;background:' + PURPLE + ';color:#d5dcff}.t90 .btn2.q:hover{background:linear-gradient(180deg,#8a5cff 0%,#5a2fd0 48%,#2e1585 52%,#6a3ee8 100%);color:#fff;box-shadow:0 0 0 1px #000,0 0 10px rgba(138,31,255,.9)}',
+    '.t90 .foot{padding:8px 12px 10px;background:#02031a;border-top:0;color:#8f9bc4}',
+    '.t90 .tools:not(.on)+.foot{border-top:2px solid #7a1fff;box-shadow:0 -1px 12px rgba(122,31,255,.45)}',
+    '.t90 .row input,.t90 .bug textarea,.t90 .bug input[type=email]{border:2px solid;border-color:' + INSET + ';border-radius:0;background:#02031a;color:#7dfcff;font:16px/1.3 $MONO;caret-color:#ff2bd6;color-scheme:dark}',
+    '.t90 input::placeholder,.t90 textarea::placeholder{color:#5560a0}',
+    '.t90 .send{border:1px solid;border-color:#fff #3a3f66 #3a3f66 #fff;border-radius:0;background:' + SILVER + ';color:#0a0d2e;box-shadow:0 0 0 1px #000;padding:0 14px;font:800 11px/1.2 $UI;letter-spacing:.08em;text-transform:uppercase}',
+    '.t90 .send:hover:not([disabled]){background:' + CYAN + ';color:#031024;box-shadow:0 0 0 1px #000,0 0 10px rgba(0,240,255,.85)}',
+    '.t90 .meta{color:#8f9bc4;font:10.5px/1.4 $UI;letter-spacing:.03em}.t90 .meta a{color:#4de8ff;font-weight:600;text-decoration:none}.t90 .meta a:hover{text-decoration:underline;text-shadow:0 0 6px rgba(0,240,255,.7)}',
+    '.t90 .meta>span:first-child{flex:none;white-space:nowrap}',
+    '.t90 .meta .mg{display:inline-block;width:24px;height:18px;margin-right:5px;vertical-align:middle;image-rendering:pixelated}',
+    // the bug report page
+    '.t90 .bug{padding:0 0 14px;gap:12px;color:#e9f1ff;background-color:#070a28;background-image:linear-gradient(rgba(0,240,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.06) 1px,transparent 1px);background-size:18px 18px}',
+    '.t90 .bug>*:not(h3){margin-left:14px;margin-right:14px}',
+    '.t90 h3{margin:0;padding:5px 14px 4px;background:linear-gradient(90deg,#ff2bd6 0%,#8a1fff 55%,#1b1f6b 100%);border-top:1px solid rgba(255,255,255,.55);border-bottom:1px solid #000;color:#fff;font:800 10.5px/1.3 $UI;letter-spacing:.16em;text-transform:uppercase;text-shadow:1px 1px 0 #000}',
+    '.t90 .bug label{font:800 10px/1.3 $UI;letter-spacing:.14em;text-transform:uppercase;color:#7dfcff}',
+    '.t90 .bug .shot img{border:2px solid;border-color:' + INSET + ';border-radius:0}',
+    '.t90 .bug .note{padding:8px 10px;background:linear-gradient(90deg,#3a2f00,#1d1800);border-left:4px solid #ffc400;color:#ffe27a;font:12px/1.4 $MONO}',
+    '.t90 .bug .status{color:#7dfcff;font:12px/1.4 $MONO;text-shadow:0 0 6px rgba(0,240,255,.6)}.t90 .bug .status:empty{display:none}',
+    '.t90 .bug .status.err{padding:8px 10px;background:linear-gradient(90deg,#3a0010,#1d0008);border-left:4px solid #ff2b5e;color:#ff9fb3;font-weight:700;text-shadow:none}',
+    '.t90 .bug .status a{color:#4de8ff}',
+    '.t90 .bug .stk{margin-left:auto;margin-right:auto}',
+    '@media (max-width:520px){.t90 .launcher .lbl{display:none}.t90 .launcher,.t90 .launcher.sub{padding:0 9px}}',
+    '@media (max-width:480px){.t90 .panel{width:auto}.t90 .nme{font-size:21px}}',
+    '@media (prefers-reduced-motion:no-preference){.t90 .dots::after{content:"\\2588";margin-left:4px;color:#ff2bd6;animation:iblink 1s steps(2,start) infinite}@keyframes iblink{to{visibility:hidden}}}'
+  ].join('').replace(/\$UI/g, UI).replace(/\$MONO/g, MONO).replace(/\$DISP/g, DISP);
+
+  // An Island GIF (decorative: empty alt, removed if it cannot be loaded, never loaded for reduced motion).
+  function gif(name, cls) {
+    var i = document.createElement('img');
+    i.alt = '';
+    i.decoding = 'async';
+    if (cls) i.className = cls;
+    i.onerror = function () { if (i.parentNode) i.parentNode.removeChild(i); };
+    i.src = ISL + name;
+    return i;
+  }
+
+  // Adds a decorative GIF to a parent, unless the visitor prefers reduced motion.
+  function addGif(parent, name, cls, before) {
+    if (still) return null;
+    var i = gif(name, cls);
+    parent.insertBefore(i, before || null);
+    return i;
+  }
+
+  // The square, bevelled avatar: a coloured initial first, replaced by the animated GIF once it has loaded.
+  function avatar(size) {
+    var w = el('span', 'av' + (size ? ' ' + size : ''));
+    w.setAttribute('aria-hidden', 'true');
+    w.textContent = 'I';
+    if (!still) {
+      var im = new Image();
+      im.alt = '';
+      im.decoding = 'async';
+      im.onload = function () { w.textContent = ''; w.appendChild(im); };
+      im.src = ISL + 'av0.gif';
+    }
+    return w;
   }
 
   var sid = null, storeKey = 'sq_sid_' + key;
@@ -145,9 +272,10 @@
     var host = el('div');
     host.id = 'squadron-widget';
     var root = host.attachShadow({ mode: 'open' });
-    var style = el('style', null, CSS);
+    var t90 = cfg.theme === 'island90s';
+    var style = el('style', null, CSS + (t90 ? THEME_CSS : ''));
     root.appendChild(style);
-    var wrap = el('div');
+    var wrap = el('div', t90 ? 't90' : '');
     wrap.style.setProperty('--accent', accent);
     wrap.style.setProperty('--ink', ink(accent));
     root.appendChild(wrap);
@@ -169,18 +297,42 @@
       launcher.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
     }
 
+    if (t90) {
+      launcher.appendChild(el('span', 'lbl', 'Support'));
+      addGif(launcher, 'live.gif', 'lv');
+    }
+
     var panel = el('section', 'panel' + (headset ? ' sub' : ''));
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-label', 'Chat with ' + agent);
     var head = el('div', 'head');
     var who = el('div', 'who');
-    who.appendChild(el('div', 'n', agent));
-    if (title) who.appendChild(el('div', 't', title));
+    who.appendChild(el('div', t90 ? 'nme' : 'n', agent));
+    if (title) who.appendChild(el('div', t90 ? 'st' : 't', title));
     var close = el('button', 'close', '×');
     close.type = 'button';
     close.setAttribute('aria-label', 'Close chat');
-    head.appendChild(who);
-    head.appendChild(close);
+    if (t90) {
+      // Title bar, name block and rainbow rule, like the Island account window.
+      var tb = el('div', 'tb');
+      var tbi = el('span', 'tbi', '\u25C6');
+      tbi.setAttribute('aria-hidden', 'true');
+      tb.appendChild(tbi);
+      tb.appendChild(el('span', 'tbt', 'Support chat'));
+      tb.appendChild(close);
+      var top = el('div', 'top');
+      top.appendChild(avatar('big'));
+      top.appendChild(who);
+      var rb = el('div', 'rb');
+      rb.setAttribute('aria-hidden', 'true');
+      addGif(rb, 'rainbow.gif');
+      head.appendChild(tb);
+      head.appendChild(top);
+      head.appendChild(rb);
+    } else {
+      head.appendChild(who);
+      head.appendChild(close);
+    }
 
     var log = el('div', 'log');
     log.setAttribute('role', 'log');
@@ -205,6 +357,7 @@
     if (h.email) {
       person = el('a', null, h.label || 'Talk to a person');
       person.href = 'mailto:' + h.email + (h.subject ? '?subject=' + encodeURIComponent(h.subject) : '');
+      if (t90) addGif(left, 'mail.gif', 'mg');
       left.appendChild(person);
     }
     var right = el('span');
@@ -280,6 +433,11 @@
     backBtn.type = 'button';
     bugBtns.appendChild(sendBug);
     bugBtns.appendChild(backBtn);
+    if (t90) {
+      var bh = el('h3', null, 'Report a bug');
+      bug.appendChild(bh);
+      addGif(bug, 'st-help.gif', 'stk');
+    }
     [dWrap, eWrap, hp, shotBox, shotBtns, fileIn, note, status, bugBtns].forEach(function (n) { bug.appendChild(n); });
 
     panel.appendChild(head);
@@ -306,7 +464,14 @@
     function add(text, who) {
       var m = el('div', 'm ' + who);
       render(m, text);
-      log.appendChild(m);
+      if (t90 && who === 'bot') {
+        var brow = el('div', 'brow');
+        brow.appendChild(avatar());
+        brow.appendChild(m);
+        log.appendChild(brow);
+      } else {
+        log.appendChild(m);
+      }
       transcript.push({ who: who, text: m.textContent });
       updateHandoff();
       log.scrollTop = log.scrollHeight;
@@ -316,6 +481,7 @@
     function greet() {
       if (greeted) return;
       greeted = true;
+      if (t90) addGif(log, 'st-welcome.gif', 'stk');
       add(cfg.greeting || 'Hi! How can I help?', 'bot');
       transcript.length = 0; // the greeting is not part of what the visitor asked
       updateHandoff();

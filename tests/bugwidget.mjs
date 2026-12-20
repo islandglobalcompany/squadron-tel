@@ -71,11 +71,11 @@ const FAKE_SHARE = `
 // ---- 1. launcher look, place, accessibility
 {
   const { ctx, page, consoleErrors } = await newPage();
-  const box = await page.evaluate(() => { const b = document.getElementById('squadron-widget').shadowRoot.querySelector('.launcher'); const r = b.getBoundingClientRect(); const cs = getComputedStyle(b); return { x: r.x, y: r.y, w: r.width, h: r.height, bg: cs.backgroundColor, color: cs.color, op: cs.opacity, pos: cs.position, label: b.getAttribute('aria-label'), vw: innerWidth, vh: innerHeight }; });
-  note('launcher-size', 'launcher is small and quiet (44px)', box.w === 44 && box.h === 44, JSON.stringify(box));
+  const box = await page.evaluate(() => { const b = document.getElementById('squadron-widget').shadowRoot.querySelector('.launcher'); const r = b.getBoundingClientRect(); const cs = getComputedStyle(b); return { x: r.x, y: r.y, w: r.width, h: r.height, bg: cs.backgroundColor, bgi: cs.backgroundImage, radius: cs.borderTopLeftRadius, color: cs.color, op: cs.opacity, pos: cs.position, label: b.getAttribute('aria-label'), vw: innerWidth, vh: innerHeight }; });
+  note('launcher-size', 'launcher is a compact chrome button with a Support label (34px tall)', box.h === 34 && box.w > 44 && box.w < 140, JSON.stringify(box));
   note('launcher-bottom-right', 'launcher sits bottom right', box.vw - (box.x + box.w) <= 24 && box.vh - (box.y + box.h) <= 24 && box.pos === 'fixed', JSON.stringify(box));
-  note('launcher-colour', 'launcher is white on CIA blue #1D6192', box.bg === 'rgb(29, 97, 146)' && box.color === 'rgb(255, 255, 255)', `${box.bg} / ${box.color}`);
-  note('launcher-subtle', 'launcher is slightly translucent, not loud', Number(box.op) < 1 && Number(box.op) >= 0.85, box.op);
+  note('launcher-colour', 'launcher is the Island account-menu blue bevel button, white text', /linear-gradient/.test(box.bgi) && box.color === 'rgb(255, 255, 255)', `${box.bgi} / ${box.color}`);
+  note('launcher-square', 'launcher has square 90s corners and is fully opaque', box.radius === '0px' && Number(box.op) === 1, `${box.radius} / ${box.op}`);
   note('launcher-label', 'launcher has an accessible name', /support|bug/i.test(box.label || ''), box.label);
   const glyph = await $(page, '.launcher svg', 'e.querySelectorAll("rect").length + ":" + e.querySelectorAll("path").length');
   note('launcher-headset', 'launcher draws a headset (band, two ear cups, mic)', glyph === '3:2', glyph);

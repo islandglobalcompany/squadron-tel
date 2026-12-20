@@ -54,6 +54,9 @@ test('chat config tells the widget whether bug reports are on', async () => {
   assert.match(on.json.greeting, /can't answer questions about this site/);
   const off = await callHandler(chatHandler, { method: 'GET', url: '/api/chat?key=' + STATION, headers: { origin: 'https://station.tel' } });
   assert.equal(off.json.bugs, false);
+  // Only Island's own widget gets the 90s accounts-menu look; every other account keeps the plain one.
+  assert.equal(on.json.theme, 'island90s');
+  assert.equal(off.json.theme, '');
   const bad = await callHandler(chatHandler, { method: 'GET', url: '/api/chat?key=' + ISLAND, headers: { origin: 'http://hi-fi.world' } });
   assert.equal(bad.status, 403);
 });

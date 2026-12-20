@@ -43,7 +43,7 @@ function handleTenant(req, res, tenant) {
     res.setHeader('Access-Control-Allow-Origin', origin);
   }
   if (req.method === 'GET') {
-    return res.status(200).json({ name: tenant.name, agent: tenant.agent, greeting: tenant.greeting, suggestions: tenant.suggestions, handoff: tenant.handoff, bugs: !!tenant.bugs });
+    return res.status(200).json({ name: tenant.name, agent: tenant.agent, greeting: tenant.greeting, suggestions: tenant.suggestions, handoff: tenant.handoff, bugs: !!tenant.bugs, theme: tenant.theme || '' });
   }
   const { message, sessionId } = req.body || {};
   if (typeof message !== 'string' || !message.trim()) return res.status(400).json({ error: 'message required' });

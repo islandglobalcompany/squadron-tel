@@ -258,6 +258,7 @@ const island = {
   origins: [],
   allowOrigin: (o) => /^https:\/\/[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/i.test(o),
   bugs: true,
+  theme: 'island90s', // the Island accounts-menu look with Island's GIFs (see widget.js)
   agent: { name: 'Island support', title: 'Automated assistant, powered by Squadron' },
   greeting:
     "Hi, I'm an automated assistant powered by Squadron. I can't answer questions about this site yet, but I can take a bug report: describe what went wrong and add a screenshot of your screen with Capture screen. A person reads every report.",
