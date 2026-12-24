@@ -385,7 +385,8 @@ nav{
   backdrop-filter:blur(8px);
   box-shadow:0 4px 20px rgba(0,0,0,0.5);
 }
-.portrait-card:hover .voice-btn{opacity:1;}
+.portrait-card:hover .voice-btn,.voice-btn.playing,.voice-btn:focus-visible{opacity:1;}
+@media(hover:none){.voice-btn{opacity:1;}}
 .voice-btn:hover{
   background:rgba(206,235,0,0.15);border-color:var(--signal);
   transform:translate(-50%,-50%) scale(1.1);
@@ -1519,7 +1520,8 @@ function previewVoice(agentIdx, btn){
   const audio=ttsCache[agentIdx]||new Audio('/voices/'+cardName.toLowerCase()+'.mp3?v='+VOICE_FILES_VERSION);
   audio.preload='auto';
   ttsCache[agentIdx]=audio;
-  polishElement(audio);
+  // iPhones mute polished (Web Audio) sound when the ringer switch is off, so only Chrome gets the polish; the rest play the file itself.
+  if(CAN_POLISH_LIVE) polishElement(audio);
   currentVoiceSource=audio;
   currentVoiceBtn=btn;
   btn.classList.add('playing');
@@ -1577,7 +1579,13 @@ document.querySelectorAll('[data-sound]').forEach(el=>{
 // ═══════════════════════════════════════════════
 document.querySelectorAll('.portrait-card').forEach(card=>{
   let cardCooldown=false;
+  // the whole portrait plays the voice, not only the round button
+  card.addEventListener('click',e=>{
+    if(e.target.closest('.voice-btn')) return;
+    const b=card.querySelector('.voice-btn'); if(b) previewVoice(+card.dataset.agent,b);
+  });
   card.addEventListener('mouseenter',()=>{
+    if(!window.matchMedia('(hover:hover)').matches) return;
     if(!cardCooldown){playChime();cardCooldown=true;setTimeout(()=>cardCooldown=false,600);}
   });
 });
