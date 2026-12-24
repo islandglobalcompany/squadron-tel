@@ -4,7 +4,7 @@
   const W='<div class="voice-waveform">'+'<div class="wave-bar"></div>'.repeat(7)+'</div>';
   const P='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
   document.getElementById('portraitGrid').innerHTML=A.map(([n,r,img,vid],i)=>{
-    const pic='https://cdn.midjourney.com/'+img+'/0_0.png';
+    const pic='/agents/'+img.slice(0,8)+'-640.webp';
     const media=vid?'<video autoplay loop muted playsinline><source src="https://cdn.midjourney.com/video/'+vid+'/0.mp4" type="video/mp4"><img src="'+pic+'" alt="'+n+'" loading="lazy"></video>':'<img src="'+pic+'" alt="'+n+'" loading="lazy">';
     return '<div class="portrait-card" data-agent="'+i+'" data-name="'+n+'">'+media+'<div class="portrait-overlay"><div class="portrait-name">'+n+'</div><div class="portrait-role">'+r+'</div></div>'+(vid?'<div class="portrait-live-badge">Animated</div>':'')+'<button class="voice-btn" onclick="previewVoice('+i+',this)" aria-label="Preview '+n+' voice">'+P+'</button>'+W+'</div>';
   }).join('');

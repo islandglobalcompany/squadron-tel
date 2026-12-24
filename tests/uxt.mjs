@@ -715,22 +715,22 @@ for (const [route, label] of [['/terms', 'terms'], ['/privacy', 'privacy'], ['/d
   note(AREA.speed, 'no-autoplay-video', 'no video starts by itself on load: every <video> has preload="none" and no autoplay attribute', !/<video[^>]*\bautoplay\b/.test(src) && [...src.matchAll(/<video\b[^>]*>/g)].every((m) => /preload="none"/.test(m[0])), (src.match(/<video\b[^>]*>/g) || []).join(' ').slice(0, 200));
   const fullPrimary = [...src.matchAll(/(?:\bsrc|poster)="https:\/\/cdn\.midjourney\.com\/[^"]*\/0_0\.png"/g)].length;
   note(AREA.speed, 'no-fullsize-primary-images', 'agent pictures load as ~640 px WebP, never as the full-size PNG (kept only as an error fallback)', fullPrimary === 0, `${fullPrimary} src/poster attributes still point at 0_0.png`);
-  const imgTags = [...html.matchAll(/<img\b[^>]*midjourney[^>]*>/g)].map((m) => m[0]);
+  const imgTags = [...html.matchAll(/<img\b[^>]*\/agents\/[^>]*>/g)].map((m) => m[0]);
   note(AREA.speed, 'portrait-img-dimensions', 'every agent picture declares width and height (no layout shift) and loads lazily', imgTags.length > 0 && imgTags.every((t) => /\bwidth="\d+"/.test(t) && /\bheight="\d+"/.test(t) && /loading="lazy"/.test(t)), `${imgTags.length} images checked`);
 
-  // real Chrome: the CDN is stood in for by tiny files so that what is measured is which URLs the page asks for
+  // real Chrome: the pictures are stood in for by tiny files so that what is measured is which URLs the page asks for
   const PNG1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64');
   const probe = async (opts, label) => {
     const page = await newPage(opts);
     const reqs = [];
-    await page.__ctx.route((u) => u.hostname === 'cdn.midjourney.com', (r) => { const u = r.request().url(); reqs.push(u); return /\.mp4$/.test(u) ? r.fulfill({ status: 200, contentType: 'video/mp4', body: Buffer.alloc(16) }) : r.fulfill({ status: 200, contentType: 'image/png', body: PNG1 }); });
+    await page.__ctx.route((u) => u.hostname === 'cdn.midjourney.com' || /^\/agents\//.test(u.pathname), (r) => { const u = r.request().url(); reqs.push(u); return /\.mp4$/.test(u) ? r.fulfill({ status: 200, contentType: 'video/mp4', body: Buffer.alloc(16) }) : r.fulfill({ status: 200, contentType: 'image/png', body: PNG1 }); });
     await page.goto(BASE + '/', { waitUntil: 'load' }); await sleep(900);
     const onLoad = { mp4: reqs.filter((u) => /\.mp4$/.test(u)).length, all: reqs.length };
     const h = await page.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0; y < h; y += 400) { await page.evaluate((yy) => window.scrollTo(0, yy), y); await sleep(90); }
     await page.evaluate(() => { const v = document.querySelector('.portrait-card video'); if (v) v.scrollIntoView({ block: 'center' }); }); await sleep(900);
     const badges = await page.$$eval('.portrait-live-badge', (e) => e.length);
-    const res = { onLoad, mp4: reqs.filter((u) => /\.mp4$/.test(u)).length, fullPng: reqs.filter((u) => /\/0_0\.png$/.test(u)).length, webp: reqs.filter((u) => /_N\.webp$/.test(u)).length, badges };
+    const res = { onLoad, mp4: reqs.filter((u) => /\.mp4$/.test(u)).length, fullPng: reqs.filter((u) => /\/0_0\.png$/.test(u)).length, webp: reqs.filter((u) => /\/agents\/.*\.webp$/.test(u)).length, badges };
     await page.__ctx.close();
     return res;
   };

@@ -6,7 +6,7 @@
   "scripts": {
     "uxt": "node tests/uxt.mjs",
     "montecarlo": "node tests/montecarlo.mjs",
-    "test": "node --test tests/chat.test.mjs tests/signup.test.mjs tests/gateway.test.mjs tests/bugs.test.mjs && node tests/bugwidget.mjs && node tests/uxt.mjs && node tests/montecarlo.mjs && node tests/onboarding.mjs",
+    "test": "node --test tests/chat.test.mjs tests/signup.test.mjs tests/gateway.test.mjs tests/bugs.test.mjs tests/images.test.mjs && node tests/bugwidget.mjs && node tests/uxt.mjs && node tests/montecarlo.mjs && node tests/onboarding.mjs",
     "onboarding": "node tests/onboarding.mjs"
   },
   "dependencies": {

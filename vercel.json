@@ -97,6 +97,13 @@
       "dest": "/api/health.js"
     },
     {
+      "src": "/agents/(.*)",
+      "headers": {
+        "Cache-Control": "public, max-age=2592000"
+      },
+      "continue": true
+    },
+    {
       "src": "/voices/(.*)",
       "headers": {
         "Cache-Control": "public, max-age=604800"
