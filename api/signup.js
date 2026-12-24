@@ -4,6 +4,8 @@
 // record) and then sent to every notification sink that is configured:
 //   RESEND_API_KEY      email through Resend to SIGNUP_TO (default info@squadron.tel);
 //                       SIGNUP_FROM must be an address Resend will send from.
+//   Relic's owner alert   emails the owner and adds the request to island.contact/comstat. Always on in production:
+//                       it is signed with this deployment's own Vercel identity token, so there is no key to set.
 //   SIGNUP_WEBHOOK_URL  a Slack/Discord/Zapier-style incoming webhook (gets {text, content}).
 // The response says whether a person was actually notified (`delivered`). When no sink is
 // configured, or every sink fails, `delivered` is false and the page offers a one-click
@@ -72,7 +74,7 @@ async function post(url, init, ms = 5000) {
 }
 
 // Returns the names of the sinks that accepted the request.
-export async function notify(record, env = process.env) {
+export async function notify(record, env = process.env, token = '') {
   const text = summary(record);
   const jobs = [];
   if (env.RESEND_API_KEY) {
@@ -94,6 +96,13 @@ export async function notify(record, env = process.env) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text, content: text }),
     })]);
+  }
+  if (token && env.VERCEL_ENV === 'production') {
+    jobs.push(['owner', post('https://relic.earth/api/island-alert', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kind: 'signup', key: `${record.email}:${record.plan}`, site: 'Squadron', item: `Plan request: ${PLAN_NAMES[record.plan]}`, who: `${record.name}, ${record.company}, ${record.email}, ${record.callVolume} calls a month, ${record.useCase}` }),
+    }, 10000)]);
   }
   const settled = await Promise.allSettled(jobs.map(([, p]) => p));
   const ok = [];
@@ -149,7 +158,7 @@ export default async function handler(req, res) {
     delivered = true;
   } else {
     let sent = [];
-    if (!limited('signup-notify', NOTIFY_CAP, NOTIFY_WINDOW_MS)) sent = await notify(record);
+    if (!limited('signup-notify', NOTIFY_CAP, NOTIFY_WINDOW_MS)) sent = await notify(record, process.env, String(req.headers['x-vercel-oidc-token'] || ''));
     delivered = sent.length > 0;
     SEEN.set(key, { at: now, delivered });
   }

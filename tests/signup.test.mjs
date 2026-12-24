@@ -93,3 +93,16 @@ test('terms version: current and previous accepted, unknown or missing rejected,
     assert.equal(r.status, 400); assert.equal(r.json.code, 'terms_required');
   }
 }));
+
+test('a production request reaches the owner alert with the deployment token', async () => {
+  const real = globalThis.fetch; const calls = [];
+  globalThis.fetch = async (url, init) => { calls.push([String(url), init]); return { ok: true, status: 204 }; };
+  try {
+    const { notify } = await import('../api/signup.js');
+    const r = { name: 'Ana', email: 'ana@b.co', company: 'B', callVolume: 'under500', useCase: 'support', plan: 'hq', acceptance: { version: '2026-12-10', at: 'x', ip: 'x' } };
+    assert.deepEqual(await notify(r, { VERCEL_ENV: 'production' }, 'tok'), ['owner']);
+    assert.equal(calls[0][0], 'https://relic.earth/api/island-alert');
+    assert.equal(calls[0][1].headers.Authorization, 'Bearer tok');
+    assert.deepEqual(await notify(r, { VERCEL_ENV: 'preview' }, 'tok'), []);
+  } finally { globalThis.fetch = real; }
+});
