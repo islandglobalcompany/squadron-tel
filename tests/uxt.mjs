@@ -735,7 +735,7 @@ for (const [route, label] of [['/terms', 'terms'], ['/privacy', 'privacy'], ['/d
     return res;
   };
   const desk = await probe({ width: 1280, height: 800 }, 'desktop');
-  note(AREA.speed, 'desktop-video-waits-for-scroll', 'desktop: no video is requested on page load; scrolling an animated card into view starts it', desk.onLoad.mp4 === 0 && desk.mp4 >= 1, JSON.stringify(desk));
+  note(AREA.speed, 'desktop-no-outside-video', 'desktop: no video is requested from another company (every portrait is a still in this repo)', desk.mp4 === 0, JSON.stringify(desk));
   note(AREA.speed, 'desktop-small-images-only', 'desktop: scrolling the whole page requests only the small WebP pictures, no full-size PNG', desk.fullPng === 0 && desk.webp >= 20, JSON.stringify(desk));
   const phone = await probe({ width: 390, height: 844 }, 'phone');
   note(AREA.speed, 'phone-no-video', 'phone: no video is ever requested (still pictures only) and the "Animated" badge is not shown', phone.mp4 === 0 && phone.badges === 0 && phone.fullPng === 0, JSON.stringify(phone));
