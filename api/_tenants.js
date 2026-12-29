@@ -15,9 +15,11 @@ const station = {
   id: 'station',
   name: 'Station',
   origins: ['https://station.tel', 'https://www.station.tel'],
-  agent: { name: 'Alex', title: 'Automated assistant for Station' },
+  bugs: true,
+  theme: 'island90s', // same look and bug-report tools as the support chat on every other Island site
+  agent: { name: 'Alex', title: 'AI agent for Station' },
   greeting:
-    "Hi, I'm Alex, an automated assistant for Station. I can answer questions about how Station works, pricing, security and getting started, using what Station publishes on this site. For anything else, a person reads every email.",
+    "Hi, I'm Alex, an AI agent for Station, powered by Squadron. I can answer questions about how Station works, pricing, security and getting started, using what Station publishes on this site. For anything else, a person reads every email.",
   suggestions: ['How much does Station cost?', 'How does Station work?', 'Is my data secure?', 'Try the demo'],
   handoff: { label: 'Talk to a person', email: 'info@island.contact', subject: 'Station support' },
   fallback:
@@ -27,7 +29,7 @@ const station = {
       id: 'bot',
       patterns: [/\bare you (a |an )?(bot|ai|human|real|robot|person|alex)\b/, /\bwho am i (talking|speaking|chatting)\b/, /\b(chatgpt|gpt|llm)\b/],
       reply:
-        "I'm Alex, an automated assistant from Squadron, not a person. I answer from what Station publishes on this site and I don't make things up. When I can't answer, a person reads email at [info@island.contact](mailto:info@island.contact).",
+        "I'm Alex, an AI agent from Squadron, not a person. I answer from what Station publishes on this site and I don't make things up. When I can't answer, a person reads email at [info@island.contact](mailto:info@island.contact).",
     },
     {
       id: 'pricing',
@@ -63,7 +65,7 @@ const station = {
       id: 'demo',
       patterns: [/\b(demo|sandbox|sample|example|preview|look around|see it|test it|screenshots?)\b/],
       reply:
-        "The demo needs no sign-up: [open the demo](/demo). It runs on a sample company with fictional data, so you can see the dashboard, findings and approvals without connecting anything.",
+        "The demo needs no sign-up: [open the demo](/demo). It runs on Northstar Industries, a made-up manufacturer with a year of fictional orders, invoices and shipments, so you can see the dashboard, findings and approvals without connecting anything.",
     },
     {
       id: 'start',

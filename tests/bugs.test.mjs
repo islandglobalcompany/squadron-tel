@@ -52,11 +52,23 @@ test('chat config tells the widget whether bug reports are on', async () => {
   assert.equal(on.status, 200);
   assert.equal(on.json.bugs, true);
   assert.match(on.json.greeting, /can't answer questions about this site/);
-  const off = await callHandler(chatHandler, { method: 'GET', url: '/api/chat?key=' + STATION, headers: { origin: 'https://station.tel' } });
-  assert.equal(off.json.bugs, false);
-  // Only Island's own widget gets the 90s accounts-menu look; every other account keeps the plain one.
+  // Station is an Island site: its own agent, with the Island look and bug reports.
+  const station = await callHandler(chatHandler, { method: 'GET', url: '/api/chat?key=' + STATION, headers: { origin: 'https://station.tel' } });
+  assert.equal(station.json.bugs, true);
+  assert.equal(station.json.theme, 'island90s');
+  assert.match(station.json.greeting, /I'm Alex, an AI agent/);
   assert.equal(on.json.theme, 'island90s');
-  assert.equal(off.json.theme, '');
+  // An account that has not turned them on gets neither.
+  const { bugs, theme } = TENANTS[STATION];
+  try {
+    delete TENANTS[STATION].bugs;
+    delete TENANTS[STATION].theme;
+    const off = await callHandler(chatHandler, { method: 'GET', url: '/api/chat?key=' + STATION, headers: { origin: 'https://station.tel' } });
+    assert.equal(off.json.bugs, false);
+    assert.equal(off.json.theme, '');
+  } finally {
+    Object.assign(TENANTS[STATION], { bugs, theme });
+  }
   const bad = await callHandler(chatHandler, { method: 'GET', url: '/api/chat?key=' + ISLAND, headers: { origin: 'http://hi-fi.world' } });
   assert.equal(bad.status, 403);
 });
@@ -121,7 +133,12 @@ test('POST /api/bug: accepted from an Island site, honest that nothing is stored
 test('POST /api/bug: refuses what it should', async () => {
   resetRate();
   assert.equal((await post(good({ key: 'nope' }))).status, 401);
-  assert.equal((await post(good({ key: STATION }), 'https://station.tel')).status, 401, 'tenants without bug reports cannot use it');
+  TENANTS[STATION].bugs = false;
+  try {
+    assert.equal((await post(good({ key: STATION }), 'https://station.tel')).status, 401, 'tenants without bug reports cannot use it');
+  } finally {
+    TENANTS[STATION].bugs = true;
+  }
   assert.equal((await post(good(), 'http://example.org')).status, 403);
   assert.equal((await post(good({ description: 'no' }))).status, 400);
   assert.equal((await post(good({ screenshot: 'data:image/png;base64,AAAA' }))).status, 400);
