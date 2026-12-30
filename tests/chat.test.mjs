@@ -288,3 +288,151 @@ test('"what if the AI gets something wrong" is answered honestly: no accuracy gu
     assert.match(kbReply(q, 'phone').text, /no accuracy guarantee/, q);
   }
 });
+
+// ---------------------------------------------------------------- Station: what is "coming, not live yet"
+test('Station answers "not yet" for the three things its site lists as coming, never "yes"', () => {
+  const cases = {
+    'Can Station book freight with carriers today?': 'freight_booking',
+    'Do you integrate with carrier APIs?': 'freight_booking',
+    'Can Station write orders back to my ERP?': 'erp_writeback',
+    'Does it write back to NetSuite?': 'erp_writeback',
+    'Can Station find new suppliers for me?': 'new_suppliers',
+    'Is there a supplier marketplace?': 'new_suppliers',
+    'What is on the roadmap?': 'roadmap',
+    "What isn't live yet?": 'roadmap',
+  };
+  for (const [q, topic] of Object.entries(cases)) {
+    const r = ask(q).json;
+    assert.equal(r.answered, true, q);
+    assert.equal(r.topic, topic, q);
+    if (topic !== 'roadmap') assert.match(r.reply, /^\*\*Not yet\.\*\*/, q);
+    assert.match(r.reply, /roadmap|isn't live|not live/i, q);
+  }
+  assert.match(ask('What is on the roadmap?').json.reply, /freight booking.*ERP.*new suppliers/i);
+});
+
+test('the Station questions that already worked still route the same way', () => {
+  assert.equal(ask('Can I connect QuickBooks or NetSuite?').json.topic, 'connect');
+  assert.equal(ask('How do suppliers send quotes?').json.topic, 'orders');
+  assert.equal(ask('Does Station ever move money?').json.topic, 'money');
+});
+
+// ---------------------------------------------------------------- Claude fallback for customer chat
+// Mocks the AI Gateway; nothing here reaches a real model.
+async function askAi(message, { reply, status = 200, key = KEY, origin = STATION, token = 'test-token', bodies } = {}) {
+  resetRate();
+  const realFetch = globalThis.fetch;
+  const before = { gw: process.env.AI_GATEWAY_API_KEY, an: process.env.ANTHROPIC_API_KEY };
+  if (token) process.env.AI_GATEWAY_API_KEY = token; else delete process.env.AI_GATEWAY_API_KEY;
+  delete process.env.ANTHROPIC_API_KEY;
+  let calls = 0;
+  globalThis.fetch = async (url, init) => {
+    calls++;
+    if (bodies) bodies.push(JSON.parse(init.body));
+    if (status !== 200) return new Response('boom', { status });
+    return new Response(JSON.stringify({ content: [{ type: 'text', text: reply }], stop_reason: 'end_turn' }), { status: 200 });
+  };
+  const logs = [];
+  const log = console.log;
+  console.log = (...a) => logs.push(a.join(' '));
+  const out = { status: 200, json: null };
+  const res = { setHeader() {}, status(c) { out.status = c; return res; }, json(j) { out.json = j; return res; }, end() { return res; } };
+  try {
+    await handler({ method: 'POST', body: { key, message }, query: {}, headers: { origin } }, res);
+  } finally {
+    globalThis.fetch = realFetch;
+    console.log = log;
+    if (before.gw === undefined) delete process.env.AI_GATEWAY_API_KEY; else process.env.AI_GATEWAY_API_KEY = before.gw;
+    if (before.an === undefined) delete process.env.ANTHROPIC_API_KEY; else process.env.ANTHROPIC_API_KEY = before.an;
+  }
+  return { ...out, calls, logs };
+}
+
+const UNMATCHED = 'zzz qqq unmatched question';
+
+test('Claude answers an unmatched Station question from the knowledge base and is told to use nothing else', async () => {
+  const bodies = [];
+  const r = await askAi(UNMATCHED, { reply: 'Station is paid only from confirmed savings, so a month with none costs nothing. [Pricing](/pricing)', bodies });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.answered, true);
+  assert.equal(r.json.topic, 'ai');
+  assert.match(r.json.reply, /confirmed savings/);
+  assert.equal(r.calls, 1);
+  const sys = bodies[0].system;
+  assert.match(sys, /ONLY from the KNOWLEDGE/);
+  assert.match(sys, /NO_ANSWER/);
+  assert.match(sys, /freight booking through carrier APIs/, 'the roadmap is part of what it may use');
+  assert.match(sys, /20% of confirmed savings/);
+  assert.deepEqual(bodies[0].messages, [{ role: 'user', content: UNMATCHED }]);
+});
+
+test('NO_ANSWER, an unknown link, an unknown email or an invented number all hand the visitor to a person', async () => {
+  const bad = {
+    'NO_ANSWER': 'declined',
+    'It starts at $500 a month. [Pricing](/pricing)': 'invented number',
+    'See [the guide](/secret-guide) for details.': 'unknown link',
+    'Email sales@evil.example and they will help.': 'unknown email',
+    'Visit https://evil.example/offer today.': 'unknown url',
+    '': 'empty',
+    ['x'.repeat(800)]: 'too long',
+  };
+  for (const [reply, why] of Object.entries(bad)) {
+    const r = await askAi(UNMATCHED, { reply });
+    assert.equal(r.json.answered, false, why);
+    assert.equal(r.json.reply, findTenant(KEY).fallback, why);
+    assert.ok(r.logs.some((l) => /\[UNANSWERED\]/.test(l) && /"ai":"(declined|error)"/.test(l)), why + ': ' + r.logs.join('|'));
+  }
+});
+
+test('a gateway failure hands the visitor to a person, with no error shown', async () => {
+  const r = await askAi(UNMATCHED, { reply: 'x', status: 500 });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.answered, false);
+  assert.equal(r.json.reply, findTenant(KEY).fallback);
+});
+
+test('the knowledge base still answers first: matched questions never call the model', async () => {
+  const r = await askAi('How much does Station cost?', { reply: 'should not be used' });
+  assert.equal(r.json.topic, 'pricing');
+  assert.equal(r.calls, 0);
+});
+
+test('with no AI credential, an unmatched question goes straight to a person as before', async () => {
+  const r = await askAi(UNMATCHED, { reply: 'unused', token: '' });
+  assert.equal(r.json.answered, false);
+  assert.equal(r.calls, 0);
+});
+
+test('tenants that did not opt in never call the model (Island support, Squadron support)', async () => {
+  const island = Object.entries(TENANTS).find(([, t]) => t.id === 'island')[0];
+  const squadron = Object.entries(TENANTS).find(([, t]) => t.id === 'squadron')[0];
+  const a = await askAi(UNMATCHED, { reply: 'unused', key: island, origin: 'https://houselegal.org' });
+  assert.equal(a.json.answered, false);
+  assert.equal(a.calls, 0);
+  const b = await askAi(UNMATCHED, { reply: 'unused', key: squadron, origin: 'https://squadron.tel' });
+  assert.equal(b.calls, 0);
+});
+
+test('the AI fallback is capped per visitor so a flood cannot run up the bill', async () => {
+  resetRate();
+  const realFetch = globalThis.fetch;
+  process.env.AI_GATEWAY_API_KEY = 'test-token';
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; return new Response(JSON.stringify({ content: [{ type: 'text', text: 'NO_ANSWER' }], stop_reason: 'end_turn' }), { status: 200 }); };
+  const log = console.log;
+  console.log = () => {};
+  try {
+    for (let i = 0; i < 25; i++) {
+      const out = { json: null };
+      const res = { setHeader() {}, status() { return res; }, json(j) { out.json = j; return res; }, end() { return res; } };
+      await handler({ method: 'POST', body: { key: KEY, message: UNMATCHED + i }, query: {}, headers: { origin: STATION, 'x-forwarded-for': '203.0.113.9' } }, res);
+      assert.equal(out.json.answered, false);
+    }
+  } finally {
+    globalThis.fetch = realFetch;
+    console.log = log;
+    delete process.env.AI_GATEWAY_API_KEY;
+    resetRate();
+  }
+  assert.equal(calls, 20, 'the 21st to 25th unmatched questions from one visitor in an hour skip the model');
+});

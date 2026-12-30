@@ -7,6 +7,7 @@ import { systemPrompt, parseReply } from '../lib/persona.js';
 import { classify, kbReply } from '../lib/kb.js';
 import { falseClaims } from '../lib/facts.js';
 import { clientIp, limited } from '../lib/rate.js';
+import { aiAvailable, systemFor, checkReply } from '../lib/tenantai.js';
 import { findTenant, originAllowed, allTenantOrigins, answer } from './_tenants.js';
 
 const AGENT = { name: 'Alex', title: 'Squadron AI Support' };
@@ -28,7 +29,9 @@ function cleanHistory(h) {
 
 // ---- Customer (tenant) chat: /widget.js talks to this with a publishable data-key. ----
 // Answers come only from the customer's own knowledge base (api/_tenants.js). If nothing
-// matches, the visitor is handed to a person; nothing is ever invented.
+// matches, a tenant with `ai: true` lets Claude answer from that same knowledge base (lib/tenantai.js),
+// checked before it is shown; otherwise, or if the check fails, the visitor is handed to a person.
+// Nothing is ever invented.
 const MAX_MESSAGE = 500;
 
 function cleanSession(id) {
@@ -52,11 +55,32 @@ function handleTenant(req, res, tenant) {
   const sid = cleanSession(sessionId);
   const hit = tenant.respond ? tenant.respond(message) : answer(tenant, message);
   if (!hit) {
-    // Kept short so the team can see what visitors ask that the knowledge base misses.
-    console.log('[UNANSWERED]', JSON.stringify({ tenant: tenant.id, q: message.trim().slice(0, 200) }));
-    return res.status(200).json({ reply: tenant.fallback, sessionId: sid, agent: tenant.agent, answered: false });
+    // Claude may answer, but only for a tenant that opted in, and only from its own knowledge base.
+    if (aiAvailable(tenant, req)) return tenantAi(req, res, tenant, message, sid);
+    return unanswered(res, tenant, message, sid);
   }
   return res.status(200).json({ reply: hit.reply, sessionId: sid, agent: tenant.agent, answered: true, topic: hit.topic || hit.id });
+}
+
+// Kept short so the team can see what visitors ask that the knowledge base misses.
+function unanswered(res, tenant, message, sid, ai) {
+  console.log('[UNANSWERED]', JSON.stringify({ tenant: tenant.id, q: message.trim().slice(0, 200), ...(ai ? { ai } : {}) }));
+  return res.status(200).json({ reply: tenant.fallback, sessionId: sid, agent: tenant.agent, answered: false });
+}
+
+// At most 20 of these per visitor per hour and 300 per server instance per hour, so a flood cannot run up the AI bill;
+// past that, visitors get the same handoff to a person as before.
+async function tenantAi(req, res, tenant, message, sid) {
+  if (limited('tenant-ai:' + clientIp(req), 20, 3600000) || limited('tenant-ai:all', 300, 3600000)) return unanswered(res, tenant, message, sid, 'limit');
+  try {
+    const raw = await claude({ req, system: systemFor(tenant), messages: [{ role: 'user', content: message }], maxTokens: 260, temperature: 0.2 });
+    const reply = checkReply(tenant, raw, message);
+    if (!reply) return unanswered(res, tenant, message, sid, 'declined');
+    return res.status(200).json({ reply, sessionId: sid, agent: tenant.agent, answered: true, topic: 'ai', engine: 'claude' });
+  } catch (e) {
+    console.error('[tenant-ai] gateway failed, handing to a person:', e && e.message);
+    return unanswered(res, tenant, message, sid, 'error');
+  }
 }
 
 export default async function handler(req, res) {

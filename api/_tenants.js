@@ -17,6 +17,7 @@ const station = {
   origins: ['https://station.tel', 'https://www.station.tel'],
   bugs: true,
   theme: 'island90s', // same look and bug-report tools as the support chat on every other Island site
+  ai: true, // when no entry below matches, Claude may answer, but only from the replies below (lib/tenantai.js)
   agent: { name: 'Alex', title: 'AI agent for Station' },
   greeting:
     "Hi, I'm Alex, an AI agent for Station, powered by Squadron. I can answer questions about how Station works, pricing, security and getting started, using what Station publishes on this site. For anything else, a person reads every email.",
@@ -30,6 +31,31 @@ const station = {
       patterns: [/\bare you (a |an )?(bot|ai|human|real|robot|person|alex)\b/, /\bwho am i (talking|speaking|chatting)\b/, /\b(chatgpt|gpt|llm)\b/],
       reply:
         "I'm Alex, an AI agent from Squadron, not a person. I answer from what Station publishes on this site and I don't make things up. When I can't answer, a person reads email at [info@island.contact](mailto:info@island.contact).",
+    },
+    // What Station's own pages list under "Coming, not live yet". Asked about plainly, these get a plain "not yet".
+    {
+      id: 'freight_booking',
+      patterns: [/\bfreight\b[^.?!]*\b(book|booking|carrier|carriers|api|apis|tender|dispatch)\b/, /\b(book|booking|tender|dispatch)\b[^.?!]*\b(freight|carrier|carriers|shipments?|loads?|trucks?)\b/, /\bcarrier (api|apis|integration|integrations)\b/],
+      reply:
+        "**Not yet.** Booking freight through carrier APIs is on Station's roadmap and isn't live. Today Station compares quotes on total landed cost, which includes freight, and flags loads that can ship together, but it doesn't book carriers. [How it works](/how-it-works)",
+    },
+    {
+      id: 'erp_writeback',
+      patterns: [/\bwrite.?backs?\b/, /\b(write|writes|writing|push|pushes|pushing|sync|syncs|post|posts|posting)\b[^.?!]*\b(back|into)\b[^.?!]*\b(erp|netsuite|quickbooks|sap|xero|accounting)\b/, /\b(orders?|receipts?)\b[^.?!]*\bback to\b[^.?!]*\b(erp|system|systems)\b/],
+      reply:
+        "**Not yet.** Station reads your ERP and accounting data but doesn't write back to it. Writing orders and receipts back to your ERP is on the roadmap and isn't live. You can start today with a CSV or Excel export. [How it works](/how-it-works)",
+    },
+    {
+      id: 'new_suppliers',
+      patterns: [/\b(find|finding|discover|discovery|source|sourcing|search)\b[^.?!]*\b(new|other|more|different)\b[^.?!]*\b(suppliers?|vendors?)\b/, /\b(supplier|vendor) (discovery|marketplace|network)\b/, /\bmarketplace\b/],
+      reply:
+        "**Not yet.** Finding new suppliers beyond your own network is on the roadmap and isn't live. Today quotes come only from suppliers you add, and there is no marketplace. [How it works](/how-it-works)",
+    },
+    {
+      id: 'roadmap',
+      patterns: [/\b(roadmap|coming soon|not live|not yet|planned|upcoming|phase 2)\b/, /\b(isn'?t|aren'?t|is not|are not|not) (live|available|ready|built|supported) yet\b/, /\bwhat('s| is| does)[^.?!]*\b(missing|not (live|available|supported)|doesn'?t (do|have|support))\b/, /\bwhat (can'?t|doesn'?t|won'?t)\b/],
+      reply:
+        "Three things are on the roadmap and not live yet: freight booking through carrier APIs, writing orders and receipts back to your ERP, and finding new suppliers beyond your own network. Station never moves money, in any phase. [How it works](/how-it-works)",
     },
     {
       id: 'pricing',
